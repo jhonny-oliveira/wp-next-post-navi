@@ -194,8 +194,6 @@ if(!class_exists('WPNextPostNavi')):
 		}
 
 		
-		
-		
 		function WP_Custom_Next_Post_Navi()
 		{
 			if(is_single())
@@ -324,9 +322,7 @@ function nc_settings_link( $links ) {
 				'shadow'            => $options["shadow"]           ?? 'yes',
 				'related'           => $options["related"]          ?? 'yes',
 				'nav_within_cat'    => $options["nav_within_cat"]   ?? '0',
-				'style'             => $options["style"]            ?? 'text-decoration: none;
-font:bold 16px sans-serif, arial;
-color: #666;',
+				'style'             => $options["style"]            ?? 'text-decoration: none;font:bold 16px sans-serif, arial;color: #666;',
 				'is_button'         => $options["is_button"]        ?? '1',
 				'custom_pre'        => $options["custom_pre"]       ?? 'Previous Post',
 				'custom_next'       => $options["custom_next"]      ?? 'Next Post',
@@ -382,6 +378,4 @@ if(isset($WPNextPostNavi)){
 	add_action('wp_enqueue_scripts', array(&$WPNextPostNavi, 'wp_next_post_navi_stylesheet'));
 	add_shortcode('WPNextPrevious', array(&$WPNextPostNavi, 'WP_Custom_Next_Post_Navi'));
 }
-
-
 ?>

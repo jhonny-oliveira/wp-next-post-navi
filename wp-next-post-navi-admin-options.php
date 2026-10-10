@@ -150,9 +150,6 @@ input[type="submit"]{
 							<legend class="hidden">Button</legend>
 							<label for="is_button"><input type="checkbox" name="is_button" value="1" <?php echo ( isset( $settings['is_button'] ) && $settings['is_button'] == "1" ) ? 'checked="checked"' : '' ; ?>  />(uncheck to show text links)</label>
 						</fieldset>
-						
-						
-						
 												<fieldset>
 							<legend class="hidden">Corners</legend>
 							<label for="corner">
@@ -167,14 +164,6 @@ input[type="submit"]{
 					</td>
 				</tr>
 
-
-
-
-
-
-				
-				
-				
 				<tr valign="top">
 					<th scope="row" style="width: 100px;">Use Custom Text</th>
 					<td>
@@ -210,9 +199,6 @@ input[type="submit"]{
 						</fieldset>
 					</td>
 				</tr>
-				
-				
-				
 				
 				<tr valign="top">
 					<th scope="row" style="width: 100px;">Enable Button Shadow?</th>
@@ -257,36 +243,6 @@ input[type="submit"]{
 					</td>
 				</tr>
 				
-								<?php/*
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Show Related Posts</th>
-					<td>
-						<fieldset>
-							<legend class="hidden">Related</legend>
-							<label for="related">
-								<select name="related" id="related">
-									<option value="yes" <?php echo $settings['related']=="yes"? 'selected="selected"': '' ; ?>>Yes</option>
-									<option value="no" <?php echo $settings['related']=="no"? 'selected="selected"': '' ; ?>>No</option>
-								</select>
-							</label>
-						</fieldset>
-					</td>
-				</tr>
-
-
-
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Advertisement Spot</th>
-					<td>
-						<fieldset>
-							<legend class="hidden">HTML AD Code</legend>
-							<label for="ad_code"><textarea id="ad_code" name="ad_code" placeholder="Your ad code goes here... (leave blank to disable)" style="width: 560px;height: 240px;"><?php echo $settings['adcode']!=""? stripslashes($settings['adcode']): ''; ?></textarea></label>
-						</fieldset>
-					</td>
-				</tr>*/?>
-
-
-
 				<tr valign="top">
 					<th scope="row" style="width: 100px;">Use Images</th>
 					<td>
@@ -418,9 +374,6 @@ input[type="submit"]{
 		
 	</div>
 	
-
-	
-
 	<!-- End Information -->
 </div>
 </div>
