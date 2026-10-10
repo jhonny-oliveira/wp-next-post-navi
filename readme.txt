@@ -2,10 +2,10 @@
 
 Contributors: kharim
 Tags: next post, previous post, next post link, previous post link, post navigation, wp post navigation, next and previous post
-Version: 1.8.3
+Version: 1.8.4
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=VQHJQFUSBKVJ4&item_name=WP+Next+Post+Navi+WordPress+Plugin&currency_code=USD&source=url
 Requires at least: 3.0
-Tested up to: 5.4
+Tested up to: 7.1.3
 Stable tag: trunk
 License: https://www.gnu.org/licenses/gpl.html
 
@@ -62,6 +62,9 @@ Even though this plugin gives you the option to show the navigation links/button
 
 
 == Changelog ==
+
+1.8.4
+*Fix Stored XSS vulnerability (CVE-2024-34793)
 
 1.8.3
 *New feature added to have rounded corners on Fancy Buttons
