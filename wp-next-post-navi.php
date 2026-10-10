@@ -26,131 +26,92 @@ if(!class_exists('WPNextPostNavi')):
 		function load_settings()
 		{
 			$options = $this->get_wp_next_post_navi_options();
-			$navi = $options['nav_within_cat'] == "1"? true: false;
-			$next_post = get_next_post($navi);
-			$pre_post = get_previous_post($navi);
-			if($options['navi_img'] != "1")
+			$navi = ( isset( $options['nav_within_cat'] ) && $options['nav_within_cat'] == "1" ) ? true : false;
+			$next_post = get_next_post( $navi );
+			$pre_post = get_previous_post( $navi );
+			$pre_has_post = ! empty( $pre_post ) && is_object( $pre_post ) && ! empty( $pre_post->ID );
+			$next_has_post = ! empty( $next_post ) && is_object( $next_post ) && ! empty( $next_post->ID );
+
+			$pre_navigation = '';
+			$next_navigation = '';
+
+			if ( ! isset( $options['navi_img'] ) || $options['navi_img'] != "1" )
 			{
+				$btn_class_pre  = ( ! isset( $options['shadow'] ) || $options['shadow'] != "no" ) ? 'button1' : 'button1x';
+				$btn_class_next = ( ! isset( $options['shadow'] ) || $options['shadow'] != "no" ) ? 'button2' : 'button2x';
+				$corner         = isset( $options['corner'] ) ? absint( $options['corner'] ) : 0;
+				$is_button      = isset( $options['is_button'] ) && $options['is_button'] == "1";
+				$is_custom      = isset( $options['is_custom'] ) && $options['is_custom'] == "yes";
+				$comingsoon     = ! isset( $options['comingsoon'] ) || $options['comingsoon'] != "no";
 
+				$custom_pre_color           = isset( $options['custom_pre_color'] ) ? esc_attr( $options['custom_pre_color'] ) : '';
+				$custom_pre_text_color      = isset( $options['custom_pre_text_color'] ) ? esc_attr( $options['custom_pre_text_color'] ) : '';
+				$custom_next_color          = isset( $options['custom_next_color'] ) ? esc_attr( $options['custom_next_color'] ) : '';
+				$custom_next_text_color     = isset( $options['custom_next_text_color'] ) ? esc_attr( $options['custom_next_text_color'] ) : '';
+				$custom_next_sub_color      = isset( $options['custom_next_sub_color'] ) ? esc_attr( $options['custom_next_sub_color'] ) : '';
+				$custom_next_sub_text_color = isset( $options['custom_next_sub_text_color'] ) ? esc_attr( $options['custom_next_sub_text_color'] ) : '';
+				$custom_next_sub            = isset( $options['custom_next_sub'] ) ? esc_html( $options['custom_next_sub'] ) : '';
 
-if($options['shadow'] != "no"){
-			    
-				if($options['is_custom'] != "yes"){
-				    
-				    				if($options['is_button'] != "1"){
-					$pre_navigation = $pre_post->ID!=""?'&#9664<a href="'. get_permalink($pre_post->ID).'" title="'.$pre_post->post_title.'">'.$pre_post->post_title.'</a>':'';
-if (strlen(get_next_post()->post_title) > 0) {
-					$next_navigation = $next_post->ID!=""?'<a href="'. get_permalink($next_post->ID).'" title="'.$next_post->post_title.'">'.$next_post->post_title.'</a>&#9654;':'';
-                }else{
-if($options['comingsoon'] != "no"){
-					$next_navigation = $next_post->sub=""?'':''.$options['custom_next_sub'].'&#9654;';
-}
-                }
-				    				}else{
-					$pre_navigation = $pre_post->ID!=""?'<a href="'. get_permalink($pre_post->ID).'" title="'.$pre_post->post_title.'"><button style="background-color: '.$options['custom_pre_color'].'; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_pre_color'].';" class="button button1"><font color="'.$options['custom_pre_text_color'].'">'.$pre_post->post_title.'</font></button></a>':'';
-if (strlen(get_next_post()->post_title) > 0) {
-					$next_navigation = $next_post->ID!=""?'<a href="'. get_permalink($next_post->ID).'" title="'.$next_post->post_title.'"><button style="background-color: '.$options['custom_next_color'].'; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_next_color'].';" class="button button2"><font color="'.$options['custom_next_text_color'].'">'.$next_post->post_title.'</font></button></a>':'';
-				}else{
-if($options['comingsoon'] != "no"){
-				    $next_navigation = '<button style="background-color: '.$options['custom_next_sub_color'].'; font-size: 20px; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_next_sub_color'].';" class="button button2"><font color="'.$options['custom_next_sub_text_color'].'">'.$options['custom_next_sub'].'</font></button>';
-                                    }
-				    }
-				    				}
-				}else{
-				    				if($options['is_button'] != "1"){
-					$pre_navigation = $pre_post->ID!=""?'&#9664<a href="'. get_permalink($pre_post->ID).'" title="'.$pre_post->post_title.'">'.$options['custom_pre'].'</a>':'';
-if (strlen(get_next_post()->post_title) > 0) {
-					$next_navigation = $next_post->ID!=""?'<a href="'. get_permalink($next_post->ID).'" title="'.$next_post->post_title.'">'.$options['custom_next'].'</a>&#9654;':'';
-				}else{
-if($options['comingsoon'] != "no"){
-					$next_navigation = $next_post->sub=""?'':''.$options['custom_next_sub'].'&#9654;';
-                                    }
-                }
-				}else{
-					$pre_navigation = $pre_post->ID!=""?'<a href="'. get_permalink($pre_post->ID).'" title="'.$pre_post->post_title.'"><button style="background-color: '.$options['custom_pre_color'].'; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_pre_color'].';" class="button button1"><font color="'.$options['custom_pre_text_color'].'">'.$options['custom_pre'].'</font></button></a>':'';
-if (strlen(get_next_post()->post_title) > 0) {
-					$next_navigation = $next_post->ID!=""?'<a href="'. get_permalink($next_post->ID).'" title="'.$next_post->post_title.'"><button style="background-color: '.$options['custom_next_color'].'; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_next_color'].';" class="button button2"><font color="'.$options['custom_next_text_color'].'">'.$options['custom_next'].'</font></button></a>':'';
-				}else{
-if($options['comingsoon'] != "no"){
-				    $next_navigation = '<button style="background-color: '.$options['custom_next_sub_color'].'; font-size: 20px; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_next_sub_color'].';" class="button button2"><font color="'.$options['custom_next_sub_text_color'].'">'.$options['custom_next_sub'].'</font></button>';
-                                    }
-                    }
+				if ( ! $is_custom ) {
+					if ( ! $is_button ) {
+						$pre_navigation = $pre_has_post ? '&#9664;<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '">' . esc_html( $pre_post->post_title ) . '</a>' : '';
+						if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '">' . esc_html( $next_post->post_title ) . '</a>&#9654;';
+						} elseif ( $comingsoon ) {
+							$next_navigation = $custom_next_sub . '&#9654;';
+						}
+					} else {
+						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '"><button style="background-color: ' . $custom_pre_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_pre_color . ';" class="button ' . $btn_class_pre . '"><font color="' . $custom_pre_text_color . '">' . esc_html( $pre_post->post_title ) . '</font></button></a>' : '';
+						if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '"><button style="background-color: ' . $custom_next_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_text_color . '">' . esc_html( $next_post->post_title ) . '</font></button></a>';
+						} elseif ( $comingsoon ) {
+							$next_navigation = '<button style="background-color: ' . $custom_next_sub_color . '; font-size: 20px; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_sub_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_sub_text_color . '">' . $custom_next_sub . '</font></button>';
+						}
+					}
+				} else {
+					$custom_pre  = isset( $options['custom_pre'] ) ? esc_html( $options['custom_pre'] ) : '';
+					$custom_next = isset( $options['custom_next'] ) ? esc_html( $options['custom_next'] ) : '';
+
+					if ( ! $is_button ) {
+						$pre_navigation = $pre_has_post ? '&#9664;<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '">' . $custom_pre . '</a>' : '';
+						if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '">' . $custom_next . '</a>&#9654;';
+						} elseif ( $comingsoon ) {
+							$next_navigation = $custom_next_sub . '&#9654;';
+						}
+					} else {
+						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '"><button style="background-color: ' . $custom_pre_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_pre_color . ';" class="button ' . $btn_class_pre . '"><font color="' . $custom_pre_text_color . '">' . $custom_pre . '</font></button></a>' : '';
+						if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '"><button style="background-color: ' . $custom_next_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_text_color . '">' . $custom_next . '</font></button></a>';
+						} elseif ( $comingsoon ) {
+							$next_navigation = '<button style="background-color: ' . $custom_next_sub_color . '; font-size: 20px; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_sub_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_sub_text_color . '">' . $custom_next_sub . '</font></button>';
+						}
+					}
 				}
+			} else {
+				$pre_img  = isset( $options['pre_img_link'] ) ? esc_url( $options['pre_img_link'] ) : '';
+				$next_img = isset( $options['next_img_link'] ) ? esc_url( $options['next_img_link'] ) : '';
+
+				$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '"><img src="' . $pre_img . '" /></a>' : '';
+				if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
+					$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '"><img src="' . $next_img . '" /></a>';
+				} else {
+					if ( isset( $options['comingsoon'] ) && $options['comingsoon'] != "no" ) {
+						$next_navigation = '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" />';
+					}
 				}
-				
-}else{
-    
-
-
-				if($options['is_custom'] != "yes"){
-				    
-				    				if($options['is_button'] != "1"){
-					$pre_navigation = $pre_post->ID!=""?'&#9664<a href="'. get_permalink($pre_post->ID).'" title="'.$pre_post->post_title.'">'.$pre_post->post_title.'</a>':'';
-if (strlen(get_next_post()->post_title) > 0) {
-					$next_navigation = $next_post->ID!=""?'<a href="'. get_permalink($next_post->ID).'" title="'.$next_post->post_title.'">'.$next_post->post_title.'</a>&#9654;':'';
-                }else{
-if($options['comingsoon'] != "no"){
-					$next_navigation = $next_post->sub=""?'':''.$options['custom_next_sub'].'&#9654;';
-}
-                }
-				    				}else{
-					$pre_navigation = $pre_post->ID!=""?'<a href="'. get_permalink($pre_post->ID).'" title="'.$pre_post->post_title.'"><button style="background-color: '.$options['custom_pre_color'].'; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_pre_color'].';" class="button button1x"><font color="'.$options['custom_pre_text_color'].'">'.$pre_post->post_title.'</font></button></a>':'';
-if (strlen(get_next_post()->post_title) > 0) {
-					$next_navigation = $next_post->ID!=""?'<a href="'. get_permalink($next_post->ID).'" title="'.$next_post->post_title.'"><button style="background-color: '.$options['custom_next_color'].'; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_next_color'].';" class="button button2x"><font color="'.$options['custom_next_text_color'].'">'.$next_post->post_title.'</font></button></a>':'';
-				}else{
-if($options['comingsoon'] != "no"){
-				    $next_navigation = '<button style="background-color: '.$options['custom_next_sub_color'].'; font-size: 20px; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_next_sub_color'].';" class="button button2x"><font color="'.$options['custom_next_sub_text_color'].'">'.$options['custom_next_sub'].'</font></button>';
-                                    }
-				    }
-				    				}
-				}else{
-				    				if($options['is_button'] != "1"){
-					$pre_navigation = $pre_post->ID!=""?'&#9664<a href="'. get_permalink($pre_post->ID).'" title="'.$pre_post->post_title.'">'.$options['custom_pre'].'</a>':'';
-if (strlen(get_next_post()->post_title) > 0) {
-					$next_navigation = $next_post->ID!=""?'<a href="'. get_permalink($next_post->ID).'" title="'.$next_post->post_title.'">'.$options['custom_next'].'</a>&#9654;':'';
-				}else{
-if($options['comingsoon'] != "no"){
-					$next_navigation = $next_post->sub=""?'':''.$options['custom_next_sub'].'&#9654;';
-                                    }
-                }
-				}else{
-					$pre_navigation = $pre_post->ID!=""?'<a href="'. get_permalink($pre_post->ID).'" title="'.$pre_post->post_title.'"><button style="background-color: '.$options['custom_pre_color'].'; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_pre_color'].';" class="button button1x"><font color="'.$options['custom_pre_text_color'].'">'.$options['custom_pre'].'</font></button></a>':'';
-if (strlen(get_next_post()->post_title) > 0) {
-					$next_navigation = $next_post->ID!=""?'<a href="'. get_permalink($next_post->ID).'" title="'.$next_post->post_title.'"><button style="background-color: '.$options['custom_next_color'].'; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_next_color'].';" class="button button2x"><font color="'.$options['custom_next_text_color'].'">'.$options['custom_next'].'</font></button></a>':'';
-				}else{
-if($options['comingsoon'] != "no"){
-				    $next_navigation = '<button style="background-color: '.$options['custom_next_sub_color'].'; font-size: 20px; border-radius:'.$options['corner'].'px; border: 2px solid '.$options['custom_next_sub_color'].';" class="button button2x"><font color="'.$options['custom_next_sub_text_color'].'">'.$options['custom_next_sub'].'</font></button>';
-                                    }
-                    }
-				}
-				}
-
-
-
-    
-}
-					
-			}else{
-				$pre_navigation = $pre_post->ID!=""?'<a href="'. get_permalink($pre_post->ID).'" title="'.$pre_post->post_title.'"><img src="'.$options['pre_img_link'].'" /></a>':'';
-if (strlen(get_next_post()->post_title) > 0) {
-				$next_navigation = $next_post->ID!=""?'<a href="'. get_permalink($next_post->ID).'" title="'.$next_post->post_title.'"><img src="'.$options['next_img_link'].'" /></a>':'';
-            }else{
-if($options['comingsoon'] != "no"){
-				$next_navigation = $next_post->ID!=""?'':'<img src="../wp-content/plugins/wp-next-post-navi/img/soon.png" />';
-                                    }
-            }
 			}
-			$img = $options['navi_img'] == "1"? "-1": '';
-			$this->config["is_reversed"] = $options['is_reversed'];
+			$img = ( isset( $options['navi_img'] ) && $options['navi_img'] == "1" ) ? "-1" : '';
+			$this->config["is_reversed"] = $options['is_reversed'] ?? '0';
 			$this->config["hasImage"] = $img;
-			$nex = ($this->config["is_reversed"] == "1")?$pre_navigation:$next_navigation;
-			$pre = ($this->config["is_reversed"] == "1")?$next_navigation:$pre_navigation;
+			$nex = ( $this->config["is_reversed"] == "1" ) ? $pre_navigation : $next_navigation;
+			$pre = ( $this->config["is_reversed"] == "1" ) ? $next_navigation : $pre_navigation;
 			$this->config["prePost"] = $pre;
 			$this->config["nextPost"] = $nex;
-			$this->config["is_active"] = $options['is_active'];
-			$this->config["position"] = $options['position'];
-			$this->config["comingsoon"] = $options['comingsoon'];
-			$this->config["related"] = $options['related'];
+			$this->config["is_active"] = $options['is_active'] ?? '1';
+			$this->config["position"] = $options['position'] ?? 'bottom';
+			$this->config["comingsoon"] = $options['comingsoon'] ?? 'yes';
+			$this->config["related"] = $options['related'] ?? 'yes';
 		}
 		function WP_Pre_Next_Navigation($content)
 		{
@@ -249,9 +210,37 @@ if($options['comingsoon'] != "no"){
 						</div>';
 			}
 		}
+
+		function sanitize_color( $color )
+		{
+			$color = trim( $color );
+			if ( empty( $color ) ) {
+				return '';
+			}
+			// Hex color: #fff, #ffffff, #ffffffff
+			if ( preg_match( '/^#([A-Fa-f0-9]{3,4}|[A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$/', $color ) ) {
+				return $color;
+			}
+			// Named color: only lowercase/uppercase letters
+			if ( preg_match( '/^[a-zA-Z]+$/', $color ) ) {
+				return strtolower( $color );
+			}
+			// rgb/rgba/hsl/hsla color
+			if ( preg_match( '/^(rgba?|hsla?)\(\s*[\d.]+%?\s*,\s*[\d.]+%?\s*,\s*[\d.]+%?(?:\s*,\s*[\d.]+%?)?\s*\)$/i', $color ) ) {
+				return $color;
+			}
+			return '';
+		}
+
 		function handle_wp_next_post_navi_options()
 		{
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( esc_html__( 'You do not have sufficient permissions to access this page.' ) );
+			}
 			$settings = $this->get_wp_next_post_navi_options();
+			if ( ! is_array( $settings ) ) {
+				$settings = array();
+			}
 			if (isset($_POST['submitted']))
 			{
 				//check security
@@ -259,37 +248,46 @@ if($options['comingsoon'] != "no"){
 				$settings['nav_within_cat'] = isset($_POST['nav_within_cat'])   ? "1" : "0" ;
 				$settings['is_active']      = isset($_POST['is_active'])        ? "1" : "0" ;
 				$settings['is_reversed']    = isset($_POST['is_reversed'])      ? "1" : "0" ;
-				$settings['position']       = $_POST['position']    ?? "bottom" ;
-				$settings['comingsoon']     = $_POST['comingsoon']  ?? "yes" ;
-				$settings['is_custom']      = $_POST['is_custom']   ?? "yes" ;
-				$settings['corner']         = $_POST['corner']      ?? "0" ;
-				$settings['shadow']         = $_POST['shadow']      ?? "yes" ;
-				$settings['related']        = $_POST['related']     ?? "yes" ;
-				$settings['style']          = $_POST['style_css']   ?? "" ;
+				$position                   = sanitize_key( $_POST['position'] ?? 'bottom' );
+				$settings['position']       = in_array( $position, array( 'bottom', 'top', 'both' ), true ) ? $position : 'bottom';
+				$comingsoon                 = sanitize_key( $_POST['comingsoon'] ?? 'yes' );
+				$settings['comingsoon']     = in_array( $comingsoon, array( 'yes', 'no' ), true ) ? $comingsoon : 'yes';
+				$is_custom                  = sanitize_key( $_POST['is_custom'] ?? 'yes' );
+				$settings['is_custom']      = in_array( $is_custom, array( 'yes', 'no' ), true ) ? $is_custom : 'yes';
+				$settings['corner']         = (string) absint( $_POST['corner'] ?? 0 );
+				$shadow                     = sanitize_key( $_POST['shadow'] ?? 'yes' );
+				$settings['shadow']         = in_array( $shadow, array( 'yes', 'no' ), true ) ? $shadow : 'yes';
+				$related                    = sanitize_key( $_POST['related'] ?? 'yes' );
+				$settings['related']        = in_array( $related, array( 'yes', 'no' ), true ) ? $related : 'yes';
+				$style                      = isset( $_POST['style_css'] ) ? wp_strip_all_tags( wp_unslash( $_POST['style_css'] ) ) : '';
+				$settings['style']          = str_replace( array( '<', '>' ), '', $style );
 				$settings['is_button']      = isset($_POST['is_button'])        ? "1" : "0" ;
-				$settings['custom_pre']     = $_POST['custom_pre']  ??   "" ;
-				$settings['custom_next']    = $_POST['custom_next'] ??  "" ;
-				$settings['custom_next_sub']        = $_POST['custom_next_sub']         ??  "" ;
-				$settings['custom_pre_color']       = $_POST['custom_pre_color']        ??  "" ;
-				$settings['custom_next_color']      = $_POST['custom_next_color']       ??  "" ;
-				$settings['custom_next_sub_color']  = $_POST['custom_next_sub_color']   ??  "" ;
-				$settings['custom_pre_text_color']  = $_POST['custom_pre_text_color']   ??  "" ;
-				$settings['custom_next_text_color'] = $_POST['custom_next_text_color']  ??  "" ;
-				$settings['custom_next_sub_text_color'] = $_POST['custom_next_sub_text_color']  ??  "" ;
+				$settings['custom_pre']     = isset($_POST['custom_pre']) ? sanitize_text_field( wp_unslash( $_POST['custom_pre'] ) ) : "";
+				$settings['custom_next']    = isset($_POST['custom_next']) ? sanitize_text_field( wp_unslash( $_POST['custom_next'] ) ) : "";
+				$settings['custom_next_sub']        = isset($_POST['custom_next_sub']) ? sanitize_text_field( wp_unslash( $_POST['custom_next_sub'] ) ) : "";
+				$settings['custom_pre_color']       = isset($_POST['custom_pre_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_pre_color'] ) ) : "";
+				$settings['custom_next_color']      = isset($_POST['custom_next_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_color'] ) ) : "";
+				$settings['custom_next_sub_color']  = isset($_POST['custom_next_sub_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_sub_color'] ) ) : "";
+				$settings['custom_pre_text_color']  = isset($_POST['custom_pre_text_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_pre_text_color'] ) ) : "";
+				$settings['custom_next_text_color'] = isset($_POST['custom_next_text_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_text_color'] ) ) : "";
+				$settings['custom_next_sub_text_color'] = isset($_POST['custom_next_sub_text_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_sub_text_color'] ) ) : "";
 				$settings['navi_img']       = isset($_POST['navi_img']) ? "1" : "0" ;
-				$settings['pre_img_link']   = $_POST['pre_img_link']    ??  "" ;
-				$settings['next_img_link']  = $_POST['next_img_link']   ??  "" ;
+				$settings['pre_img_link']   = isset($_POST['pre_img_link']) ? esc_url_raw( wp_unslash( $_POST['pre_img_link'] ) ) : "";
+				$settings['next_img_link']  = isset($_POST['next_img_link']) ? esc_url_raw( wp_unslash( $_POST['next_img_link'] ) ) : "";
 				
 				update_option("wp_next_post_navi_options", serialize($settings));
-				echo '<div class="updated fade"><p>Setting Updated!</p></div>';
+				echo '<div class="updated fade"><p>' . esc_html__( 'Setting Updated!' ) . '</p></div>';
 			}
-			$action_url = $_SERVER['REQUEST_URI'];
+			$action_url = admin_url( 'options-general.php?page=' . basename( __FILE__ ) );
 			include 'wp-next-post-navi-admin-options.php';
 		}
 
 		function get_wp_next_post_navi_options()
 		{
-			$options = unserialize(get_option("wp_next_post_navi_options"));
+			$options = maybe_unserialize(get_option("wp_next_post_navi_options"));
+			if ( ! is_array( $options ) ) {
+				$options = array();
+			}
 			return $options;
 		}
 		
@@ -299,8 +297,8 @@ function nc_settings_link( $links ) {
 	// Build and escape the URL.
 	$url = esc_url( add_query_arg(
 		'page',
-		'nelio-content-settings',
-		get_admin_url() . 'admin.php'
+		'wp-next-post-navi.php',
+		admin_url( 'options-general.php' )
 	) );
 	// Create the link.
 	$settings_link = "<a href='$url'>" . __( 'Settings' ) . '</a>';
@@ -322,17 +320,17 @@ function nc_settings_link( $links ) {
 				'position'          => $options["position"]         ?? 'bottom',
 				'comingsoon'        => $options["comingsoon"]       ?? 'yes',
 				'is_custom'         => $options["is_custom"]        ?? 'yes',
-				'corner'            => isset($options["corner"])    ?   $options["is_custom"] : 'corner',
-				'shadow'            => $options["shadow"]           ??  'yes',
-				'related'           => $options["related"]          ??  'yes',
-				'nav_within_cat'    => $options["nav_within_cat"]   ??  '0',
-				'style'             => $options["style"]            ??  'text-decoration: none;
-                                                                         font:bold 16px sans-serif, arial;
-                                                                         color: #666;',
-				'is_button'         => $options["is_button"]        ??  '1',
-				'custom_pre'        => $options["custom_pre"]       ??  'Previous Post',
-				'custom_next'       => $options["custom_next"]      ??  'Next Post',
-				'custom_next_sub'   => $options["custom_next_sub"]  ??  'Next Post Coming Soon...',
+				'corner'            => $options["corner"]           ?? '0',
+				'shadow'            => $options["shadow"]           ?? 'yes',
+				'related'           => $options["related"]          ?? 'yes',
+				'nav_within_cat'    => $options["nav_within_cat"]   ?? '0',
+				'style'             => $options["style"]            ?? 'text-decoration: none;
+font:bold 16px sans-serif, arial;
+color: #666;',
+				'is_button'         => $options["is_button"]        ?? '1',
+				'custom_pre'        => $options["custom_pre"]       ?? 'Previous Post',
+				'custom_next'       => $options["custom_next"]      ?? 'Next Post',
+				'custom_next_sub'   => $options["custom_next_sub"]  ?? 'Next Post Coming Soon...',
 				'custom_pre_color'  => $options["custom_pre_color"] ??  '#4CAF50',
 				'custom_next_color' => $options["custom_next_color"]??  '#008CBA',
 				'custom_next_sub_color'         => $options["custom_next_sub_color"]        ??  '#008CBA',
@@ -344,11 +342,11 @@ function nc_settings_link( $links ) {
 				'next_img_link'     => $options["next_img_link"]    ??  '',
 				
 			);
-			add_option("wp_next_post_navi_options", serialize($options));
+			update_option("wp_next_post_navi_options", serialize($options));
 		}
 		function wp_admin_menu()
 		{
-			add_options_page('WP Next Post Navigation', 'WP Next Post Navigation', 10, basename(__FILE__), array(&$this, 'handle_wp_next_post_navi_options'));
+			add_options_page('WP Next Post Navigation', 'WP Next Post Navigation', 'manage_options', basename(__FILE__), array(&$this, 'handle_wp_next_post_navi_options'));
 		}
 
 		function wp_next_post_navi_stylesheet() {
@@ -358,11 +356,16 @@ function nc_settings_link( $links ) {
 		function wp_next_post_navi_HeadAction()
 		{
 			$settings = $this->get_wp_next_post_navi_options();
-			echo '<style type="text/css">
+			$style = ! empty( $settings['style'] ) ? stripslashes( $settings['style'] ) : '';
+			$style = wp_strip_all_tags( $style );
+			$style = str_replace( array( '<', '>' ), '', $style );
+			if ( ! empty( $style ) ) {
+				echo '<style type="text/css">
 					.wp-next-post-navi a{
-					'.$settings['style'].'
+					' . $style . '
 					}
 				 </style>';
+			}
 		}
 	}
 else:
