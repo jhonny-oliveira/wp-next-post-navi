@@ -51,14 +51,22 @@ if(!class_exists('WPNextPostNavi')):
 				$custom_next_sub_color      = isset( $options['custom_next_sub_color'] ) ? esc_attr( $options['custom_next_sub_color'] ) : '';
 				$custom_next_sub_text_color = isset( $options['custom_next_sub_text_color'] ) ? esc_attr( $options['custom_next_sub_text_color'] ) : '';
 				$custom_next_sub            = isset( $options['custom_next_sub'] ) ? esc_html( $options['custom_next_sub'] ) : '';
+				$pre_arrow                  = isset( $options['custom_pre_arrow'] ) ? esc_html( $options['custom_pre_arrow'] ) : '&#9664;';
+				$next_arrow                 = isset( $options['custom_next_arrow'] ) ? esc_html( $options['custom_next_arrow'] ) : '&#9654;';
+				if ( '' !== $pre_arrow ) {
+					$pre_arrow .= ' ';
+				}
+				if ( '' !== $next_arrow ) {
+					$next_arrow = ' ' . $next_arrow;
+				}
 
 				if ( ! $is_custom ) {
 					if ( ! $is_button ) {
-						$pre_navigation = $pre_has_post ? '&#9664;<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '">' . esc_html( $pre_post->post_title ) . '</a>' : '';
+						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '">' . $pre_arrow . esc_html( $pre_post->post_title ) . '</a>' : '';
 						if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '">' . esc_html( $next_post->post_title ) . '</a>&#9654;';
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '">' . esc_html( $next_post->post_title ) . $next_arrow . '</a>';
 						} elseif ( $comingsoon ) {
-							$next_navigation = $custom_next_sub . '&#9654;';
+							$next_navigation = $custom_next_sub . $next_arrow;
 						}
 					} else {
 						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '"><button style="background-color: ' . $custom_pre_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_pre_color . ';" class="button ' . $btn_class_pre . '"><font color="' . $custom_pre_text_color . '">' . esc_html( $pre_post->post_title ) . '</font></button></a>' : '';
@@ -73,11 +81,11 @@ if(!class_exists('WPNextPostNavi')):
 					$custom_next = isset( $options['custom_next'] ) ? esc_html( $options['custom_next'] ) : '';
 
 					if ( ! $is_button ) {
-						$pre_navigation = $pre_has_post ? '&#9664;<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '">' . $custom_pre . '</a>' : '';
+						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '">' . $pre_arrow . $custom_pre . '</a>' : '';
 						if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '">' . $custom_next . '</a>&#9654;';
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '">' . $custom_next . $next_arrow . '</a>';
 						} elseif ( $comingsoon ) {
-							$next_navigation = $custom_next_sub . '&#9654;';
+							$next_navigation = $custom_next_sub . $next_arrow;
 						}
 					} else {
 						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '"><button style="background-color: ' . $custom_pre_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_pre_color . ';" class="button ' . $btn_class_pre . '"><font color="' . $custom_pre_text_color . '">' . $custom_pre . '</font></button></a>' : '';
@@ -262,6 +270,8 @@ if(!class_exists('WPNextPostNavi')):
 				$settings['is_button']      = isset($_POST['is_button'])        ? "1" : "0" ;
 				$settings['custom_pre']     = isset($_POST['custom_pre']) ? sanitize_text_field( wp_unslash( $_POST['custom_pre'] ) ) : "";
 				$settings['custom_next']    = isset($_POST['custom_next']) ? sanitize_text_field( wp_unslash( $_POST['custom_next'] ) ) : "";
+				$settings['custom_pre_arrow']   = isset($_POST['custom_pre_arrow']) ? sanitize_text_field( wp_unslash( $_POST['custom_pre_arrow'] ) ) : "";
+				$settings['custom_next_arrow']  = isset($_POST['custom_next_arrow']) ? sanitize_text_field( wp_unslash( $_POST['custom_next_arrow'] ) ) : "";
 				$settings['custom_next_sub']        = isset($_POST['custom_next_sub']) ? sanitize_text_field( wp_unslash( $_POST['custom_next_sub'] ) ) : "";
 				$settings['custom_pre_color']       = isset($_POST['custom_pre_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_pre_color'] ) ) : "";
 				$settings['custom_next_color']      = isset($_POST['custom_next_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_color'] ) ) : "";
@@ -326,6 +336,8 @@ function nc_settings_link( $links ) {
 				'is_button'         => $options["is_button"]        ?? '1',
 				'custom_pre'        => $options["custom_pre"]       ?? 'Previous Post',
 				'custom_next'       => $options["custom_next"]      ?? 'Next Post',
+				'custom_pre_arrow'  => $options["custom_pre_arrow"] ?? '&#9664;',
+				'custom_next_arrow' => $options["custom_next_arrow"]?? '&#9654;',
 				'custom_next_sub'   => $options["custom_next_sub"]  ?? 'Next Post Coming Soon...',
 				'custom_pre_color'  => $options["custom_pre_color"] ??  '#4CAF50',
 				'custom_next_color' => $options["custom_next_color"]??  '#008CBA',

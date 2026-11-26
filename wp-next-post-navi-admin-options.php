@@ -199,6 +199,24 @@ input[type="submit"]{
 						</fieldset>
 					</td>
 				</tr>
+				<tr valign="top">
+					<th scope="row" style="width: 100px;">Previous Arrow Text</th>
+					<td>
+						<fieldset>
+							<legend class="hidden">Previous Arrow Text</legend>
+							<label for="custom_pre_arrow"><input type="text" id="custom_pre_arrow" name="custom_pre_arrow" size="30" placeholder="&#9664;" value="<?php echo isset( $settings['custom_pre_arrow'] ) ? esc_attr( $settings['custom_pre_arrow'] ) : '&#9664;'; ?>" /> <i>(replaces default &#9664; arrow when not using fancy buttons or images)</i></label>
+						</fieldset>
+					</td>
+				</tr>
+				<tr valign="top">
+					<th scope="row" style="width: 100px;">Next Arrow Text</th>
+					<td>
+						<fieldset>
+							<legend class="hidden">Next Arrow Text</legend>
+							<label for="custom_next_arrow"><input type="text" id="custom_next_arrow" name="custom_next_arrow" size="30" placeholder="&#9654;" value="<?php echo isset( $settings['custom_next_arrow'] ) ? esc_attr( $settings['custom_next_arrow'] ) : '&#9654;'; ?>" /> <i>(replaces default &#9654; arrow when not using fancy buttons or images)</i></label>
+						</fieldset>
+					</td>
+				</tr>
 				
 				<tr valign="top">
 					<th scope="row" style="width: 100px;">Enable Button Shadow?</th>
