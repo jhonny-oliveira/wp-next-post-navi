@@ -65,7 +65,8 @@ if(!class_exists('WPNextPostNavi')):
 		function get_navigation_html()
 		{
 			$options  = $this->get_wp_next_post_navi_options();
-			$same_cat = '1' == $options['nav_within_cat'];
+			// Post types without categories navigate through all their posts.
+			$same_cat = '1' == $options['nav_within_cat'] && is_object_in_taxonomy( get_post_type(), 'category' );
 			$previous = get_previous_post( $same_cat );
 			$next     = get_next_post( $same_cat );
 
@@ -406,6 +407,9 @@ if(!class_exists('WPNextPostNavi')):
 		}
 		function wp_next_post_navi_HeadAction()
 		{
+			if ( ! is_single() ) {
+				return;
+			}
 			$settings = $this->get_wp_next_post_navi_options();
 			$style = $settings['style'];
 			$style = wp_strip_all_tags( $style );
