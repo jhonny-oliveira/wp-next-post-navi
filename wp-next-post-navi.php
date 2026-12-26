@@ -75,11 +75,11 @@ if(!class_exists('WPNextPostNavi')):
 							$next_navigation = $custom_next_sub . $next_arrow;
 						}
 					} else {
-						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '"><button style="background-color: ' . $custom_pre_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_pre_color . ';" class="button ' . $btn_class_pre . '"><font color="' . $custom_pre_text_color . '">' . esc_html( $pre_title ) . '</font></button></a>' : '';
+						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '"><button style="' . $this->button_style( $custom_pre_color, $custom_pre_text_color, $corner ) . '" class="button ' . $btn_class_pre . '">' . esc_html( $pre_title ) . '</button></a>' : '';
 						if ( $next_has_post ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '"><button style="background-color: ' . $custom_next_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_text_color . '">' . esc_html( $next_title ) . '</font></button></a>';
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '"><button style="' . $this->button_style( $custom_next_color, $custom_next_text_color, $corner ) . '" class="button ' . $btn_class_next . '">' . esc_html( $next_title ) . '</button></a>';
 						} elseif ( $comingsoon ) {
-							$next_navigation = '<button style="background-color: ' . $custom_next_sub_color . '; font-size: 20px; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_sub_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_sub_text_color . '">' . $custom_next_sub . '</font></button>';
+							$next_navigation = '<button style="font-size: 20px; ' . $this->button_style( $custom_next_sub_color, $custom_next_sub_text_color, $corner ) . '" class="button ' . $btn_class_next . '">' . $custom_next_sub . '</button>';
 						}
 					}
 				} else {
@@ -94,11 +94,11 @@ if(!class_exists('WPNextPostNavi')):
 							$next_navigation = $custom_next_sub . $next_arrow;
 						}
 					} else {
-						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '"><button style="background-color: ' . $custom_pre_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_pre_color . ';" class="button ' . $btn_class_pre . '"><font color="' . $custom_pre_text_color . '">' . $custom_pre . '</font></button></a>' : '';
+						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '"><button style="' . $this->button_style( $custom_pre_color, $custom_pre_text_color, $corner ) . '" class="button ' . $btn_class_pre . '">' . $custom_pre . '</button></a>' : '';
 						if ( $next_has_post ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '"><button style="background-color: ' . $custom_next_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_text_color . '">' . $custom_next . '</font></button></a>';
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '"><button style="' . $this->button_style( $custom_next_color, $custom_next_text_color, $corner ) . '" class="button ' . $btn_class_next . '">' . $custom_next . '</button></a>';
 						} elseif ( $comingsoon ) {
-							$next_navigation = '<button style="background-color: ' . $custom_next_sub_color . '; font-size: 20px; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_sub_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_sub_text_color . '">' . $custom_next_sub . '</font></button>';
+							$next_navigation = '<button style="font-size: 20px; ' . $this->button_style( $custom_next_sub_color, $custom_next_sub_text_color, $corner ) . '" class="button ' . $btn_class_next . '">' . $custom_next_sub . '</button>';
 						}
 					}
 				}
@@ -252,6 +252,23 @@ if(!class_exists('WPNextPostNavi')):
 						</div>';
 			}
 			return '';
+		}
+
+		/**
+		 * Inline button CSS. Blank colors are left out so the stylesheet defaults apply.
+		 */
+		function button_style( $background, $text, $corner )
+		{
+			$background = $this->sanitize_color( $background );
+			$text       = $this->sanitize_color( $text );
+			$style      = 'border-radius: ' . absint( $corner ) . 'px;';
+			if ( '' !== $background ) {
+				$style .= ' background-color: ' . $background . '; border: 2px solid ' . $background . ';';
+			}
+			if ( '' !== $text ) {
+				$style .= ' color: ' . $text . ';';
+			}
+			return esc_attr( $style );
 		}
 
 		function sanitize_color( $color )
