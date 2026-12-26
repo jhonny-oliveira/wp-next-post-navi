@@ -292,7 +292,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Previous Post Image</legend>
-							<label for="pre_img_link"><input type="text" id="pre_img_link" name="pre_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?>" size="75" value="<?php echo ! empty( $settings['pre_img_link'] ) ? esc_url( stripslashes( $settings['pre_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
+							<label for="pre_img_link"><input type="text" id="pre_img_link" name="pre_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?>" size="70" value="<?php echo ! empty( $settings['pre_img_link'] ) ? esc_url( stripslashes( $settings['pre_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
 							<br /><span style="color: #999;">i.e. <?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>
@@ -302,7 +302,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Next Post Image</legend>
-							<label for="next_img_link"><input type="text" id="next_img_link" name="next_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?>" size="75" value="<?php echo ! empty( $settings['next_img_link'] ) ? esc_url( stripslashes( $settings['next_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
+							<label for="next_img_link"><input type="text" id="next_img_link" name="next_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?>" size="70" value="<?php echo ! empty( $settings['next_img_link'] ) ? esc_url( stripslashes( $settings['next_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
 							<br /><span style="color: #999;">i.e. <?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>
