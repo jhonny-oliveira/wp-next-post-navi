@@ -5,7 +5,8 @@ Tags: next post, previous post, next post link, previous post link, post navigat
 Version: 1.8.5
 Requires at least: 3.0
 Tested up to: 7.1.3
-Stable tag: trunk
+Stable tag: 1.8.5
+Requires PHP: 7.0
 License: https://www.gnu.org/licenses/gpl.html
 
 == Description ==
