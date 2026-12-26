@@ -2,6 +2,11 @@
 	clear: both;
 	margin: 0 0 20px;
 }
+.wp-next-post-navi::after {
+	content: "";
+	display: block;
+	clear: both;
+}
 .wp-next-post-navi div{
 	display: block;
 	position: relative;
@@ -9,16 +14,23 @@
 	color: #999;
 	min-height: 26px;
 }
-.wp-next-post-navi-pre{
+.wp-next-post-navi-pre,
+.wp-next-post-navi-pre-1 {
 	float: left;
 	line-height: 16px;
 	width: 50%;
 }
-.wp-next-post-navi-next{
+.wp-next-post-navi-next,
+.wp-next-post-navi-next-1 {
 	float: right;
 	text-align: right;
 	line-height: 16px;
 	width: 50%;
+}
+
+.wp-next-post-navi img {
+	max-width: 94%;
+	height: auto;
 }
 
 /* Fancy buttons */
