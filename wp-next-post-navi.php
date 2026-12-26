@@ -317,8 +317,7 @@ if(!class_exists('WPNextPostNavi')):
 				$is_custom                  = sanitize_key( $_POST['is_custom'] ?? 'yes' );
 				$settings['is_custom']      = in_array( $is_custom, array( 'yes', 'no' ), true ) ? $is_custom : 'yes';
 				$settings['corner']         = (string) absint( $_POST['corner'] ?? 0 );
-				$shadow                     = sanitize_key( $_POST['shadow'] ?? 'yes' );
-				$settings['shadow']         = in_array( $shadow, array( 'yes', 'no' ), true ) ? $shadow : 'yes';
+				$settings['shadow']         = isset($_POST['shadow'])           ? "yes" : "no" ;
 				$related                    = sanitize_key( $_POST['related'] ?? 'yes' );
 				$settings['related']        = in_array( $related, array( 'yes', 'no' ), true ) ? $related : 'yes';
 				$style                      = isset( $_POST['style_css'] ) ? wp_strip_all_tags( wp_unslash( $_POST['style_css'] ) ) : '';

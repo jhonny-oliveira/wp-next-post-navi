@@ -248,12 +248,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Shadow</legend>
-							<label for="shadow">
-								<select name="shadow" id="shadow">
-									<option value="yes" <?php echo ( isset( $settings['shadow'] ) && $settings['shadow'] == "yes" ) ? 'selected="selected"' : '' ; ?>>Yes</option>
-									<option value="no" <?php echo ( isset( $settings['shadow'] ) && $settings['shadow'] == "no" ) ? 'selected="selected"' : '' ; ?>>No</option>
-								</select>
-							(select 'Yes' to enable shadow when mouse is hovered)</label>
+							<label for="shadow"><input type="checkbox" id="shadow" name="shadow" value="yes" <?php checked( ( $settings['shadow'] ?? 'yes' ) !== 'no' ); ?> /> (show a shadow when the mouse hovers over a button)</label>
 						</fieldset>
 					</td>
 				</tr>
