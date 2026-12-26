@@ -240,7 +240,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Previous Arrow Text</legend>
-							<label for="custom_pre_arrow"><input type="text" id="custom_pre_arrow" name="custom_pre_arrow" size="30" placeholder="&#9664;" value="<?php echo isset( $settings['custom_pre_arrow'] ) ? esc_attr( $settings['custom_pre_arrow'] ) : '&#9664;'; ?>" <?php disabled( $settings['is_custom_arrows'] !== '1' ); ?> /> <i>(replaces the default &#9664; arrow)</i></label>
+							<label for="custom_pre_arrow"><input type="text" id="custom_pre_arrow" name="custom_pre_arrow" size="5" placeholder="&#9664;" value="<?php echo isset( $settings['custom_pre_arrow'] ) ? esc_attr( $settings['custom_pre_arrow'] ) : '&#9664;'; ?>" <?php disabled( $settings['is_custom_arrows'] !== '1' ); ?> /> <i>(replaces the default &#9664; arrow)</i></label>
 						</fieldset>
 					</td>
 				</tr>
@@ -249,7 +249,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Next Arrow Text</legend>
-							<label for="custom_next_arrow"><input type="text" id="custom_next_arrow" name="custom_next_arrow" size="30" placeholder="&#9654;" value="<?php echo isset( $settings['custom_next_arrow'] ) ? esc_attr( $settings['custom_next_arrow'] ) : '&#9654;'; ?>" <?php disabled( $settings['is_custom_arrows'] !== '1' ); ?> /> <i>(replaces the default &#9654; arrow)</i></label>
+							<label for="custom_next_arrow"><input type="text" id="custom_next_arrow" name="custom_next_arrow" size="5" placeholder="&#9654;" value="<?php echo isset( $settings['custom_next_arrow'] ) ? esc_attr( $settings['custom_next_arrow'] ) : '&#9654;'; ?>" <?php disabled( $settings['is_custom_arrows'] !== '1' ); ?> /> <i>(replaces the default &#9654; arrow)</i></label>
 						</fieldset>
 					</td>
 				</tr>
@@ -292,7 +292,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Previous Post Image</legend>
-							<label for="pre_img_link"><input type="text" id="pre_img_link" name="pre_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?>" size="85" value="<?php echo ! empty( $settings['pre_img_link'] ) ? esc_url( stripslashes( $settings['pre_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
+							<label for="pre_img_link"><input type="text" id="pre_img_link" name="pre_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?>" size="75" value="<?php echo ! empty( $settings['pre_img_link'] ) ? esc_url( stripslashes( $settings['pre_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
 							<br /><span style="color: #999;">i.e. <?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>
@@ -302,7 +302,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Next Post Image</legend>
-							<label for="next_img_link"><input type="text" id="next_img_link" name="next_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?>" size="85" value="<?php echo ! empty( $settings['next_img_link'] ) ? esc_url( stripslashes( $settings['next_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
+							<label for="next_img_link"><input type="text" id="next_img_link" name="next_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?>" size="75" value="<?php echo ! empty( $settings['next_img_link'] ) ? esc_url( stripslashes( $settings['next_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
 							<br /><span style="color: #999;">i.e. <?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>
