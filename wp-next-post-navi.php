@@ -8,7 +8,7 @@
  * Plugin URI: https://www.webmaster-success.com/
  * License: GPL
  * License URI: https://www.gnu.org/licenses/gpl.html
- * Text Domain: WP-Next-Post-Navi
+ * Text Domain: wp-next-post-navi
  */
 
 /*Check Version*/
@@ -43,17 +43,17 @@ if(!class_exists('WPNextPostNavi')):
 				'corner'                     => '0',
 				'shadow'                     => 'yes',
 				'is_custom'                  => 'yes',
-				'custom_pre'                 => 'Previous Post',
+				'custom_pre'                 => __( 'Previous Post', 'wp-next-post-navi' ),
 				'custom_pre_color'           => '#4CAF50',
 				'custom_pre_text_color'      => '',
-				'custom_next'                => 'Next Post',
+				'custom_next'                => __( 'Next Post', 'wp-next-post-navi' ),
 				'custom_next_color'          => '#008CBA',
 				'custom_next_text_color'     => '',
 				'is_custom_arrows'           => '0',
 				'custom_pre_arrow'           => '◀',
 				'custom_next_arrow'          => '▶',
 				'comingsoon'                 => 'yes',
-				'custom_next_sub'            => 'Next Post Coming Soon...',
+				'custom_next_sub'            => __( 'Next Post Coming Soon...', 'wp-next-post-navi' ),
 				'custom_next_sub_color'      => '#008CBA',
 				'custom_next_sub_text_color' => '',
 				'navi_img'                   => '0',
@@ -88,7 +88,7 @@ if(!class_exists('WPNextPostNavi')):
 			}
 
 			$suffix = '1' == $options['navi_img'] ? '-1' : '';
-			return '<nav class="wp-next-post-navi" aria-label="Post navigation">'
+			return '<nav class="wp-next-post-navi" aria-label="' . esc_attr__( 'Post navigation', 'wp-next-post-navi' ) . '">'
 				. '<div class="wp-next-post-navi-pre' . $suffix . '">' . $left . '</div>'
 				. '<div class="wp-next-post-navi-next' . $suffix . '">' . $right . '</div>'
 				. '</nav>';
@@ -104,12 +104,13 @@ if(!class_exists('WPNextPostNavi')):
 			$title       = $post->post_title;
 			if ( '' === trim( $title ) ) {
 				// Untitled posts still need link text.
-				$title = $is_previous ? 'Previous Post' : 'Next Post';
+				$title = $is_previous ? __( 'Previous Post', 'wp-next-post-navi' ) : __( 'Next Post', 'wp-next-post-navi' );
 			}
 
 			if ( '1' == $options['navi_img'] ) {
 				$image   = $options[ $direction . '_img_link' ] ?: plugins_url( $is_previous ? 'img/prev.png' : 'img/next.png', __FILE__ );
-				$alt     = ( $is_previous ? 'Previous post: ' : 'Next post: ' ) . $title;
+				/* translators: %s: post title */
+				$alt     = sprintf( $is_previous ? __( 'Previous post: %s', 'wp-next-post-navi' ) : __( 'Next post: %s', 'wp-next-post-navi' ), $title );
 				$content = '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $alt ) . '" />';
 			} else {
 				$content = esc_html( 'yes' === $options['is_custom'] ? $options[ 'custom_' . $direction ] : $title );
@@ -130,7 +131,7 @@ if(!class_exists('WPNextPostNavi')):
 		{
 			$text = $options['custom_next_sub'];
 			if ( '1' == $options['navi_img'] ) {
-				return '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" alt="' . esc_attr( $text ?: 'Next Post Coming Soon...' ) . '" />';
+				return '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" alt="' . esc_attr( $text ?: __( 'Next Post Coming Soon...', 'wp-next-post-navi' ) ) . '" />';
 			}
 			if ( '1' == $options['is_button'] ) {
 				return '<span ' . $this->button_attributes( 'next', 'next_sub', $options ) . '>' . esc_html( $text ) . '</span>';
@@ -371,26 +372,13 @@ if(!class_exists('WPNextPostNavi')):
 			}
 			return array_merge( $this->get_defaults(), $options );
 		}
-		
 
-
-function nc_settings_link( $links ) {
-	// Build and escape the URL.
-	$url = esc_url( add_query_arg(
-		'page',
-		'wp-next-post-navi.php',
-		admin_url( 'options-general.php' )
-	) );
-	// Create the link.
-	$settings_link = "<a href='$url'>" . __( 'Settings' ) . '</a>';
-	// Adds the link to the end of the array.
-	array_push(
-		$links,
-		$settings_link
-	);
-	return $links;
-}//end nc_settings_link()
-
+		function nc_settings_link( $links )
+		{
+			$url     = admin_url( 'options-general.php?page=' . basename( __FILE__ ) );
+			$links[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'wp-next-post-navi' ) . '</a>';
+			return $links;
+		}
 
 		function wp_admin_menu()
 		{
