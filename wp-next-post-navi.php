@@ -81,11 +81,15 @@ if(!class_exists('WPNextPostNavi')):
 				list( $left, $right ) = array( $right, $left );
 			}
 
+			if ( '' === $left && '' === $right ) {
+				return '';
+			}
+
 			$suffix = '1' == $options['navi_img'] ? '-1' : '';
-			return '<div class="wp-next-post-navi">'
+			return '<nav class="wp-next-post-navi" aria-label="Post navigation">'
 				. '<div class="wp-next-post-navi-pre' . $suffix . '">' . $left . '</div>'
 				. '<div class="wp-next-post-navi-next' . $suffix . '">' . $right . '</div>'
-				. '</div>';
+				. '</nav>';
 		}
 
 		/**
@@ -94,6 +98,7 @@ if(!class_exists('WPNextPostNavi')):
 		function get_link_html( $direction, $post, $options )
 		{
 			$is_previous = 'pre' === $direction;
+			$attributes  = '';
 			$title       = $post->post_title;
 			if ( '' === trim( $title ) ) {
 				// Untitled posts still need link text.
@@ -105,14 +110,15 @@ if(!class_exists('WPNextPostNavi')):
 				$alt     = ( $is_previous ? 'Previous post: ' : 'Next post: ' ) . $title;
 				$content = '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $alt ) . '" />';
 			} else {
-				$text = esc_html( 'yes' === $options['is_custom'] ? $options[ 'custom_' . $direction ] : $title );
+				$content = esc_html( 'yes' === $options['is_custom'] ? $options[ 'custom_' . $direction ] : $title );
 				if ( '1' == $options['is_button'] ) {
-					$content = '<button ' . $this->button_attributes( $direction, $direction, $options ) . '>' . $text . '</button>';
+					$attributes = ' ' . $this->button_attributes( $direction, $direction, $options );
 				} else {
-					$content = $this->add_arrow( $direction, $text, $options );
+					$content = $this->add_arrow( $direction, $content, $options );
 				}
 			}
-			return '<a href="' . esc_url( get_permalink( $post->ID ) ) . '" title="' . esc_attr( $title ) . '">' . $content . '</a>';
+			$rel = $is_previous ? 'prev' : 'next';
+			return '<a href="' . esc_url( get_permalink( $post->ID ) ) . '" rel="' . $rel . '" title="' . esc_attr( $title ) . '"' . $attributes . '>' . $content . '</a>';
 		}
 
 		/**
@@ -125,7 +131,7 @@ if(!class_exists('WPNextPostNavi')):
 				return '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" alt="' . esc_attr( $text ?: 'Next Post Coming Soon...' ) . '" />';
 			}
 			if ( '1' == $options['is_button'] ) {
-				return '<button ' . $this->button_attributes( 'next', 'next_sub', $options, 'font-size: 20px; ' ) . '>' . esc_html( $text ) . '</button>';
+				return '<span ' . $this->button_attributes( 'next', 'next_sub', $options ) . '>' . esc_html( $text ) . '</span>';
 			}
 			return $this->add_arrow( 'next', esc_html( $text ), $options );
 		}
@@ -140,15 +146,17 @@ if(!class_exists('WPNextPostNavi')):
 			if ( '' === $arrow ) {
 				return $text;
 			}
+			// The arrow is decoration, so hide it from screen readers.
+			$arrow = '<span aria-hidden="true">' . $arrow . '</span>';
 			return 'pre' === $direction ? $arrow . ' ' . $text : $text . ' ' . $arrow;
 		}
 
 		/**
 		 * Style and class attributes of a fancy button.
 		 */
-		function button_attributes( $direction, $color_key, $options, $extra_style = '' )
+		function button_attributes( $direction, $color_key, $options )
 		{
-			$style = $extra_style . $this->button_style( $options[ 'custom_' . $color_key . '_color' ], $options[ 'custom_' . $color_key . '_text_color' ], $options['corner'] );
+			$style = $this->button_style( $options[ 'custom_' . $color_key . '_color' ], $options[ 'custom_' . $color_key . '_text_color' ], $options['corner'] );
 			$class = 'button button' . ( 'pre' === $direction ? '1' : '2' ) . ( 'no' === $options['shadow'] ? 'x' : '' );
 			return 'style="' . $style . '" class="' . $class . '"';
 		}
