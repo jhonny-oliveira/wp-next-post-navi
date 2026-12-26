@@ -56,6 +56,10 @@ OR
 
 Even though this plugin gives you the option to show the navigation links/buttons at the top and bottom of the post, I think it's best to show it at the bottom of each article. 
 
+= Can I place the navigation myself? =
+
+Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To show only the shortcode, uncheck "Enable Plugin" in the settings.
+
 == Screenshots ==
 1. Admin Panel Setting
 2. WP Post Navigation

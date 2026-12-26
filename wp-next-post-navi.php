@@ -241,6 +241,7 @@ if(!class_exists('WPNextPostNavi')):
 		{
 			if(is_single())
 			{
+				$this->load_settings();
 				return '<div class="wp-next-post-navi">
 						   <div class="wp-next-post-navi-pre'.$this->config["hasImage"].'" >
 						   '.$this->config["prePost"].'
@@ -250,6 +251,7 @@ if(!class_exists('WPNextPostNavi')):
 						   </div>
 						</div>';
 			}
+			return '';
 		}
 
 		function sanitize_color( $color )
