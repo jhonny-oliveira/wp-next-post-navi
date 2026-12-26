@@ -72,7 +72,7 @@ Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To sho
 *Changed: buttons with a blank color now use the documented default color
 *Feature added to change the arrow text of text links
 *Removed third-party script and images from the settings page
-*Removed the donation, blog posts and forum boxes from the settings page
+*Removed the plugin information, donation, blog posts and forum boxes from the settings page
 *Removed the donation links from the plugin description and readme
 *Navigation no longer appears in excerpts, attachments or secondary loops
 *Default images are used when no custom image is set, and images have alt text

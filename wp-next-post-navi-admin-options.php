@@ -1,9 +1,4 @@
 <style type="text/css">
-a.company{
-	text-decoration: none;
-	font: 600 16px sens-sarif, arial, verdana;
-	color: #ff2f2f;
-}
 select{
 	padding: 3px;
 	min-width: 70px;
@@ -313,35 +308,6 @@ input[type="submit"]{
 		
 		
 	</div>
-</div>
-<div style="float:right;">
-<!-- Start Plugin Information -->
-	<div class="wp-social-box" style="width: 565px;">
-	<h3>Plugin Information</h3>
-		<table class="form-table">
-			<tbody>
-				<tr valign="top">
-					<td>
-						This Plugin is Developed By <a href="https://www.webmaster-success.com" target="_blank" class="company">WebMaster-Success.com</a>.<br /><br />
-						<strong>Review:</strong> <a href="https://wordpress.org/support/plugin/wp-next-post-navi/reviews/#new-post" target="_blank">Please leave a review of the plugin here</a>.<br /><br />
-						<strong>Need Help?:</strong> <a href="https://wordpress.org/support/plugin/wp-next-post-navi/" target="_blank">Use the support forum here</a>.<br /><br />
-						<strong>Plugin Version: </strong><?php echo esc_html( WPNextPostNavi::VERSION ); ?><br /><br />
-						<strong>Author: </strong> <a href="https://www.webmaster-success.com/author/kharim/" target="_blank">Kharim Tomlinson</a>
-						<br />
-						
-						
-						<hr style="max-width: 555px;" />
-						<strong>Twitter: </strong><a href="http://twitter.com/iamkharim_" target="_blank">@iamkharim_</a>
-						
-						<hr style="max-width: 555px;" />
-					</td>
-				</tr>
-				
-			</tbody>
-		</table>
-	</div>
-
-	<!-- End Information -->
 </div>
 </div>
 
