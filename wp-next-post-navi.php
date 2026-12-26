@@ -313,8 +313,7 @@ if(!class_exists('WPNextPostNavi')):
 				$settings['is_reversed']    = isset($_POST['is_reversed'])      ? "1" : "0" ;
 				$position                   = sanitize_key( $_POST['position'] ?? 'bottom' );
 				$settings['position']       = in_array( $position, array( 'bottom', 'top', 'both' ), true ) ? $position : 'bottom';
-				$comingsoon                 = sanitize_key( $_POST['comingsoon'] ?? 'yes' );
-				$settings['comingsoon']     = in_array( $comingsoon, array( 'yes', 'no' ), true ) ? $comingsoon : 'yes';
+				$settings['comingsoon']     = isset($_POST['comingsoon'])       ? "yes" : "no" ;
 				$is_custom                  = sanitize_key( $_POST['is_custom'] ?? 'yes' );
 				$settings['is_custom']      = in_array( $is_custom, array( 'yes', 'no' ), true ) ? $is_custom : 'yes';
 				$settings['corner']         = (string) absint( $_POST['corner'] ?? 0 );
@@ -334,13 +333,19 @@ if(!class_exists('WPNextPostNavi')):
 						$settings[ $arrow ] = sanitize_text_field( wp_unslash( $_POST[ $arrow ] ) );
 					}
 				}
-				$settings['custom_next_sub']        = isset($_POST['custom_next_sub']) ? sanitize_text_field( wp_unslash( $_POST['custom_next_sub'] ) ) : "";
 				$settings['custom_pre_color']       = isset($_POST['custom_pre_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_pre_color'] ) ) : "";
 				$settings['custom_next_color']      = isset($_POST['custom_next_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_color'] ) ) : "";
-				$settings['custom_next_sub_color']  = isset($_POST['custom_next_sub_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_sub_color'] ) ) : "";
 				$settings['custom_pre_text_color']  = isset($_POST['custom_pre_text_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_pre_text_color'] ) ) : "";
 				$settings['custom_next_text_color'] = isset($_POST['custom_next_text_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_text_color'] ) ) : "";
-				$settings['custom_next_sub_text_color'] = isset($_POST['custom_next_sub_text_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_sub_text_color'] ) ) : "";
+				// Disabled fields are not submitted, so keep the saved coming soon text and colors.
+				if ( isset( $_POST['custom_next_sub'] ) ) {
+					$settings['custom_next_sub'] = sanitize_text_field( wp_unslash( $_POST['custom_next_sub'] ) );
+				}
+				foreach ( array( 'custom_next_sub_color', 'custom_next_sub_text_color' ) as $sub_color ) {
+					if ( isset( $_POST[ $sub_color ] ) ) {
+						$settings[ $sub_color ] = $this->sanitize_color( wp_unslash( $_POST[ $sub_color ] ) );
+					}
+				}
 				$settings['navi_img']       = isset($_POST['navi_img']) ? "1" : "0" ;
 				// Disabled fields are not submitted, so keep the saved image links.
 				foreach ( array( 'pre_img_link', 'next_img_link' ) as $img_link ) {

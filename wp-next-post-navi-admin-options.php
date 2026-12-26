@@ -84,6 +84,7 @@ jQuery(function($){
 	}
 	bindFields('#is_custom_arrows', '#custom_pre_arrow, #custom_next_arrow');
 	bindFields('#navi_img', '#pre_img_link, #next_img_link');
+	bindFields('#comingsoon', '#custom_next_sub, #custom_next_sub_color, #custom_next_sub_text_color');
 });
 </script>
 <div class="wrap" style="margin-top: 30px;margin-left: 10px;max-width:1400px !important;">
@@ -263,12 +264,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Coming Soon</legend>
-							<label for="comingsoon">
-								<select name="comingsoon" id="comingsoon">
-									<option value="yes" <?php echo ( isset( $settings['comingsoon'] ) && $settings['comingsoon'] == "yes" ) ? 'selected="selected"' : '' ; ?>>Yes</option>
-									<option value="no" <?php echo ( isset( $settings['comingsoon'] ) && $settings['comingsoon'] == "no" ) ? 'selected="selected"' : '' ; ?>>No</option>
-								</select>
-							</label>
+							<label for="comingsoon"><input type="checkbox" id="comingsoon" name="comingsoon" value="yes" <?php checked( ( $settings['comingsoon'] ?? 'yes' ) !== 'no' ); ?> /> (show a message when there is no next post yet)</label>
 						</fieldset>
 					</td>
 				</tr>
@@ -278,9 +274,9 @@ jQuery(function($){
 					<th scope="row" style="width: 100px;">Coming Soon Text<br/><br/>Coming Soon Text Color</th>
 					<td>
 						<fieldset>
-							<label for="custom_next_sub"><input type="text" id="custom_next_sub" name="custom_next_sub" size="30" placeholder="Next Post Coming Soon..." value="<?php echo ! empty( $settings['custom_next_sub'] ) ? esc_attr( stripslashes( $settings['custom_next_sub'] ) ) : ''; ?>"  /><br/><input type="text" name="custom_next_sub_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_next_sub_text_color'] ) ? esc_attr( stripslashes( $settings['custom_next_sub_text_color'] ) ) : ''; ?>"  /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
+							<label for="custom_next_sub"><input type="text" id="custom_next_sub" name="custom_next_sub" size="30" placeholder="Next Post Coming Soon..." value="<?php echo ! empty( $settings['custom_next_sub'] ) ? esc_attr( stripslashes( $settings['custom_next_sub'] ) ) : ''; ?>" <?php disabled( ( $settings['comingsoon'] ?? 'yes' ) === 'no' ); ?> /><br/><input type="text" id="custom_next_sub_text_color" name="custom_next_sub_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_next_sub_text_color'] ) ? esc_attr( stripslashes( $settings['custom_next_sub_text_color'] ) ) : ''; ?>" <?php disabled( ( $settings['comingsoon'] ?? 'yes' ) === 'no' ); ?> /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
 						
-							<label for="custom_next_sub_color" style="float:right"><strong>Coming Soon Button Color:</strong> <input type="text" id="custom_next_sub_color" name="custom_next_sub_color" size="8" placeholder="#008CBA"  value="<?php echo ! empty( $settings['custom_next_sub_color'] ) ? esc_attr( stripslashes( $settings['custom_next_sub_color'] ) ) : ''; ?>"  /><br/><strong>Default Color:</strong> #008CBA<br/><i>Leave color blank for default button color</i></label>
+							<label for="custom_next_sub_color" style="float:right"><strong>Coming Soon Button Color:</strong> <input type="text" id="custom_next_sub_color" name="custom_next_sub_color" size="8" placeholder="#008CBA"  value="<?php echo ! empty( $settings['custom_next_sub_color'] ) ? esc_attr( stripslashes( $settings['custom_next_sub_color'] ) ) : ''; ?>" <?php disabled( ( $settings['comingsoon'] ?? 'yes' ) === 'no' ); ?> /><br/><strong>Default Color:</strong> #008CBA<br/><i>Leave color blank for default button color</i></label>
 						</fieldset>
 					</td>
 				</tr>

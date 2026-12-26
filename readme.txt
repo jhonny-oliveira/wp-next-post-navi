@@ -81,7 +81,8 @@ Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To sho
 *rgb() and hsl() text colors fixed
 *Settings link added to the Plugins page
 *Labels on the settings page are clickable
-*Arrow text and image fields are disabled while their option is off
+*"Show Next Post Coming Soon?" is now a checkbox
+*Arrow text, image and coming soon fields are disabled while their option is off
 *Backslashes in custom CSS are kept
 
 1.8.4
