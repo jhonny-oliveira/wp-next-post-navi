@@ -70,7 +70,7 @@ Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To sho
 *Changed: navigation now shows on posts only by default. Enable other post types under "Show On" in the settings
 *Changed: button styles no longer affect other buttons on your site
 *Changed: buttons with a blank color now use the documented default color
-*Feature added to change the arrow text of text links
+*Feature added to change the arrow text of text links, with a checkbox to turn it on or off
 *Removed third-party script and images from the settings page
 *Removed the plugin information, donation, blog posts and forum boxes from the settings page
 *Removed the donation links from the plugin description and readme

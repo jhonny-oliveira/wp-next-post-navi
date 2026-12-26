@@ -48,6 +48,7 @@ if(!class_exists('WPNextPostNavi')):
 				$corner         = isset( $options['corner'] ) ? absint( $options['corner'] ) : 0;
 				$is_button      = isset( $options['is_button'] ) && $options['is_button'] == "1";
 				$is_custom      = isset( $options['is_custom'] ) && $options['is_custom'] == "yes";
+				$is_custom_arrows = $options['is_custom_arrows'] == "1";
 				$comingsoon     = ! isset( $options['comingsoon'] ) || $options['comingsoon'] != "no";
 
 				$custom_pre_color           = isset( $options['custom_pre_color'] ) ? esc_attr( $options['custom_pre_color'] ) : '';
@@ -57,8 +58,8 @@ if(!class_exists('WPNextPostNavi')):
 				$custom_next_sub_color      = isset( $options['custom_next_sub_color'] ) ? esc_attr( $options['custom_next_sub_color'] ) : '';
 				$custom_next_sub_text_color = isset( $options['custom_next_sub_text_color'] ) ? esc_attr( $options['custom_next_sub_text_color'] ) : '';
 				$custom_next_sub            = isset( $options['custom_next_sub'] ) ? esc_html( $options['custom_next_sub'] ) : '';
-				$pre_arrow                  = isset( $options['custom_pre_arrow'] ) ? esc_html( $options['custom_pre_arrow'] ) : '&#9664;';
-				$next_arrow                 = isset( $options['custom_next_arrow'] ) ? esc_html( $options['custom_next_arrow'] ) : '&#9654;';
+				$pre_arrow                  = $is_custom_arrows && isset( $options['custom_pre_arrow'] ) ? esc_html( $options['custom_pre_arrow'] ) : '&#9664;';
+				$next_arrow                 = $is_custom_arrows && isset( $options['custom_next_arrow'] ) ? esc_html( $options['custom_next_arrow'] ) : '&#9654;';
 				if ( '' !== $pre_arrow ) {
 					$pre_arrow .= ' ';
 				}
@@ -326,6 +327,7 @@ if(!class_exists('WPNextPostNavi')):
 				$settings['is_button']      = isset($_POST['is_button'])        ? "1" : "0" ;
 				$settings['custom_pre']     = isset($_POST['custom_pre']) ? sanitize_text_field( wp_unslash( $_POST['custom_pre'] ) ) : "";
 				$settings['custom_next']    = isset($_POST['custom_next']) ? sanitize_text_field( wp_unslash( $_POST['custom_next'] ) ) : "";
+				$settings['is_custom_arrows']   = isset($_POST['is_custom_arrows']) ? "1" : "0" ;
 				$settings['custom_pre_arrow']   = isset($_POST['custom_pre_arrow']) ? sanitize_text_field( wp_unslash( $_POST['custom_pre_arrow'] ) ) : "";
 				$settings['custom_next_arrow']  = isset($_POST['custom_next_arrow']) ? sanitize_text_field( wp_unslash( $_POST['custom_next_arrow'] ) ) : "";
 				$settings['custom_next_sub']        = isset($_POST['custom_next_sub']) ? sanitize_text_field( wp_unslash( $_POST['custom_next_sub'] ) ) : "";
@@ -358,6 +360,10 @@ if(!class_exists('WPNextPostNavi')):
 					$options['style'] = stripslashes( $options['style'] );
 				}
 				$options['style_unslashed'] = '1';
+			}
+			// Keep arrows saved before this setting existed. Otherwise use the defaults.
+			if ( ! isset( $options['is_custom_arrows'] ) ) {
+				$options['is_custom_arrows'] = isset( $options['custom_pre_arrow'] ) || isset( $options['custom_next_arrow'] ) ? '1' : '0';
 			}
 			return $options;
 		}
@@ -401,6 +407,7 @@ function nc_settings_link( $links ) {
 				'is_button'         => $options["is_button"]        ?? '1',
 				'custom_pre'        => $options["custom_pre"]       ?? 'Previous Post',
 				'custom_next'       => $options["custom_next"]      ?? 'Next Post',
+				'is_custom_arrows'  => $options["is_custom_arrows"],
 				'custom_pre_arrow'  => $options["custom_pre_arrow"] ?? '&#9664;',
 				'custom_next_arrow' => $options["custom_next_arrow"]?? '&#9654;',
 				'custom_next_sub'   => $options["custom_next_sub"]  ?? 'Next Post Coming Soon...',
