@@ -74,12 +74,16 @@ input[type="submit"]{
 </style>
 <script>
 jQuery(function($){
-	// The arrow text only applies when custom arrows are on.
-	function toggleArrowFields() {
-		$('#custom_pre_arrow, #custom_next_arrow').prop('disabled', !$('#is_custom_arrows').prop('checked'));
+	// Enable fields only while the checkbox they depend on is checked.
+	function bindFields(checkbox, fields) {
+		function toggle() {
+			$(fields).prop('disabled', !$(checkbox).prop('checked'));
+		}
+		$(checkbox).on('change', toggle);
+		toggle();
 	}
-	$('#is_custom_arrows').on('change', toggleArrowFields);
-	toggleArrowFields();
+	bindFields('#is_custom_arrows', '#custom_pre_arrow, #custom_next_arrow');
+	bindFields('#navi_img', '#pre_img_link, #next_img_link');
 });
 </script>
 <div class="wrap" style="margin-top: 30px;margin-left: 10px;max-width:1400px !important;">
@@ -295,7 +299,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Previous Post Image</legend>
-							<label for="pre_img_link"><input type="text" id="pre_img_link" name="pre_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?>" size="85" value="<?php echo ! empty( $settings['pre_img_link'] ) ? esc_url( stripslashes( $settings['pre_img_link'] ) ) : ''; ?>"  /></label>
+							<label for="pre_img_link"><input type="text" id="pre_img_link" name="pre_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?>" size="85" value="<?php echo ! empty( $settings['pre_img_link'] ) ? esc_url( stripslashes( $settings['pre_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
 							<br /><span style="color: #999;">i.e. <?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>
@@ -305,7 +309,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Next Post Image</legend>
-							<label for="next_img_link"><input type="text" id="next_img_link" name="next_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?>" size="85" value="<?php echo ! empty( $settings['next_img_link'] ) ? esc_url( stripslashes( $settings['next_img_link'] ) ) : ''; ?>"  /></label>
+							<label for="next_img_link"><input type="text" id="next_img_link" name="next_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?>" size="85" value="<?php echo ! empty( $settings['next_img_link'] ) ? esc_url( stripslashes( $settings['next_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
 							<br /><span style="color: #999;">i.e. <?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>

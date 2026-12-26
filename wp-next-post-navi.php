@@ -342,8 +342,12 @@ if(!class_exists('WPNextPostNavi')):
 				$settings['custom_next_text_color'] = isset($_POST['custom_next_text_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_text_color'] ) ) : "";
 				$settings['custom_next_sub_text_color'] = isset($_POST['custom_next_sub_text_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_sub_text_color'] ) ) : "";
 				$settings['navi_img']       = isset($_POST['navi_img']) ? "1" : "0" ;
-				$settings['pre_img_link']   = isset($_POST['pre_img_link']) ? esc_url_raw( wp_unslash( $_POST['pre_img_link'] ) ) : "";
-				$settings['next_img_link']  = isset($_POST['next_img_link']) ? esc_url_raw( wp_unslash( $_POST['next_img_link'] ) ) : "";
+				// Disabled fields are not submitted, so keep the saved image links.
+				foreach ( array( 'pre_img_link', 'next_img_link' ) as $img_link ) {
+					if ( isset( $_POST[ $img_link ] ) ) {
+						$settings[ $img_link ] = esc_url_raw( wp_unslash( $_POST[ $img_link ] ) );
+					}
+				}
 				
 				update_option("wp_next_post_navi_options", serialize($settings));
 				echo '<div class="updated fade"><p>' . esc_html__( 'Setting Updated!' ) . '</p></div>';
