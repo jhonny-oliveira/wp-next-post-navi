@@ -99,15 +99,15 @@ if(!class_exists('WPNextPostNavi')):
 					}
 				}
 			} else {
-				$pre_img  = isset( $options['pre_img_link'] ) ? esc_url( $options['pre_img_link'] ) : '';
-				$next_img = isset( $options['next_img_link'] ) ? esc_url( $options['next_img_link'] ) : '';
+				$pre_img  = esc_url( ! empty( $options['pre_img_link'] ) ? $options['pre_img_link'] : plugins_url( 'img/prev.png', __FILE__ ) );
+				$next_img = esc_url( ! empty( $options['next_img_link'] ) ? $options['next_img_link'] : plugins_url( 'img/next.png', __FILE__ ) );
 
-				$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '"><img src="' . $pre_img . '" /></a>' : '';
+				$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '"><img src="' . $pre_img . '" alt="' . esc_attr( 'Previous post: ' . $pre_post->post_title ) . '" /></a>' : '';
 				if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
-					$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '"><img src="' . $next_img . '" /></a>';
+					$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '"><img src="' . $next_img . '" alt="' . esc_attr( 'Next post: ' . $next_post->post_title ) . '" /></a>';
 				} else {
 					if ( isset( $options['comingsoon'] ) && $options['comingsoon'] != "no" ) {
-						$next_navigation = '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" />';
+						$next_navigation = '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" alt="' . esc_attr( ! empty( $options['custom_next_sub'] ) ? $options['custom_next_sub'] : 'Next Post Coming Soon...' ) . '" />';
 					}
 				}
 			}
