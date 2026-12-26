@@ -8,11 +8,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Fields are disabled while the option they depend on is off.
-$use_buttons   = '1' == $settings['is_button'];
-$custom_text   = 'yes' === $settings['is_custom'];
-$custom_arrows = '1' == $settings['is_custom_arrows'];
+$display       = $this->get_display( $settings );
+$use_buttons   = 'buttons' === $display;
+$text_links    = 'text' === $display;
+$custom_arrows = $text_links && '1' == $settings['is_custom_arrows'];
 $coming_soon   = 'no' !== $settings['comingsoon'];
-$use_images    = '1' == $settings['navi_img'];
+$use_images    = 'images' === $display;
+$custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 ?>
 <div class="wrap wp-next-post-navi-settings">
 	<hr class="wp-header-end" />
@@ -88,11 +90,11 @@ $use_images    = '1' == $settings['navi_img'];
 					<td>
 						<fieldset>
 							<legend class="screen-reader-text"><?php esc_html_e( 'Use Fancy Buttons', 'wp-next-post-navi' ); ?></legend>
-							<label for="is_button"><?php $this->checkbox( $settings, 'is_button', '1' ); ?> <?php esc_html_e( '(uncheck to show text links)', 'wp-next-post-navi' ); ?></label>
+							<label for="is_button"><?php $this->display_radio( 'is_button', 'buttons', $display ); ?> <?php esc_html_e( '(show links as buttons)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr>
+				<tr class="sub-setting">
 					<th scope="row"><?php esc_html_e( 'Button Corners', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
@@ -108,7 +110,7 @@ $use_images    = '1' == $settings['navi_img'];
 						</fieldset>
 					</td>
 				</tr>
-				<tr>
+				<tr class="sub-setting">
 					<th scope="row"><?php esc_html_e( 'Enable Button Shadow?', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
@@ -118,11 +120,76 @@ $use_images    = '1' == $settings['navi_img'];
 					</td>
 				</tr>
 				<tr>
+					<th scope="row"><?php esc_html_e( 'Use Text Links', 'wp-next-post-navi' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Use Text Links', 'wp-next-post-navi' ); ?></legend>
+							<label for="is_text"><?php $this->display_radio( 'is_text', 'text', $display ); ?> <?php esc_html_e( '(show links as text with arrows)', 'wp-next-post-navi' ); ?></label>
+						</fieldset>
+					</td>
+				</tr>
+				<tr class="sub-setting">
+					<th scope="row"><?php esc_html_e( 'Use Custom Arrows', 'wp-next-post-navi' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Use Custom Arrows', 'wp-next-post-navi' ); ?></legend>
+							<label for="is_custom_arrows"><?php $this->checkbox( $settings, 'is_custom_arrows', '1', $text_links ); ?> <?php esc_html_e( '(uncheck to use the default ◀ and ▶ arrows)', 'wp-next-post-navi' ); ?></label>
+						</fieldset>
+					</td>
+				</tr>
+				<tr class="sub-setting nested">
+					<th scope="row"><?php esc_html_e( 'Previous Arrow Text', 'wp-next-post-navi' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Previous Arrow Text', 'wp-next-post-navi' ); ?></legend>
+							<label for="custom_pre_arrow"><?php $this->text_field( $settings, 'custom_pre_arrow', 5, '◀', $custom_arrows ); ?> <i><?php esc_html_e( '(replaces the default ◀ arrow)', 'wp-next-post-navi' ); ?></i></label>
+						</fieldset>
+					</td>
+				</tr>
+				<tr class="sub-setting nested">
+					<th scope="row"><?php esc_html_e( 'Next Arrow Text', 'wp-next-post-navi' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Next Arrow Text', 'wp-next-post-navi' ); ?></legend>
+							<label for="custom_next_arrow"><?php $this->text_field( $settings, 'custom_next_arrow', 5, '▶', $custom_arrows ); ?> <i><?php esc_html_e( '(replaces the default ▶ arrow)', 'wp-next-post-navi' ); ?></i></label>
+						</fieldset>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Use Images', 'wp-next-post-navi' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Use Images', 'wp-next-post-navi' ); ?></legend>
+							<label for="navi_img"><?php $this->display_radio( 'navi_img', 'images', $display ); ?> <?php esc_html_e( '(show links as images)', 'wp-next-post-navi' ); ?></label>
+						</fieldset>
+					</td>
+				</tr>
+				<tr class="sub-setting">
+					<th scope="row"><?php esc_html_e( 'Previous Post Image', 'wp-next-post-navi' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Previous Post Image', 'wp-next-post-navi' ); ?></legend>
+							<label for="pre_img_link"><?php $this->text_field( $settings, 'pre_img_link', 70, plugins_url( 'img/prev.png', __FILE__ ), $use_images ); ?></label>
+							<br /><span class="example"><?php esc_html_e( 'i.e.', 'wp-next-post-navi' ); ?> <?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?></span>
+						</fieldset>
+					</td>
+				</tr>
+				<tr class="sub-setting">
+					<th scope="row"><?php esc_html_e( 'Next Post Image', 'wp-next-post-navi' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Next Post Image', 'wp-next-post-navi' ); ?></legend>
+							<label for="next_img_link"><?php $this->text_field( $settings, 'next_img_link', 70, plugins_url( 'img/next.png', __FILE__ ), $use_images ); ?></label>
+							<br /><span class="example"><?php esc_html_e( 'i.e.', 'wp-next-post-navi' ); ?> <?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?></span>
+						</fieldset>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php esc_html_e( 'Use Custom Text', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
 							<legend class="screen-reader-text"><?php esc_html_e( 'Use Custom Text', 'wp-next-post-navi' ); ?></legend>
-							<label for="is_custom"><?php $this->checkbox( $settings, 'is_custom', 'yes' ); ?> <?php esc_html_e( '(uncheck to show the post title)', 'wp-next-post-navi' ); ?></label>
+							<label for="is_custom"><?php $this->checkbox( $settings, 'is_custom', 'yes', ! $use_images ); ?> <?php esc_html_e( '(uncheck to show the post title)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
@@ -151,33 +218,6 @@ $use_images    = '1' == $settings['navi_img'];
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Use Custom Arrows', 'wp-next-post-navi' ); ?></th>
-					<td>
-						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Use Custom Arrows', 'wp-next-post-navi' ); ?></legend>
-							<label for="is_custom_arrows"><?php $this->checkbox( $settings, 'is_custom_arrows', '1' ); ?> <?php esc_html_e( '(uncheck to use the default ◀ and ▶ arrows; arrows only show on text links)', 'wp-next-post-navi' ); ?></label>
-						</fieldset>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Previous Arrow Text', 'wp-next-post-navi' ); ?></th>
-					<td>
-						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Previous Arrow Text', 'wp-next-post-navi' ); ?></legend>
-							<label for="custom_pre_arrow"><?php $this->text_field( $settings, 'custom_pre_arrow', 5, '◀', $custom_arrows ); ?> <i><?php esc_html_e( '(replaces the default ◀ arrow)', 'wp-next-post-navi' ); ?></i></label>
-						</fieldset>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Next Arrow Text', 'wp-next-post-navi' ); ?></th>
-					<td>
-						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Next Arrow Text', 'wp-next-post-navi' ); ?></legend>
-							<label for="custom_next_arrow"><?php $this->text_field( $settings, 'custom_next_arrow', 5, '▶', $custom_arrows ); ?> <i><?php esc_html_e( '(replaces the default ▶ arrow)', 'wp-next-post-navi' ); ?></i></label>
-						</fieldset>
-					</td>
-				</tr>
-				<tr>
 					<th scope="row"><?php esc_html_e( 'Show Next Post Coming Soon?', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
@@ -195,35 +235,6 @@ $use_images    = '1' == $settings['navi_img'];
 							<?php $this->text_field( $settings, 'custom_next_sub_text_color', 30, 'black', $coming_soon, __( 'Coming Soon Text Color', 'wp-next-post-navi' ) ); ?><br/>
 							<i><?php esc_html_e( 'Leave color blank for default black text', 'wp-next-post-navi' ); ?><br/><?php esc_html_e( 'and white when hovered', 'wp-next-post-navi' ); ?></i>
 							<label for="custom_next_sub_color" class="button-color"><strong><?php esc_html_e( 'Coming Soon Button Color:', 'wp-next-post-navi' ); ?></strong> <?php $this->text_field( $settings, 'custom_next_sub_color', 8, '#008CBA', $coming_soon ); ?><br/><strong><?php esc_html_e( 'Default Color:', 'wp-next-post-navi' ); ?></strong> #008CBA<br/><i><?php esc_html_e( 'Leave color blank for default button color', 'wp-next-post-navi' ); ?></i></label>
-						</fieldset>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Use Images', 'wp-next-post-navi' ); ?></th>
-					<td>
-						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Use Images', 'wp-next-post-navi' ); ?></legend>
-							<label for="navi_img"><?php $this->checkbox( $settings, 'navi_img', '1' ); ?> <?php esc_html_e( '(uncheck to disable images)', 'wp-next-post-navi' ); ?></label>
-						</fieldset>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Previous Post Image', 'wp-next-post-navi' ); ?></th>
-					<td>
-						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Previous Post Image', 'wp-next-post-navi' ); ?></legend>
-							<label for="pre_img_link"><?php $this->text_field( $settings, 'pre_img_link', 70, plugins_url( 'img/prev.png', __FILE__ ), $use_images ); ?></label>
-							<br /><span class="example"><?php esc_html_e( 'i.e.', 'wp-next-post-navi' ); ?> <?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?></span>
-						</fieldset>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Next Post Image', 'wp-next-post-navi' ); ?></th>
-					<td>
-						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Next Post Image', 'wp-next-post-navi' ); ?></legend>
-							<label for="next_img_link"><?php $this->text_field( $settings, 'next_img_link', 70, plugins_url( 'img/next.png', __FILE__ ), $use_images ); ?></label>
-							<br /><span class="example"><?php esc_html_e( 'i.e.', 'wp-next-post-navi' ); ?> <?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>
 				</tr>

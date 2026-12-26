@@ -73,6 +73,7 @@ Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To sho
 * Changed: WordPress 5.2 and PHP 7.0 are now required
 * Better support for screen readers and keyboards
 * The settings page now uses the WordPress Settings API
+* Choose between fancy buttons, text links and images with radio buttons, grouped with their own settings
 * All text can now be translated
 * "Navigate Within Category" no longer hides the navigation on post types without categories
 * Nothing is printed when there is no post to link to and no message to show

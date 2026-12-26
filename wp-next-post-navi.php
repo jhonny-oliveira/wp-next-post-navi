@@ -264,21 +264,33 @@ if(!class_exists('WPNextPostNavi')):
 			$input    = is_array( $input ) ? $input : array();
 			$settings = array_intersect_key( $this->get_wp_next_post_navi_options(), $this->get_defaults() );
 
-			foreach ( array( 'is_active', 'nav_within_cat', 'is_reversed', 'is_button', 'is_custom_arrows', 'navi_img' ) as $field ) {
+			// The form sends one display choice, which is stored as separate settings.
+			$display = $input['display'] ?? '';
+			if ( in_array( $display, array( 'buttons', 'text', 'images' ), true ) ) {
+				$input['is_button'] = 'buttons' === $display ? '1' : '0';
+				$input['navi_img']  = 'images' === $display ? '1' : '0';
+			}
+
+			foreach ( array( 'is_active', 'nav_within_cat', 'is_reversed', 'is_button', 'navi_img' ) as $field ) {
 				$settings[ $field ] = '1' == ( $input[ $field ] ?? '0' ) ? '1' : '0';
 			}
-			foreach ( array( 'is_custom', 'comingsoon' ) as $field ) {
-				$settings[ $field ] = 'yes' === ( $input[ $field ] ?? 'no' ) ? 'yes' : 'no';
-			}
+			$settings['comingsoon'] = 'yes' === ( $input['comingsoon'] ?? 'no' ) ? 'yes' : 'no';
 
 			$post_types             = array_filter( (array) ( $input['post_types'] ?? array() ), 'is_string' );
 			$settings['post_types'] = array_values( array_intersect( $post_types, array_keys( $this->get_available_post_types() ) ) );
 			$position               = $input['position'] ?? '';
 			$settings['position']   = in_array( $position, array( 'bottom', 'top', 'both' ), true ) ? $position : 'bottom';
 
-			// An unchecked shadow box is only an answer when buttons are on. Otherwise the box was disabled.
-			if ( isset( $input['shadow'] ) || '1' === $settings['is_button'] ) {
+			// An unchecked box only counts when the display choice allows it. Otherwise it was disabled.
+			$display = $this->get_display( $settings );
+			if ( isset( $input['shadow'] ) || 'buttons' === $display ) {
 				$settings['shadow'] = 'yes' === ( $input['shadow'] ?? 'no' ) ? 'yes' : 'no';
+			}
+			if ( isset( $input['is_custom'] ) || 'images' !== $display ) {
+				$settings['is_custom'] = 'yes' === ( $input['is_custom'] ?? 'no' ) ? 'yes' : 'no';
+			}
+			if ( isset( $input['is_custom_arrows'] ) || 'text' === $display ) {
+				$settings['is_custom_arrows'] = '1' == ( $input['is_custom_arrows'] ?? '0' ) ? '1' : '0';
 			}
 
 			// Disabled fields are not submitted, so only update the ones that were sent.
@@ -319,6 +331,31 @@ if(!class_exists('WPNextPostNavi')):
 		function field_name( $key )
 		{
 			return 'wp_next_post_navi_options[' . $key . ']';
+		}
+
+		/**
+		 * How links are shown: 'buttons', 'text' or 'images'.
+		 */
+		function get_display( $settings )
+		{
+			if ( '1' == $settings['navi_img'] ) {
+				return 'images';
+			}
+			return '1' == $settings['is_button'] ? 'buttons' : 'text';
+		}
+
+		/**
+		 * Print a radio button for one of the display choices.
+		 */
+		function display_radio( $id, $value, $current )
+		{
+			printf(
+				'<input type="radio" id="%1$s" name="%2$s" value="%3$s"%4$s />',
+				esc_attr( $id ),
+				esc_attr( $this->field_name( 'display' ) ),
+				esc_attr( $value ),
+				checked( $current, $value, false )
+			);
 		}
 
 		/**
