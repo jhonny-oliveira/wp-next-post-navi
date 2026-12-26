@@ -343,26 +343,9 @@ input[type="submit"]{
 <input type="hidden" name="business" value="VQHJQFUSBKVJ4" />
 <input type="hidden" name="item_name" value="WP Next Post Navigation Plugin" />
 <input type="hidden" name="currency_code" value="USD" />
-<input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-<img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+<input type="submit" class="button" value="Donate with PayPal" />
 </form>
 
-					</td>
-				</tr>
-				
-			</tbody>
-		</table>
-	</div>
-	
-	<br/>
-	
-	<div class="wp-social-box" style="width: 565px;">
-	<h3>Awesome Blog Posts</h3>
-		<table class="form-table">
-			<tbody>
-				<tr valign="top">
-					<td>
-		<script src="http://feeds.feedburner.com/WebMasterSuccess?format=sigpro" type="text/javascript" ></script><noscript><p>Subscribe to RSS headline updates from: <a href="http://feeds.feedburner.com/WebMasterSuccess"></a><br/>Powered by FeedBurner</p> </noscript>
 					</td>
 				</tr>
 				
@@ -378,8 +361,6 @@ input[type="submit"]{
 			<tbody>
 				<tr valign="top">
 					<td>
-						<img src="https://blogchat.net/images/blogchat-logo.png">
-						</br>
 						<strong><font size="4">Join BlogChat.net - A Forum Made Specially For Bloggers</font></strong>
 					</td>
 				</tr>
