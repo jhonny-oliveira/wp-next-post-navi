@@ -446,6 +446,7 @@ if(isset($WPNextPostNavi)){
 	add_filter('wp_head', array(&$WPNextPostNavi, 'wp_next_post_navi_HeadAction'));
 	add_filter('the_content', array(&$WPNextPostNavi, 'WP_Pre_Next_Navigation'));
 	add_filter('the_content', array(&$WPNextPostNavi, 'WP_Pre_Next_Navigation_Related'));
+	add_filter('plugin_action_links_' . plugin_basename(__FILE__), array(&$WPNextPostNavi, 'nc_settings_link'));
 	add_action('admin_menu', array(&$WPNextPostNavi, 'wp_admin_menu'));
 	add_action('wp_enqueue_scripts', array(&$WPNextPostNavi, 'wp_next_post_navi_stylesheet'));
 	add_shortcode('WPNextPrevious', array(&$WPNextPostNavi, 'WP_Custom_Next_Post_Navi'));
