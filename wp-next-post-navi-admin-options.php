@@ -97,7 +97,7 @@ input[type="submit"]{
 					<td>
 						<fieldset>
 							<legend class="hidden">Active</legend>
-							<label for="is_active"><input type="checkbox" name="is_active" value="1" <?php echo ( isset( $settings['is_active'] ) && $settings['is_active'] == "1" ) ? 'checked="checked"' : '' ; ?>  /> (check box to activate) </label>
+							<label for="is_active"><input type="checkbox" id="is_active" name="is_active" value="1" <?php echo ( isset( $settings['is_active'] ) && $settings['is_active'] == "1" ) ? 'checked="checked"' : '' ; ?>  /> (check box to activate) </label>
 						</fieldset>
 					</td>
 				</tr>
@@ -132,7 +132,7 @@ input[type="submit"]{
 					<td>
 						<fieldset>
 							<legend class="hidden">Navigate Within Category</legend>
-							<label for="nav_within_cat"><input type="checkbox" name="nav_within_cat" value="1" <?php echo ( isset( $settings['nav_within_cat'] ) && $settings['nav_within_cat'] == "1" ) ? 'checked="checked"' : '' ; ?>  /> (show the next post within the category) </label>
+							<label for="nav_within_cat"><input type="checkbox" id="nav_within_cat" name="nav_within_cat" value="1" <?php echo ( isset( $settings['nav_within_cat'] ) && $settings['nav_within_cat'] == "1" ) ? 'checked="checked"' : '' ; ?>  /> (show the next post within the category) </label>
 						</fieldset>
 					</td>
 				</tr>
@@ -141,7 +141,7 @@ input[type="submit"]{
 					<td>
 						<fieldset>
 							<legend class="hidden">Reverse Navigation</legend>
-							<label for="is_reversed"><input type="checkbox" name="is_reversed" value="1" <?php echo ( isset( $settings['is_reversed'] ) && $settings['is_reversed'] == "1" ) ? 'checked="checked"' : '' ; ?>  /> (Reverse Next/Previous Position) </label>
+							<label for="is_reversed"><input type="checkbox" id="is_reversed" name="is_reversed" value="1" <?php echo ( isset( $settings['is_reversed'] ) && $settings['is_reversed'] == "1" ) ? 'checked="checked"' : '' ; ?>  /> (Reverse Next/Previous Position) </label>
 						</fieldset>
 					</td>
 				</tr>
@@ -159,7 +159,7 @@ input[type="submit"]{
 					<td>
 						<fieldset>
 							<legend class="hidden">Button</legend>
-							<label for="is_button"><input type="checkbox" name="is_button" value="1" <?php echo ( isset( $settings['is_button'] ) && $settings['is_button'] == "1" ) ? 'checked="checked"' : '' ; ?>  />(uncheck to show text links)</label>
+							<label for="is_button"><input type="checkbox" id="is_button" name="is_button" value="1" <?php echo ( isset( $settings['is_button'] ) && $settings['is_button'] == "1" ) ? 'checked="checked"' : '' ; ?>  />(uncheck to show text links)</label>
 						</fieldset>
 												<fieldset>
 							<legend class="hidden">Corners</legend>
@@ -195,8 +195,8 @@ input[type="submit"]{
 					<th scope="row" style="width: 100px;">Previous Post Text<br/><br/>Previous Post Text Color</th>
 					<td>
 						<fieldset>
-							<label for="custom_pre"><input type="text" name="custom_pre" size="30" placeholder="Previous Post" value="<?php echo ! empty( $settings['custom_pre'] ) ? esc_attr( stripslashes( $settings['custom_pre'] ) ) : ''; ?>"  /><br/><input type="text" name="custom_pre_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_pre_text_color'] ) ? esc_attr( stripslashes( $settings['custom_pre_text_color'] ) ) : ''; ?>"  /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
-							<label for="custom_pre_color" style="float:right"><strong>Previous Button Color:</strong> <input type="text" name="custom_pre_color" size="8"  placeholder="#4CAF50" value="<?php echo ! empty( $settings['custom_pre_color'] ) ? esc_attr( stripslashes( $settings['custom_pre_color'] ) ) : ''; ?>"  /><br/><strong>Default Color:</strong> #4CAF50<br/><i>Leave color blank for default button color</i></label>
+							<label for="custom_pre"><input type="text" id="custom_pre" name="custom_pre" size="30" placeholder="Previous Post" value="<?php echo ! empty( $settings['custom_pre'] ) ? esc_attr( stripslashes( $settings['custom_pre'] ) ) : ''; ?>"  /><br/><input type="text" name="custom_pre_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_pre_text_color'] ) ? esc_attr( stripslashes( $settings['custom_pre_text_color'] ) ) : ''; ?>"  /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
+							<label for="custom_pre_color" style="float:right"><strong>Previous Button Color:</strong> <input type="text" id="custom_pre_color" name="custom_pre_color" size="8"  placeholder="#4CAF50" value="<?php echo ! empty( $settings['custom_pre_color'] ) ? esc_attr( stripslashes( $settings['custom_pre_color'] ) ) : ''; ?>"  /><br/><strong>Default Color:</strong> #4CAF50<br/><i>Leave color blank for default button color</i></label>
 						</fieldset>
 					</td>
 				</tr>
@@ -204,9 +204,9 @@ input[type="submit"]{
 					<th scope="row" style="width: 100px;">Next Post Text<br/><br/>Next Post Text Color</th>
 					<td>
 						<fieldset>
-							<label for="custom_next"><input type="text" name="custom_next" size="30" placeholder="Next Post" value="<?php echo ! empty( $settings['custom_next'] ) ? esc_attr( stripslashes( $settings['custom_next'] ) ) : ''; ?>"  /><br/><input type="text" name="custom_next_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_next_text_color'] ) ? esc_attr( stripslashes( $settings['custom_next_text_color'] ) ) : ''; ?>"  /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
+							<label for="custom_next"><input type="text" id="custom_next" name="custom_next" size="30" placeholder="Next Post" value="<?php echo ! empty( $settings['custom_next'] ) ? esc_attr( stripslashes( $settings['custom_next'] ) ) : ''; ?>"  /><br/><input type="text" name="custom_next_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_next_text_color'] ) ? esc_attr( stripslashes( $settings['custom_next_text_color'] ) ) : ''; ?>"  /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
 						
-							<label for="custom_next_color" style="float:right"><strong>Next Button Color:</strong> <input type="text" name="custom_next_color" size="8" placeholder="#008CBA"  value="<?php echo ! empty( $settings['custom_next_color'] ) ? esc_attr( stripslashes( $settings['custom_next_color'] ) ) : ''; ?>"  /><br/><strong>Default Color:</strong> #008CBA<br/><i>Leave color blank for default button color</i></label>
+							<label for="custom_next_color" style="float:right"><strong>Next Button Color:</strong> <input type="text" id="custom_next_color" name="custom_next_color" size="8" placeholder="#008CBA"  value="<?php echo ! empty( $settings['custom_next_color'] ) ? esc_attr( stripslashes( $settings['custom_next_color'] ) ) : ''; ?>"  /><br/><strong>Default Color:</strong> #008CBA<br/><i>Leave color blank for default button color</i></label>
 						</fieldset>
 					</td>
 				</tr>
@@ -265,9 +265,9 @@ input[type="submit"]{
 					<th scope="row" style="width: 100px;">Coming Soon Text<br/><br/>Coming Soon Text Color</th>
 					<td>
 						<fieldset>
-							<label for="custom_next_sub"><input type="text" name="custom_next_sub" size="30" placeholder="Next Post Coming Soon..." value="<?php echo ! empty( $settings['custom_next_sub'] ) ? esc_attr( stripslashes( $settings['custom_next_sub'] ) ) : ''; ?>"  /><br/><input type="text" name="custom_next_sub_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_next_sub_text_color'] ) ? esc_attr( stripslashes( $settings['custom_next_sub_text_color'] ) ) : ''; ?>"  /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
+							<label for="custom_next_sub"><input type="text" id="custom_next_sub" name="custom_next_sub" size="30" placeholder="Next Post Coming Soon..." value="<?php echo ! empty( $settings['custom_next_sub'] ) ? esc_attr( stripslashes( $settings['custom_next_sub'] ) ) : ''; ?>"  /><br/><input type="text" name="custom_next_sub_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_next_sub_text_color'] ) ? esc_attr( stripslashes( $settings['custom_next_sub_text_color'] ) ) : ''; ?>"  /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
 						
-							<label for="custom_next_sub_color" style="float:right"><strong>Coming Soon Button Color:</strong> <input type="text" name="custom_next_sub_color" size="8" placeholder="#008CBA"  value="<?php echo ! empty( $settings['custom_next_sub_color'] ) ? esc_attr( stripslashes( $settings['custom_next_sub_color'] ) ) : ''; ?>"  /><br/><strong>Default Color:</strong> #008CBA<br/><i>Leave color blank for default button color</i></label>
+							<label for="custom_next_sub_color" style="float:right"><strong>Coming Soon Button Color:</strong> <input type="text" id="custom_next_sub_color" name="custom_next_sub_color" size="8" placeholder="#008CBA"  value="<?php echo ! empty( $settings['custom_next_sub_color'] ) ? esc_attr( stripslashes( $settings['custom_next_sub_color'] ) ) : ''; ?>"  /><br/><strong>Default Color:</strong> #008CBA<br/><i>Leave color blank for default button color</i></label>
 						</fieldset>
 					</td>
 				</tr>
@@ -277,7 +277,7 @@ input[type="submit"]{
 					<td>
 						<fieldset>
 							<legend class="hidden">Use Images</legend>
-							<label for="navi_img"><input type="checkbox" name="navi_img" value="1" <?php echo ( isset( $settings['navi_img'] ) && $settings['navi_img'] == "1" ) ? 'checked="checked"' : '' ; ?>  />(uncheck to disable images)</label>
+							<label for="navi_img"><input type="checkbox" id="navi_img" name="navi_img" value="1" <?php echo ( isset( $settings['navi_img'] ) && $settings['navi_img'] == "1" ) ? 'checked="checked"' : '' ; ?>  />(uncheck to disable images)</label>
 						</fieldset>
 					</td>
 				</tr>
@@ -286,7 +286,7 @@ input[type="submit"]{
 					<td>
 						<fieldset>
 							<legend class="hidden">Previous Post Image</legend>
-							<label for="pre_img_link"><input type="text" name="pre_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?>" size="85" value="<?php echo ! empty( $settings['pre_img_link'] ) ? esc_url( stripslashes( $settings['pre_img_link'] ) ) : ''; ?>"  /></label>
+							<label for="pre_img_link"><input type="text" id="pre_img_link" name="pre_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?>" size="85" value="<?php echo ! empty( $settings['pre_img_link'] ) ? esc_url( stripslashes( $settings['pre_img_link'] ) ) : ''; ?>"  /></label>
 							<br /><span style="color: #999;">i.e. <?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>
@@ -296,7 +296,7 @@ input[type="submit"]{
 					<td>
 						<fieldset>
 							<legend class="hidden">Next Post Image</legend>
-							<label for="next_img_link"><input type="text" name="next_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?>" size="85" value="<?php echo ! empty( $settings['next_img_link'] ) ? esc_url( stripslashes( $settings['next_img_link'] ) ) : ''; ?>"  /></label>
+							<label for="next_img_link"><input type="text" id="next_img_link" name="next_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?>" size="85" value="<?php echo ! empty( $settings['next_img_link'] ) ? esc_url( stripslashes( $settings['next_img_link'] ) ) : ''; ?>"  /></label>
 							<br /><span style="color: #999;">i.e. <?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>
