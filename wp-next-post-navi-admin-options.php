@@ -193,28 +193,40 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 						</fieldset>
 					</td>
 				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Previous Post Text', 'wp-next-post-navi' ); ?><br/><br/><?php esc_html_e( 'Previous Post Text Color', 'wp-next-post-navi' ); ?></th>
+				<tr class="columns-row">
+					<th scope="row"><label for="custom_pre"><?php esc_html_e( 'Previous Post Text', 'wp-next-post-navi' ); ?></label></th>
 					<td>
-						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Previous Post Text', 'wp-next-post-navi' ); ?></legend>
-							<label for="custom_pre"><?php $this->text_field( $settings, 'custom_pre', 30, __( 'Previous Post', 'wp-next-post-navi' ), $custom_text ); ?></label><br/>
-							<?php $this->text_field( $settings, 'custom_pre_text_color', 30, 'black', $custom_text, __( 'Previous Post Text Color', 'wp-next-post-navi' ) ); ?><br/>
-							<i><?php esc_html_e( 'Leave color blank for default black text', 'wp-next-post-navi' ); ?><br/><?php esc_html_e( 'and white when hovered', 'wp-next-post-navi' ); ?></i>
-							<label for="custom_pre_color" class="button-color"><strong><?php esc_html_e( 'Previous Button Color:', 'wp-next-post-navi' ); ?></strong> <?php $this->text_field( $settings, 'custom_pre_color', 8, '#4CAF50', $custom_text ); ?><br/><strong><?php esc_html_e( 'Default Color:', 'wp-next-post-navi' ); ?></strong> #4CAF50<br/><i><?php esc_html_e( 'Leave color blank for default button color', 'wp-next-post-navi' ); ?></i></label>
-						</fieldset>
+						<div class="columns">
+							<div class="column"><?php $this->text_field( $settings, 'custom_pre', 30, __( 'Previous Post', 'wp-next-post-navi' ), $custom_text ); ?></div>
+							<div class="column"><label for="custom_pre_color"><strong><?php esc_html_e( 'Previous Button Color:', 'wp-next-post-navi' ); ?></strong></label> <?php $this->text_field( $settings, 'custom_pre_color', 8, '#4CAF50', $custom_text ); ?></div>
+						</div>
 					</td>
 				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Next Post Text', 'wp-next-post-navi' ); ?><br/><br/><?php esc_html_e( 'Next Post Text Color', 'wp-next-post-navi' ); ?></th>
+				<tr class="columns-row">
+					<th scope="row"><label for="custom_pre_text_color"><?php esc_html_e( 'Previous Post Text Color', 'wp-next-post-navi' ); ?></label></th>
 					<td>
-						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Next Post Text', 'wp-next-post-navi' ); ?></legend>
-							<label for="custom_next"><?php $this->text_field( $settings, 'custom_next', 30, __( 'Next Post', 'wp-next-post-navi' ), $custom_text ); ?></label><br/>
-							<?php $this->text_field( $settings, 'custom_next_text_color', 30, 'black', $custom_text, __( 'Next Post Text Color', 'wp-next-post-navi' ) ); ?><br/>
-							<i><?php esc_html_e( 'Leave color blank for default black text', 'wp-next-post-navi' ); ?><br/><?php esc_html_e( 'and white when hovered', 'wp-next-post-navi' ); ?></i>
-							<label for="custom_next_color" class="button-color"><strong><?php esc_html_e( 'Next Button Color:', 'wp-next-post-navi' ); ?></strong> <?php $this->text_field( $settings, 'custom_next_color', 8, '#008CBA', $custom_text ); ?><br/><strong><?php esc_html_e( 'Default Color:', 'wp-next-post-navi' ); ?></strong> #008CBA<br/><i><?php esc_html_e( 'Leave color blank for default button color', 'wp-next-post-navi' ); ?></i></label>
-						</fieldset>
+						<div class="columns">
+							<div class="column"><?php $this->text_field( $settings, 'custom_pre_text_color', 30, 'black', $custom_text ); ?><br/><i><?php esc_html_e( 'Leave color blank for default black text', 'wp-next-post-navi' ); ?> <?php esc_html_e( 'and white when hovered', 'wp-next-post-navi' ); ?></i></div>
+							<div class="column"><strong><?php esc_html_e( 'Default Color:', 'wp-next-post-navi' ); ?></strong> #4CAF50<br/><i><?php esc_html_e( 'Leave color blank for default button color', 'wp-next-post-navi' ); ?></i></div>
+						</div>
+					</td>
+				</tr>
+				<tr class="columns-row">
+					<th scope="row"><label for="custom_next"><?php esc_html_e( 'Next Post Text', 'wp-next-post-navi' ); ?></label></th>
+					<td>
+						<div class="columns">
+							<div class="column"><?php $this->text_field( $settings, 'custom_next', 30, __( 'Next Post', 'wp-next-post-navi' ), $custom_text ); ?></div>
+							<div class="column"><label for="custom_next_color"><strong><?php esc_html_e( 'Next Button Color:', 'wp-next-post-navi' ); ?></strong></label> <?php $this->text_field( $settings, 'custom_next_color', 8, '#008CBA', $custom_text ); ?></div>
+						</div>
+					</td>
+				</tr>
+				<tr class="columns-row">
+					<th scope="row"><label for="custom_next_text_color"><?php esc_html_e( 'Next Post Text Color', 'wp-next-post-navi' ); ?></label></th>
+					<td>
+						<div class="columns">
+							<div class="column"><?php $this->text_field( $settings, 'custom_next_text_color', 30, 'black', $custom_text ); ?><br/><i><?php esc_html_e( 'Leave color blank for default black text', 'wp-next-post-navi' ); ?> <?php esc_html_e( 'and white when hovered', 'wp-next-post-navi' ); ?></i></div>
+							<div class="column"><strong><?php esc_html_e( 'Default Color:', 'wp-next-post-navi' ); ?></strong> #008CBA<br/><i><?php esc_html_e( 'Leave color blank for default button color', 'wp-next-post-navi' ); ?></i></div>
+						</div>
 					</td>
 				</tr>
 				<tr>
@@ -226,16 +238,22 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 						</fieldset>
 					</td>
 				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Coming Soon Text', 'wp-next-post-navi' ); ?><br/><br/><?php esc_html_e( 'Coming Soon Text Color', 'wp-next-post-navi' ); ?></th>
+				<tr class="columns-row">
+					<th scope="row"><label for="custom_next_sub"><?php esc_html_e( 'Coming Soon Text', 'wp-next-post-navi' ); ?></label></th>
 					<td>
-						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Coming Soon Text', 'wp-next-post-navi' ); ?></legend>
-							<label for="custom_next_sub"><?php $this->text_field( $settings, 'custom_next_sub', 30, __( 'Next Post Coming Soon...', 'wp-next-post-navi' ), $coming_soon ); ?></label><br/>
-							<?php $this->text_field( $settings, 'custom_next_sub_text_color', 30, 'black', $coming_soon, __( 'Coming Soon Text Color', 'wp-next-post-navi' ) ); ?><br/>
-							<i><?php esc_html_e( 'Leave color blank for default black text', 'wp-next-post-navi' ); ?><br/><?php esc_html_e( 'and white when hovered', 'wp-next-post-navi' ); ?></i>
-							<label for="custom_next_sub_color" class="button-color"><strong><?php esc_html_e( 'Coming Soon Button Color:', 'wp-next-post-navi' ); ?></strong> <?php $this->text_field( $settings, 'custom_next_sub_color', 8, '#008CBA', $coming_soon ); ?><br/><strong><?php esc_html_e( 'Default Color:', 'wp-next-post-navi' ); ?></strong> #008CBA<br/><i><?php esc_html_e( 'Leave color blank for default button color', 'wp-next-post-navi' ); ?></i></label>
-						</fieldset>
+						<div class="columns">
+							<div class="column"><?php $this->text_field( $settings, 'custom_next_sub', 30, __( 'Next Post Coming Soon...', 'wp-next-post-navi' ), $coming_soon ); ?></div>
+							<div class="column"><label for="custom_next_sub_color"><strong><?php esc_html_e( 'Coming Soon Button Color:', 'wp-next-post-navi' ); ?></strong></label> <?php $this->text_field( $settings, 'custom_next_sub_color', 8, '#008CBA', $coming_soon ); ?></div>
+						</div>
+					</td>
+				</tr>
+				<tr class="columns-row">
+					<th scope="row"><label for="custom_next_sub_text_color"><?php esc_html_e( 'Coming Soon Text Color', 'wp-next-post-navi' ); ?></label></th>
+					<td>
+						<div class="columns">
+							<div class="column"><?php $this->text_field( $settings, 'custom_next_sub_text_color', 30, 'black', $coming_soon ); ?><br/><i><?php esc_html_e( 'Leave color blank for default black text', 'wp-next-post-navi' ); ?> <?php esc_html_e( 'and white when hovered', 'wp-next-post-navi' ); ?></i></div>
+							<div class="column"><strong><?php esc_html_e( 'Default Color:', 'wp-next-post-navi' ); ?></strong> #008CBA<br/><i><?php esc_html_e( 'Leave color blank for default button color', 'wp-next-post-navi' ); ?></i></div>
+						</div>
 					</td>
 				</tr>
 			</table>

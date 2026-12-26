@@ -374,18 +374,17 @@ if(!class_exists('WPNextPostNavi')):
 		}
 
 		/**
-		 * Print a settings text field. Pass $label only when no <label> points to it.
+		 * Print a settings text field.
 		 */
-		function text_field( $settings, $key, $size, $placeholder, $enabled, $label = '' )
+		function text_field( $settings, $key, $size, $placeholder, $enabled )
 		{
 			printf(
-				'<input type="text" id="%1$s" name="%2$s" size="%3$d" placeholder="%4$s" value="%5$s"%6$s%7$s />',
+				'<input type="text" id="%1$s" name="%2$s" size="%3$d" placeholder="%4$s" value="%5$s"%6$s />',
 				esc_attr( $key ),
 				esc_attr( $this->field_name( $key ) ),
 				(int) $size,
 				esc_attr( $placeholder ),
 				esc_attr( $settings[ $key ] ),
-				'' === $label ? '' : ' aria-label="' . esc_attr( $label ) . '"',
 				disabled( $enabled, false, false )
 			);
 		}
