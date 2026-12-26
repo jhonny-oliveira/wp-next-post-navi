@@ -22,6 +22,8 @@ if(version_compare($wp_version, "3.0", "<"))
 
 if(!class_exists('WPNextPostNavi')):
 	class WPNextPostNavi{
+		const VERSION = '1.8.4';
+
 		private $config = array('hasImage'=>'','prePost'=>'','nextPost'=>'','is_reversed'=>false,'is_active'=>false);
 		function load_settings()
 		{
@@ -358,7 +360,10 @@ function nc_settings_link( $links ) {
 		}
 
 		function wp_next_post_navi_stylesheet() {
-			wp_register_style( 'wp-next-post-navi-style', plugins_url('style.css', __FILE__) );
+			if ( ! is_single() ) {
+				return;
+			}
+			wp_register_style( 'wp-next-post-navi-style', plugins_url('style.css', __FILE__), array(), self::VERSION );
 			wp_enqueue_style( 'wp-next-post-navi-style' );
 		}
 		function wp_next_post_navi_HeadAction()
