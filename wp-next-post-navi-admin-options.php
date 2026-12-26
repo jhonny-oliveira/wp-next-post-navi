@@ -193,7 +193,7 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 						</fieldset>
 					</td>
 				</tr>
-				<tr class="columns-row">
+				<tr class="sub-setting columns-row">
 					<th scope="row"><label for="custom_pre"><?php esc_html_e( 'Previous Post Text', 'wp-next-post-navi' ); ?></label></th>
 					<td>
 						<div class="columns">
@@ -202,7 +202,7 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 						</div>
 					</td>
 				</tr>
-				<tr class="columns-row">
+				<tr class="sub-setting columns-row">
 					<th scope="row"><label for="custom_pre_text_color"><?php esc_html_e( 'Previous Post Text Color', 'wp-next-post-navi' ); ?></label></th>
 					<td>
 						<div class="columns">
@@ -211,7 +211,7 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 						</div>
 					</td>
 				</tr>
-				<tr class="columns-row">
+				<tr class="sub-setting columns-row">
 					<th scope="row"><label for="custom_next"><?php esc_html_e( 'Next Post Text', 'wp-next-post-navi' ); ?></label></th>
 					<td>
 						<div class="columns">
@@ -220,7 +220,7 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 						</div>
 					</td>
 				</tr>
-				<tr class="columns-row">
+				<tr class="sub-setting columns-row">
 					<th scope="row"><label for="custom_next_text_color"><?php esc_html_e( 'Next Post Text Color', 'wp-next-post-navi' ); ?></label></th>
 					<td>
 						<div class="columns">
@@ -238,7 +238,7 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 						</fieldset>
 					</td>
 				</tr>
-				<tr class="columns-row">
+				<tr class="sub-setting columns-row">
 					<th scope="row"><label for="custom_next_sub"><?php esc_html_e( 'Coming Soon Text', 'wp-next-post-navi' ); ?></label></th>
 					<td>
 						<div class="columns">
@@ -247,7 +247,7 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 						</div>
 					</td>
 				</tr>
-				<tr class="columns-row">
+				<tr class="sub-setting columns-row">
 					<th scope="row"><label for="custom_next_sub_text_color"><?php esc_html_e( 'Coming Soon Text Color', 'wp-next-post-navi' ); ?></label></th>
 					<td>
 						<div class="columns">
