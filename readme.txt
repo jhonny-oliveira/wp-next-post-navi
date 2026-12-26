@@ -1,10 +1,10 @@
 === WP Next Post Navi ===
 
 Contributors: kharim
-Tags: next post, previous post, next post link, previous post link, post navigation, wp post navigation, next and previous post
+Tags: next post, previous post, next post link, previous post link, post navigation
 Version: 1.8.5
-Requires at least: 3.0
-Tested up to: 7.1.3
+Requires at least: 5.2
+Tested up to: 7.1
 Stable tag: 1.8.5
 Requires PHP: 7.0
 License: https://www.gnu.org/licenses/gpl.html
@@ -67,88 +67,88 @@ Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To sho
 
 == Changelog ==
 
-1.8.5
-*Changed: navigation now shows on posts only by default. Enable other post types under "Show On" in the settings
-*Changed: button styles no longer affect other buttons on your site
-*Changed: buttons with a blank color now use the documented default color
-*Feature added to change the arrow text of text links, with a checkbox to turn it on or off
-*Removed third-party script and images from the settings page
-*Removed the plugin information, donation, blog posts and forum boxes from the settings page
-*Removed the donation links from the plugin description and readme
-*Navigation no longer appears in excerpts, attachments or secondary loops
-*Default images are used when no custom image is set, and images have alt text
-*Untitled posts are linked instead of showing "Coming Soon"
-*[WPNextPrevious] shortcode now works in templates
-*rgb() and hsl() text colors fixed
-*Settings link added to the Plugins page
-*Labels on the settings page are clickable
-*"Use Custom Text", "Show Next Post Coming Soon?" and "Enable Button Shadow?" are now checkboxes
-*Button, custom text, arrow text, image and coming soon fields are disabled while their option is off
-*Backslashes in custom CSS are kept
+= 1.8.5 =
+* Changed: navigation now shows on posts only by default. Enable other post types under "Show On" in the settings
+* Changed: button styles no longer affect other buttons on your site
+* Changed: buttons with a blank color now use the documented default color
+* Feature added to change the arrow text of text links, with a checkbox to turn it on or off
+* Removed third-party script and images from the settings page
+* Removed the plugin information, donation, blog posts and forum boxes from the settings page
+* Removed the donation links from the plugin description and readme
+* Navigation no longer appears in excerpts, attachments or secondary loops
+* Default images are used when no custom image is set, and images have alt text
+* Untitled posts are linked instead of showing "Coming Soon"
+* [WPNextPrevious] shortcode now works in templates
+* rgb() and hsl() text colors fixed
+* Settings link added to the Plugins page
+* Labels on the settings page are clickable
+* "Use Custom Text", "Show Next Post Coming Soon?" and "Enable Button Shadow?" are now checkboxes
+* Button, custom text, arrow text, image and coming soon fields are disabled while their option is off
+* Backslashes in custom CSS are kept
 
-1.8.4
-*Fix Stored XSS vulnerability (CVE-2024-34793)
+= 1.8.4 =
+* Fix Stored XSS vulnerability (CVE-2024-34793)
 
-1.8.3
-*New feature added to have rounded corners on Fancy Buttons
+= 1.8.3 =
+* New feature added to have rounded corners on Fancy Buttons
 
-1.8.2
-*Feature added to enable or disable Fancy Button shadow
+= 1.8.2 =
+* Feature added to enable or disable Fancy Button shadow
 
-1.8.1
-*"Next Post Coming Soon..." text size fixed
-*Changed "Use Custom Text" from a checkbox to a drop down select
-*Plugin description and installation instructions updated
-*Few minor bug fixes
+= 1.8.1 =
+* "Next Post Coming Soon..." text size fixed
+* Changed "Use Custom Text" from a checkbox to a drop down select
+* Plugin description and installation instructions updated
+* Few minor bug fixes
 
-1.8
-*Multiple bug errors fixed
-*You can now change the "Next Post Coming Soon..." text
-*Change the next post coming soon color
-*Change the next post coming soon text color
+= 1.8 =
+* Multiple bug errors fixed
+* You can now change the "Next Post Coming Soon..." text
+* Change the next post coming soon color
+* Change the next post coming soon text color
 
-1.7
-*Added "Next Post Coming Soon"
-*New Donation button added in menu settings
-*Added a section with awesome blog posts from plugin author's blog
-*Minor bug fixes has been done on the plugin
-*Plugin description and information updated
+= 1.7 =
+* Added "Next Post Coming Soon"
+* New Donation button added in menu settings
+* Added a section with awesome blog posts from plugin author's blog
+* Minor bug fixes has been done on the plugin
+* Plugin description and information updated
 
-1.6
-*You can use your own images for Previous Post or Next Post link
+= 1.6 =
+* You can use your own images for Previous Post or Next Post link
 
-1.5.6
-*WP Next Post Navi admin settings updated
+= 1.5.6 =
+* WP Next Post Navi admin settings updated
 
-1.5.4
-*Minor bug error fixed for button hover shadow
+= 1.5.4 =
+* Minor bug error fixed for button hover shadow
 
-1.5.3
-*Minor bug error fixed in admin panel
+= 1.5.3 =
+* Minor bug error fixed in admin panel
 
 = 1.5.2 =
-*Hover over links post title bug fixed
+* Hover over links post title bug fixed
 
 = 1.5.1 =
-*Few minor bugs fixed
+* Few minor bugs fixed
 
 = 1.5 =
-*Admin Menu added (Settings>WP Next Post Navi)
-*Enable plugin or disable using check box
-*Position of button added (below post, above post or both)
-*Navigate Within Post Category added
-*Reverse Navigation added
-*CSS Code for links added
-*Enable or disable button for for links added
-*Option to change previous post or next post text
-*Shortcode removed
+* Admin Menu added (Settings>WP Next Post Navi)
+* Enable plugin or disable using check box
+* Position of button added (below post, above post or both)
+* Navigate Within Post Category added
+* Reverse Navigation added
+* CSS Code for links added
+* Enable or disable button for for links added
+* Option to change previous post or next post text
+* Shortcode removed
 
 = 1.0.3 =
-*Few bugs were discovered and they were fixed.
+* Few bugs were discovered and they were fixed.
 
 = 1.0.2 =
-*Screenshots added.
-*Plugin description updated.
+* Screenshots added.
+* Plugin description updated.
 
 = 1.0 =
-*First version is live.
+* First version is live.
