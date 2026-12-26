@@ -117,6 +117,17 @@ input[type="submit"]{
 					</td>
 				</tr>
 				<tr valign="top">
+					<th scope="row" style="width: 100px;">Show On</th>
+					<td>
+						<fieldset>
+							<legend class="hidden">Post Types</legend>
+							<?php foreach ( $this->get_available_post_types() as $post_type ) : ?>
+							<label for="post_type_<?php echo esc_attr( $post_type->name ); ?>"><input type="checkbox" id="post_type_<?php echo esc_attr( $post_type->name ); ?>" name="post_types[]" value="<?php echo esc_attr( $post_type->name ); ?>" <?php checked( in_array( $post_type->name, (array) ( $settings['post_types'] ?? array( 'post' ) ), true ) ); ?> /> <?php echo esc_html( $post_type->labels->name ); ?></label><br />
+							<?php endforeach; ?>
+						</fieldset>
+					</td>
+				</tr>
+				<tr valign="top">
 					<th scope="row" style="width: 100px;">Navigate Within Category</th>
 					<td>
 						<fieldset>

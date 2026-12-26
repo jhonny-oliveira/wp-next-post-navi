@@ -123,9 +123,38 @@ if(!class_exists('WPNextPostNavi')):
 			$this->config["comingsoon"] = $options['comingsoon'] ?? 'yes';
 			$this->config["related"] = $options['related'] ?? 'yes';
 		}
+		/**
+		 * Post types that can show the navigation. Pages and attachments are not supported.
+		 */
+		function get_available_post_types()
+		{
+			$post_types = get_post_types( array( 'public' => true ), 'objects' );
+			unset( $post_types['page'], $post_types['attachment'] );
+			return $post_types;
+		}
+
+		/**
+		 * Whether the content being filtered is the main content of an enabled single post.
+		 */
+		function is_main_post_content()
+		{
+			if ( ! is_single() || ! in_the_loop() || ! is_main_query() ) {
+				return false;
+			}
+			// Skip generated excerpts, and other posts rendered inside the main loop.
+			if ( doing_filter( 'get_the_excerpt' ) || get_the_ID() !== get_queried_object_id() ) {
+				return false;
+			}
+			$options    = $this->get_wp_next_post_navi_options();
+			$post_types = $options['post_types'] ?? array( 'post' );
+			return in_array( get_post_type(), (array) $post_types, true );
+		}
+
 		function WP_Pre_Next_Navigation($content)
 		{
-			global $post;
+			if ( ! $this->is_main_post_content() ) {
+				return $content;
+			}
 			$this->load_settings();
 			if($this->config["is_active"] == "1"){
 				if(is_single()){
@@ -255,6 +284,8 @@ if(!class_exists('WPNextPostNavi')):
 				check_admin_referer('wp-next-post-navi-by-kharim');
 				$settings['nav_within_cat'] = isset($_POST['nav_within_cat'])   ? "1" : "0" ;
 				$settings['is_active']      = isset($_POST['is_active'])        ? "1" : "0" ;
+				$post_types                 = isset( $_POST['post_types'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['post_types'] ) ) : array();
+				$settings['post_types']     = array_values( array_intersect( $post_types, array_keys( $this->get_available_post_types() ) ) );
 				$settings['is_reversed']    = isset($_POST['is_reversed'])      ? "1" : "0" ;
 				$position                   = sanitize_key( $_POST['position'] ?? 'bottom' );
 				$settings['position']       = in_array( $position, array( 'bottom', 'top', 'both' ), true ) ? $position : 'bottom';
@@ -327,6 +358,7 @@ function nc_settings_link( $links ) {
 			$options = array(
 				'is_active'         => $options["is_active"]        ?? '1',
 				'is_reversed'       => $options["is_reversed"]      ?? '0',
+				'post_types'        => $options["post_types"]       ?? array( 'post' ),
 				'position'          => $options["position"]         ?? 'bottom',
 				'comingsoon'        => $options["comingsoon"]       ?? 'yes',
 				'is_custom'         => $options["is_custom"]        ?? 'yes',
