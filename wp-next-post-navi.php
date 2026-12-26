@@ -328,8 +328,12 @@ if(!class_exists('WPNextPostNavi')):
 				$settings['custom_pre']     = isset($_POST['custom_pre']) ? sanitize_text_field( wp_unslash( $_POST['custom_pre'] ) ) : "";
 				$settings['custom_next']    = isset($_POST['custom_next']) ? sanitize_text_field( wp_unslash( $_POST['custom_next'] ) ) : "";
 				$settings['is_custom_arrows']   = isset($_POST['is_custom_arrows']) ? "1" : "0" ;
-				$settings['custom_pre_arrow']   = isset($_POST['custom_pre_arrow']) ? sanitize_text_field( wp_unslash( $_POST['custom_pre_arrow'] ) ) : "";
-				$settings['custom_next_arrow']  = isset($_POST['custom_next_arrow']) ? sanitize_text_field( wp_unslash( $_POST['custom_next_arrow'] ) ) : "";
+				// Disabled fields are not submitted, so keep the saved arrow text.
+				foreach ( array( 'custom_pre_arrow', 'custom_next_arrow' ) as $arrow ) {
+					if ( isset( $_POST[ $arrow ] ) ) {
+						$settings[ $arrow ] = sanitize_text_field( wp_unslash( $_POST[ $arrow ] ) );
+					}
+				}
 				$settings['custom_next_sub']        = isset($_POST['custom_next_sub']) ? sanitize_text_field( wp_unslash( $_POST['custom_next_sub'] ) ) : "";
 				$settings['custom_pre_color']       = isset($_POST['custom_pre_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_pre_color'] ) ) : "";
 				$settings['custom_next_color']      = isset($_POST['custom_next_color']) ? $this->sanitize_color( wp_unslash( $_POST['custom_next_color'] ) ) : "";

@@ -73,9 +73,14 @@ input[type="submit"]{
 }
 </style>
 <script>
- jQuery(function($){
-	
- });
+jQuery(function($){
+	// The arrow text only applies when custom arrows are on.
+	function toggleArrowFields() {
+		$('#custom_pre_arrow, #custom_next_arrow').prop('disabled', !$('#is_custom_arrows').prop('checked'));
+	}
+	$('#is_custom_arrows').on('change', toggleArrowFields);
+	toggleArrowFields();
+});
 </script>
 <div class="wrap" style="margin-top: 30px;margin-left: 10px;max-width:1400px !important;">
 <div style="width: 770px;float:left;">
@@ -219,7 +224,7 @@ input[type="submit"]{
 					<td>
 						<fieldset>
 							<legend class="hidden">Previous Arrow Text</legend>
-							<label for="custom_pre_arrow"><input type="text" id="custom_pre_arrow" name="custom_pre_arrow" size="30" placeholder="&#9664;" value="<?php echo isset( $settings['custom_pre_arrow'] ) ? esc_attr( $settings['custom_pre_arrow'] ) : '&#9664;'; ?>" /> <i>(replaces the default &#9664; arrow)</i></label>
+							<label for="custom_pre_arrow"><input type="text" id="custom_pre_arrow" name="custom_pre_arrow" size="30" placeholder="&#9664;" value="<?php echo isset( $settings['custom_pre_arrow'] ) ? esc_attr( $settings['custom_pre_arrow'] ) : '&#9664;'; ?>" <?php disabled( $settings['is_custom_arrows'] !== '1' ); ?> /> <i>(replaces the default &#9664; arrow)</i></label>
 						</fieldset>
 					</td>
 				</tr>
@@ -228,7 +233,7 @@ input[type="submit"]{
 					<td>
 						<fieldset>
 							<legend class="hidden">Next Arrow Text</legend>
-							<label for="custom_next_arrow"><input type="text" id="custom_next_arrow" name="custom_next_arrow" size="30" placeholder="&#9654;" value="<?php echo isset( $settings['custom_next_arrow'] ) ? esc_attr( $settings['custom_next_arrow'] ) : '&#9654;'; ?>" /> <i>(replaces the default &#9654; arrow)</i></label>
+							<label for="custom_next_arrow"><input type="text" id="custom_next_arrow" name="custom_next_arrow" size="30" placeholder="&#9654;" value="<?php echo isset( $settings['custom_next_arrow'] ) ? esc_attr( $settings['custom_next_arrow'] ) : '&#9654;'; ?>" <?php disabled( $settings['is_custom_arrows'] !== '1' ); ?> /> <i>(replaces the default &#9654; arrow)</i></label>
 						</fieldset>
 					</td>
 				</tr>
