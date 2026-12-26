@@ -24,6 +24,8 @@ if(!class_exists('WPNextPostNavi')):
 	class WPNextPostNavi{
 		const VERSION = '1.8.5';
 
+		private $settings_page = '';
+
 		/**
 		 * Default settings, used for anything that has not been saved.
 		 */
@@ -245,61 +247,111 @@ if(!class_exists('WPNextPostNavi')):
 			return '';
 		}
 
+		function register_settings()
+		{
+			register_setting( 'wp_next_post_navi', 'wp_next_post_navi_options', array(
+				'type'              => 'array',
+				'sanitize_callback' => array( $this, 'sanitize_options' ),
+			) );
+		}
+
+		/**
+		 * Clean submitted settings.
+		 *
+		 * WordPress can call this twice for one save, so it has to accept its own output.
+		 */
+		function sanitize_options( $input )
+		{
+			$input    = is_array( $input ) ? $input : array();
+			$settings = array_intersect_key( $this->get_wp_next_post_navi_options(), $this->get_defaults() );
+
+			foreach ( array( 'is_active', 'nav_within_cat', 'is_reversed', 'is_button', 'is_custom_arrows', 'navi_img' ) as $field ) {
+				$settings[ $field ] = '1' == ( $input[ $field ] ?? '0' ) ? '1' : '0';
+			}
+			foreach ( array( 'is_custom', 'comingsoon' ) as $field ) {
+				$settings[ $field ] = 'yes' === ( $input[ $field ] ?? 'no' ) ? 'yes' : 'no';
+			}
+
+			$post_types             = array_filter( (array) ( $input['post_types'] ?? array() ), 'is_string' );
+			$settings['post_types'] = array_values( array_intersect( $post_types, array_keys( $this->get_available_post_types() ) ) );
+			$position               = $input['position'] ?? '';
+			$settings['position']   = in_array( $position, array( 'bottom', 'top', 'both' ), true ) ? $position : 'bottom';
+
+			// An unchecked shadow box is only an answer when buttons are on. Otherwise the box was disabled.
+			if ( isset( $input['shadow'] ) || '1' === $settings['is_button'] ) {
+				$settings['shadow'] = 'yes' === ( $input['shadow'] ?? 'no' ) ? 'yes' : 'no';
+			}
+
+			// Disabled fields are not submitted, so only update the ones that were sent.
+			$fields = array_filter( $input, 'is_scalar' );
+			if ( isset( $fields['corner'] ) ) {
+				$settings['corner'] = (string) absint( $fields['corner'] );
+			}
+			if ( isset( $fields['style'] ) ) {
+				$settings['style'] = str_replace( array( '<', '>' ), '', wp_strip_all_tags( $fields['style'] ) );
+			}
+			foreach ( array( 'custom_pre', 'custom_next', 'custom_pre_arrow', 'custom_next_arrow', 'custom_next_sub' ) as $field ) {
+				if ( isset( $fields[ $field ] ) ) {
+					$settings[ $field ] = sanitize_text_field( $fields[ $field ] );
+				}
+			}
+			foreach ( array( 'custom_pre_color', 'custom_next_color', 'custom_next_sub_color', 'custom_pre_text_color', 'custom_next_text_color', 'custom_next_sub_text_color' ) as $field ) {
+				if ( isset( $fields[ $field ] ) ) {
+					$settings[ $field ] = $this->sanitize_color( $fields[ $field ] );
+				}
+			}
+			foreach ( array( 'pre_img_link', 'next_img_link' ) as $field ) {
+				if ( isset( $fields[ $field ] ) ) {
+					$settings[ $field ] = esc_url_raw( $fields[ $field ] );
+				}
+			}
+			return $settings;
+		}
+
 		function handle_wp_next_post_navi_options()
 		{
 			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_die( esc_html__( 'You do not have sufficient permissions to access this page.' ) );
+				wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'wp-next-post-navi' ) );
 			}
 			$settings = $this->get_wp_next_post_navi_options();
-			if ( ! is_array( $settings ) ) {
-				$settings = array();
-			}
-			if (isset($_POST['submitted']))
-			{
-				//check security
-				check_admin_referer('wp-next-post-navi-by-kharim');
-				$settings['nav_within_cat'] = isset($_POST['nav_within_cat'])   ? "1" : "0" ;
-				$settings['is_active']      = isset($_POST['is_active'])        ? "1" : "0" ;
-				$post_types                 = isset( $_POST['post_types'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['post_types'] ) ) : array();
-				$settings['post_types']     = array_values( array_intersect( $post_types, array_keys( $this->get_available_post_types() ) ) );
-				$settings['is_reversed']    = isset($_POST['is_reversed'])      ? "1" : "0" ;
-				$position                   = sanitize_key( $_POST['position'] ?? 'bottom' );
-				$settings['position']       = in_array( $position, array( 'bottom', 'top', 'both' ), true ) ? $position : 'bottom';
-				$settings['comingsoon']     = isset($_POST['comingsoon'])       ? "yes" : "no" ;
-				$settings['is_custom']      = isset($_POST['is_custom'])        ? "yes" : "no" ;
-				// Disabled fields are not submitted, so keep the saved button options.
-				if ( isset( $_POST['is_button'] ) ) {
-					$settings['corner'] = (string) absint( $_POST['corner'] ?? $settings['corner'] ?? 0 );
-					$settings['shadow'] = isset( $_POST['shadow'] ) ? "yes" : "no";
-				}
-				$style                      = isset( $_POST['style_css'] ) ? wp_strip_all_tags( wp_unslash( $_POST['style_css'] ) ) : '';
-				$settings['style']          = str_replace( array( '<', '>' ), '', $style );
-				$settings['is_button']      = isset($_POST['is_button'])        ? "1" : "0" ;
-				$settings['is_custom_arrows'] = isset($_POST['is_custom_arrows']) ? "1" : "0" ;
-				$settings['navi_img']       = isset($_POST['navi_img']) ? "1" : "0" ;
+			include __DIR__ . '/wp-next-post-navi-admin-options.php';
+		}
 
-				// Disabled fields are not submitted, so only update the ones that were sent.
-				foreach ( array( 'custom_pre', 'custom_next', 'custom_pre_arrow', 'custom_next_arrow', 'custom_next_sub' ) as $field ) {
-					if ( isset( $_POST[ $field ] ) ) {
-						$settings[ $field ] = sanitize_text_field( wp_unslash( $_POST[ $field ] ) );
-					}
-				}
-				foreach ( array( 'custom_pre_color', 'custom_next_color', 'custom_next_sub_color', 'custom_pre_text_color', 'custom_next_text_color', 'custom_next_sub_text_color' ) as $field ) {
-					if ( isset( $_POST[ $field ] ) ) {
-						$settings[ $field ] = $this->sanitize_color( wp_unslash( $_POST[ $field ] ) );
-					}
-				}
-				foreach ( array( 'pre_img_link', 'next_img_link' ) as $field ) {
-					if ( isset( $_POST[ $field ] ) ) {
-						$settings[ $field ] = esc_url_raw( wp_unslash( $_POST[ $field ] ) );
-					}
-				}
-				
-				update_option("wp_next_post_navi_options", serialize($settings));
-				echo '<div class="updated fade"><p>' . esc_html__( 'Setting Updated!' ) . '</p></div>';
-			}
-			$action_url = admin_url( 'options-general.php?page=' . basename( __FILE__ ) );
-			include 'wp-next-post-navi-admin-options.php';
+		function field_name( $key )
+		{
+			return 'wp_next_post_navi_options[' . $key . ']';
+		}
+
+		/**
+		 * Print a settings checkbox that saves $value when checked.
+		 */
+		function checkbox( $settings, $key, $value, $enabled = true )
+		{
+			printf(
+				'<input type="checkbox" id="%1$s" name="%2$s" value="%3$s"%4$s%5$s />',
+				esc_attr( $key ),
+				esc_attr( $this->field_name( $key ) ),
+				esc_attr( $value ),
+				checked( $settings[ $key ], $value, false ),
+				disabled( $enabled, false, false )
+			);
+		}
+
+		/**
+		 * Print a settings text field. Pass $label only when no <label> points to it.
+		 */
+		function text_field( $settings, $key, $size, $placeholder, $enabled, $label = '' )
+		{
+			printf(
+				'<input type="text" id="%1$s" name="%2$s" size="%3$d" placeholder="%4$s" value="%5$s"%6$s%7$s />',
+				esc_attr( $key ),
+				esc_attr( $this->field_name( $key ) ),
+				(int) $size,
+				esc_attr( $placeholder ),
+				esc_attr( $settings[ $key ] ),
+				'' === $label ? '' : ' aria-label="' . esc_attr( $label ) . '"',
+				disabled( $enabled, false, false )
+			);
 		}
 
 		function get_wp_next_post_navi_options()
@@ -308,11 +360,9 @@ if(!class_exists('WPNextPostNavi')):
 			if ( ! is_array( $options ) ) {
 				$options = array();
 			}
-			// Before 1.8.5 the CSS could be stored with extra slashes. Remove them once.
+			// Before 1.8.5 settings could be stored with extra slashes. Remove them once.
 			if ( empty( $options['style_unslashed'] ) ) {
-				if ( isset( $options['style'] ) ) {
-					$options['style'] = stripslashes( $options['style'] );
-				}
+				$options = stripslashes_deep( $options );
 				$options['style_unslashed'] = '1';
 			}
 			// Keep arrows saved before this setting existed. Otherwise use the defaults.
@@ -344,7 +394,22 @@ function nc_settings_link( $links ) {
 
 		function wp_admin_menu()
 		{
-			add_options_page('WP Next Post Navigation', 'WP Next Post Navigation', 'manage_options', basename(__FILE__), array(&$this, 'handle_wp_next_post_navi_options'));
+			$this->settings_page = add_options_page(
+				__( 'WP Next Post Navigation', 'wp-next-post-navi' ),
+				__( 'WP Next Post Navigation', 'wp-next-post-navi' ),
+				'manage_options',
+				basename( __FILE__ ),
+				array( $this, 'handle_wp_next_post_navi_options' )
+			);
+		}
+
+		function admin_assets( $page )
+		{
+			if ( $page !== $this->settings_page ) {
+				return;
+			}
+			wp_enqueue_style( 'wp-next-post-navi-admin', plugins_url( 'admin.css', __FILE__ ), array(), self::VERSION );
+			wp_enqueue_script( 'wp-next-post-navi-admin', plugins_url( 'admin.js', __FILE__ ), array( 'jquery' ), self::VERSION, true );
 		}
 
 		function wp_next_post_navi_stylesheet() {
@@ -379,6 +444,8 @@ if(isset($WPNextPostNavi)){
 	add_filter('the_content', array(&$WPNextPostNavi, 'WP_Pre_Next_Navigation'));
 	add_filter('plugin_action_links_' . plugin_basename(__FILE__), array(&$WPNextPostNavi, 'nc_settings_link'));
 	add_action('admin_menu', array(&$WPNextPostNavi, 'wp_admin_menu'));
+	add_action('admin_init', array(&$WPNextPostNavi, 'register_settings'));
+	add_action('admin_enqueue_scripts', array(&$WPNextPostNavi, 'admin_assets'));
 	add_action('wp_enqueue_scripts', array(&$WPNextPostNavi, 'wp_next_post_navi_stylesheet'));
 	add_shortcode('WPNextPrevious', array(&$WPNextPostNavi, 'WP_Custom_Next_Post_Navi'));
 }

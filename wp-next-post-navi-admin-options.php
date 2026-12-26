@@ -1,324 +1,234 @@
-<style type="text/css">
-select{
-	padding: 3px;
-	min-width: 70px;
+<?php
+/**
+ * Settings page. Included by WPNextPostNavi::handle_wp_next_post_navi_options().
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-input,
-textarea{
-	outline: none;
-}
-.wp-social-box{
-	float: left;
-	width: 750px;
-	padding:10px;
-	background-color: whiteSmoke;
-	background-image: -ms-linear-gradient(top,#F9F9F9,whiteSmoke);
-	background-image: -moz-linear-gradient(top,#F9F9F9,whiteSmoke);
-	background-image: -o-linear-gradient(top,#F9F9F9,whiteSmoke);
-	background-image: -webkit-gradient(linear,left top,left bottom,from(#F9F9F9),to(whiteSmoke));
-	background-image: -webkit-linear-gradient(top,#F9F9F9,whiteSmoke);
-	background-image: linear-gradient(top,#F9F9F9,whiteSmoke);
-	border-color: #DFDFDF;
-	-moz-box-shadow: inset 0 1px 0 #fff;
-	-webkit-box-shadow: 0 5px 16px 0 black;
-	box-shadow: 0 5px 16px 0 black;
-	-webkit-border-radius: 10px;
-	webkit-border-radius: 10px;
-	border-radius: 10px;
-	border-width: 1px;
-	border-style: solid;
-	position: relative;
-	margin-bottom: 20px;
-	padding: 5px;
-	border-width: 1px;
-	border-style: solid;
-	line-height: 1;
-	margin-left: 10px;
-}
-.wp-social-box h3 {
-	font-size: 25px;
-	font-weight: 600;
-	padding: 7px 10px;
-	margin: 0;
-	line-height: 1;
-	cursor: move;
-	-webkit-border-top-left-radius: 10px;
-	-webkit-border-top-right-radius: 10px;
-	border-top-left-radius: 10px;
-	border-top-right-radius: 10px;
-	color: #0400ff;
-	border-bottom-color: #DFDFDF;
-	text-shadow: white 0 1px 0;
-	-moz-box-shadow: 0 1px 0 #fff;
-	-webkit-box-shadow: 0 5px 16px 0 black;
-	box-shadow: 0 5px 16px 0 black;
-	background-color: #F1F1F1;
-	background-image: -ms-linear-gradient(top,#37ffe369,#37ffe369);
-	background-image: -moz-linear-gradient(top,#37ffe369,#37ffe369);
-	background-image: -o-linear-gradient(top,#37ffe369,#37ffe369);
-	background-image: -webkit-gradient(linear,left top,left bottom,from(#37ffe369),to(#37ffe369));
-	background-image: -webkit-linear-gradient(top,#37ffe369,#37ffe369);
-	background-image: linear-gradient(top,#37ffe369,#37ffe369);
-	margin-top: 1px;
-	border-bottom-width: 1px;
-	border-bottom-style: solid;
-	cursor: move;
-	-webkit-user-select: none;
-	-moz-user-select: none;
-	user-select: none;
-}
-input[type="submit"]{
-	cursor: pointer;
-}
-</style>
-<script>
-jQuery(function($){
-	// Enable fields only while the checkbox they depend on is checked.
-	function bindFields(checkbox, fields) {
-		function toggle() {
-			$(fields).prop('disabled', !$(checkbox).prop('checked'));
-		}
-		$(checkbox).on('change', toggle);
-		toggle();
-	}
-	bindFields('#is_button', '#corner, #shadow');
-	bindFields('#is_custom', '#custom_pre, #custom_pre_text_color, #custom_pre_color, #custom_next, #custom_next_text_color, #custom_next_color');
-	bindFields('#is_custom_arrows', '#custom_pre_arrow, #custom_next_arrow');
-	bindFields('#navi_img', '#pre_img_link, #next_img_link');
-	bindFields('#comingsoon', '#custom_next_sub, #custom_next_sub_color, #custom_next_sub_text_color');
-});
-</script>
-<div class="wrap" style="margin-top: 30px;margin-left: 10px;max-width:1400px !important;">
-<div style="width: 770px;float:left;">
-<form action="<?php echo esc_url( $action_url ); ?>" method="post">
-		<input type="hidden" name="submitted" value="1" />
-		<?php wp_nonce_field('wp-next-post-navi-by-kharim'); ?>
-	
-<div class="wp-social-box">
-	<h3>WP Next Post Navi Settings</h3>
-		<table class="form-table">
-			<tbody>
-			<tr valign="top">
-					<th scope="row" style="width: 155px;">Enable Plugin</th>
+// Fields are disabled while the option they depend on is off.
+$use_buttons   = '1' == $settings['is_button'];
+$custom_text   = 'yes' === $settings['is_custom'];
+$custom_arrows = '1' == $settings['is_custom_arrows'];
+$coming_soon   = 'no' !== $settings['comingsoon'];
+$use_images    = '1' == $settings['navi_img'];
+?>
+<div class="wrap wp-next-post-navi-settings">
+	<hr class="wp-header-end" />
+	<form action="options.php" method="post">
+		<?php settings_fields( 'wp_next_post_navi' ); ?>
+		<div class="settings-box">
+			<h1><?php esc_html_e( 'WP Next Post Navi Settings', 'wp-next-post-navi' ); ?></h1>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Enable Plugin', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Active</legend>
-							<label for="is_active"><input type="checkbox" id="is_active" name="is_active" value="1" <?php echo ( isset( $settings['is_active'] ) && $settings['is_active'] == "1" ) ? 'checked="checked"' : '' ; ?>  /> (check box to activate) </label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Enable Plugin', 'wp-next-post-navi' ); ?></legend>
+							<label for="is_active"><?php $this->checkbox( $settings, 'is_active', '1' ); ?> <?php esc_html_e( '(check box to activate)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Location</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Location', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Position</legend>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Location', 'wp-next-post-navi' ); ?></legend>
 							<label for="position">
-								<select name="position" id="position">
-									<option value="bottom" <?php echo ( isset( $settings['position'] ) && $settings['position'] == "bottom" ) ? 'selected="selected"' : '' ; ?>>Below Post</option>
-									<option value="top" <?php echo ( isset( $settings['position'] ) && $settings['position'] == "top" ) ? 'selected="selected"' : '' ; ?>>Above Post</option>
-									<option value="both" <?php echo ( isset( $settings['position'] ) && $settings['position'] == "both" ) ? 'selected="selected"' : '' ; ?>>Above &amp; Below</option>
-								</select>
+							<select name="<?php echo esc_attr( $this->field_name( 'position' ) ); ?>" id="position">
+								<option value="bottom" <?php selected( $settings['position'], 'bottom' ); ?>><?php esc_html_e( 'Below Post', 'wp-next-post-navi' ); ?></option>
+								<option value="top" <?php selected( $settings['position'], 'top' ); ?>><?php esc_html_e( 'Above Post', 'wp-next-post-navi' ); ?></option>
+								<option value="both" <?php selected( $settings['position'], 'both' ); ?>><?php esc_html_e( 'Above & Below', 'wp-next-post-navi' ); ?></option>
+							</select>
 							</label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Show On</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Show On', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Post Types</legend>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Show On', 'wp-next-post-navi' ); ?></legend>
 							<?php foreach ( $this->get_available_post_types() as $post_type ) : ?>
-							<label for="post_type_<?php echo esc_attr( $post_type->name ); ?>"><input type="checkbox" id="post_type_<?php echo esc_attr( $post_type->name ); ?>" name="post_types[]" value="<?php echo esc_attr( $post_type->name ); ?>" <?php checked( in_array( $post_type->name, (array) ( $settings['post_types'] ?? array( 'post' ) ), true ) ); ?> /> <?php echo esc_html( $post_type->labels->name ); ?></label><br />
+							<label for="post_type_<?php echo esc_attr( $post_type->name ); ?>"><input type="checkbox" id="post_type_<?php echo esc_attr( $post_type->name ); ?>" name="<?php echo esc_attr( $this->field_name( 'post_types' ) ); ?>[]" value="<?php echo esc_attr( $post_type->name ); ?>" <?php checked( in_array( $post_type->name, (array) $settings['post_types'], true ) ); ?> /> <?php echo esc_html( $post_type->labels->name ); ?></label><br />
 							<?php endforeach; ?>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Navigate Within Category</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Navigate Within Category', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Navigate Within Category</legend>
-							<label for="nav_within_cat"><input type="checkbox" id="nav_within_cat" name="nav_within_cat" value="1" <?php echo ( isset( $settings['nav_within_cat'] ) && $settings['nav_within_cat'] == "1" ) ? 'checked="checked"' : '' ; ?>  /> (show the next post within the category) </label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Navigate Within Category', 'wp-next-post-navi' ); ?></legend>
+							<label for="nav_within_cat"><?php $this->checkbox( $settings, 'nav_within_cat', '1' ); ?> <?php esc_html_e( '(show the next post within the category)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Reverse Navigation</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Reverse Navigation', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Reverse Navigation</legend>
-							<label for="is_reversed"><input type="checkbox" id="is_reversed" name="is_reversed" value="1" <?php echo ( isset( $settings['is_reversed'] ) && $settings['is_reversed'] == "1" ) ? 'checked="checked"' : '' ; ?>  /> (Reverse Next/Previous Position) </label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Reverse Navigation', 'wp-next-post-navi' ); ?></legend>
+							<label for="is_reversed"><?php $this->checkbox( $settings, 'is_reversed', '1' ); ?> <?php esc_html_e( '(Reverse Next/Previous Position)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">CSS Code for Links</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'CSS Code for Links', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">CSS Code</legend>
-							<label for="style_css"><textarea id="style_css" name="style_css" placeholder="text-decoration: none;" style="width: 560px;height: 140px;"><?php echo ! empty( $settings['style'] ) ? esc_textarea( $settings['style'] ) : ''; ?></textarea></label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'CSS Code for Links', 'wp-next-post-navi' ); ?></legend>
+							<label for="style_css"><textarea id="style_css" name="<?php echo esc_attr( $this->field_name( 'style' ) ); ?>" placeholder="text-decoration: none;"><?php echo esc_textarea( $settings['style'] ); ?></textarea></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Use Fancy Buttons</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Use Fancy Buttons', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Button</legend>
-							<label for="is_button"><input type="checkbox" id="is_button" name="is_button" value="1" <?php echo ( isset( $settings['is_button'] ) && $settings['is_button'] == "1" ) ? 'checked="checked"' : '' ; ?>  />(uncheck to show text links)</label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Use Fancy Buttons', 'wp-next-post-navi' ); ?></legend>
+							<label for="is_button"><?php $this->checkbox( $settings, 'is_button', '1' ); ?> <?php esc_html_e( '(uncheck to show text links)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Button Corners</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Button Corners', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Corners</legend>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Button Corners', 'wp-next-post-navi' ); ?></legend>
 							<label for="corner">
-								<select name="corner" id="corner" <?php disabled( ( $settings['is_button'] ?? '0' ) !== '1' ); ?>>
-									<option value="0" <?php echo ( isset( $settings['corner'] ) && $settings['corner'] == "0" ) ? 'selected="selected"' : '' ; ?>>Square</option>
-									<option value="10" <?php echo ( isset( $settings['corner'] ) && $settings['corner'] == "10" ) ? 'selected="selected"' : '' ; ?>>Slightly Rounded</option>
-									<option value="20" <?php echo ( isset( $settings['corner'] ) && $settings['corner'] == "20" ) ? 'selected="selected"' : '' ; ?>>More Rounded</option>
-									<option value="50" <?php echo ( isset( $settings['corner'] ) && $settings['corner'] == "50" ) ? 'selected="selected"' : '' ; ?>>Fully Rounded</option>
-								</select>
+							<select name="<?php echo esc_attr( $this->field_name( 'corner' ) ); ?>" id="corner" <?php disabled( ! $use_buttons ); ?>>
+								<option value="0" <?php selected( $settings['corner'], '0' ); ?>><?php esc_html_e( 'Square', 'wp-next-post-navi' ); ?></option>
+								<option value="10" <?php selected( $settings['corner'], '10' ); ?>><?php esc_html_e( 'Slightly Rounded', 'wp-next-post-navi' ); ?></option>
+								<option value="20" <?php selected( $settings['corner'], '20' ); ?>><?php esc_html_e( 'More Rounded', 'wp-next-post-navi' ); ?></option>
+								<option value="50" <?php selected( $settings['corner'], '50' ); ?>><?php esc_html_e( 'Fully Rounded', 'wp-next-post-navi' ); ?></option>
+							</select>
 							</label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Enable Button Shadow?</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Enable Button Shadow?', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Shadow</legend>
-							<label for="shadow"><input type="checkbox" id="shadow" name="shadow" value="yes" <?php checked( ( $settings['shadow'] ?? 'yes' ) !== 'no' ); ?> <?php disabled( ( $settings['is_button'] ?? '0' ) !== '1' ); ?> /> (show a shadow when the mouse hovers over a button)</label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Enable Button Shadow?', 'wp-next-post-navi' ); ?></legend>
+							<label for="shadow"><?php $this->checkbox( $settings, 'shadow', 'yes', $use_buttons ); ?> <?php esc_html_e( '(show a shadow when the mouse hovers over a button)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
-
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Use Custom Text</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Use Custom Text', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Custom Text</legend>
-							<label for="is_custom"><input type="checkbox" id="is_custom" name="is_custom" value="yes" <?php checked( ( $settings['is_custom'] ?? 'no' ) === 'yes' ); ?> /> (uncheck to show the post title)</label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Use Custom Text', 'wp-next-post-navi' ); ?></legend>
+							<label for="is_custom"><?php $this->checkbox( $settings, 'is_custom', 'yes' ); ?> <?php esc_html_e( '(uncheck to show the post title)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
-
-
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Previous Post Text<br/><br/>Previous Post Text Color</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Previous Post Text', 'wp-next-post-navi' ); ?><br/><br/><?php esc_html_e( 'Previous Post Text Color', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<label for="custom_pre"><input type="text" id="custom_pre" name="custom_pre" size="30" placeholder="Previous Post" value="<?php echo ! empty( $settings['custom_pre'] ) ? esc_attr( stripslashes( $settings['custom_pre'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><input type="text" id="custom_pre_text_color" name="custom_pre_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_pre_text_color'] ) ? esc_attr( stripslashes( $settings['custom_pre_text_color'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
-							<label for="custom_pre_color" style="float:right"><strong>Previous Button Color:</strong> <input type="text" id="custom_pre_color" name="custom_pre_color" size="8"  placeholder="#4CAF50" value="<?php echo ! empty( $settings['custom_pre_color'] ) ? esc_attr( stripslashes( $settings['custom_pre_color'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><strong>Default Color:</strong> #4CAF50<br/><i>Leave color blank for default button color</i></label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Previous Post Text', 'wp-next-post-navi' ); ?></legend>
+							<label for="custom_pre"><?php $this->text_field( $settings, 'custom_pre', 30, __( 'Previous Post', 'wp-next-post-navi' ), $custom_text ); ?></label><br/>
+							<?php $this->text_field( $settings, 'custom_pre_text_color', 30, 'black', $custom_text, __( 'Previous Post Text Color', 'wp-next-post-navi' ) ); ?><br/>
+							<i><?php esc_html_e( 'Leave color blank for default black text', 'wp-next-post-navi' ); ?><br/><?php esc_html_e( 'and white when hovered', 'wp-next-post-navi' ); ?></i>
+							<label for="custom_pre_color" class="button-color"><strong><?php esc_html_e( 'Previous Button Color:', 'wp-next-post-navi' ); ?></strong> <?php $this->text_field( $settings, 'custom_pre_color', 8, '#4CAF50', $custom_text ); ?><br/><strong><?php esc_html_e( 'Default Color:', 'wp-next-post-navi' ); ?></strong> #4CAF50<br/><i><?php esc_html_e( 'Leave color blank for default button color', 'wp-next-post-navi' ); ?></i></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Next Post Text<br/><br/>Next Post Text Color</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Next Post Text', 'wp-next-post-navi' ); ?><br/><br/><?php esc_html_e( 'Next Post Text Color', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<label for="custom_next"><input type="text" id="custom_next" name="custom_next" size="30" placeholder="Next Post" value="<?php echo ! empty( $settings['custom_next'] ) ? esc_attr( stripslashes( $settings['custom_next'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><input type="text" id="custom_next_text_color" name="custom_next_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_next_text_color'] ) ? esc_attr( stripslashes( $settings['custom_next_text_color'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
-						
-							<label for="custom_next_color" style="float:right"><strong>Next Button Color:</strong> <input type="text" id="custom_next_color" name="custom_next_color" size="8" placeholder="#008CBA"  value="<?php echo ! empty( $settings['custom_next_color'] ) ? esc_attr( stripslashes( $settings['custom_next_color'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><strong>Default Color:</strong> #008CBA<br/><i>Leave color blank for default button color</i></label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Next Post Text', 'wp-next-post-navi' ); ?></legend>
+							<label for="custom_next"><?php $this->text_field( $settings, 'custom_next', 30, __( 'Next Post', 'wp-next-post-navi' ), $custom_text ); ?></label><br/>
+							<?php $this->text_field( $settings, 'custom_next_text_color', 30, 'black', $custom_text, __( 'Next Post Text Color', 'wp-next-post-navi' ) ); ?><br/>
+							<i><?php esc_html_e( 'Leave color blank for default black text', 'wp-next-post-navi' ); ?><br/><?php esc_html_e( 'and white when hovered', 'wp-next-post-navi' ); ?></i>
+							<label for="custom_next_color" class="button-color"><strong><?php esc_html_e( 'Next Button Color:', 'wp-next-post-navi' ); ?></strong> <?php $this->text_field( $settings, 'custom_next_color', 8, '#008CBA', $custom_text ); ?><br/><strong><?php esc_html_e( 'Default Color:', 'wp-next-post-navi' ); ?></strong> #008CBA<br/><i><?php esc_html_e( 'Leave color blank for default button color', 'wp-next-post-navi' ); ?></i></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Use Custom Arrows</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Use Custom Arrows', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Use Custom Arrows</legend>
-							<label for="is_custom_arrows"><input type="checkbox" id="is_custom_arrows" name="is_custom_arrows" value="1" <?php checked( $settings['is_custom_arrows'], '1' ); ?> /> (uncheck to use the default &#9664; and &#9654; arrows; arrows only show on text links)</label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Use Custom Arrows', 'wp-next-post-navi' ); ?></legend>
+							<label for="is_custom_arrows"><?php $this->checkbox( $settings, 'is_custom_arrows', '1' ); ?> <?php esc_html_e( '(uncheck to use the default ◀ and ▶ arrows; arrows only show on text links)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Previous Arrow Text</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Previous Arrow Text', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Previous Arrow Text</legend>
-							<label for="custom_pre_arrow"><input type="text" id="custom_pre_arrow" name="custom_pre_arrow" size="5" placeholder="&#9664;" value="<?php echo isset( $settings['custom_pre_arrow'] ) ? esc_attr( $settings['custom_pre_arrow'] ) : '&#9664;'; ?>" <?php disabled( $settings['is_custom_arrows'] !== '1' ); ?> /> <i>(replaces the default &#9664; arrow)</i></label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Previous Arrow Text', 'wp-next-post-navi' ); ?></legend>
+							<label for="custom_pre_arrow"><?php $this->text_field( $settings, 'custom_pre_arrow', 5, '◀', $custom_arrows ); ?> <i><?php esc_html_e( '(replaces the default ◀ arrow)', 'wp-next-post-navi' ); ?></i></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Next Arrow Text</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Next Arrow Text', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Next Arrow Text</legend>
-							<label for="custom_next_arrow"><input type="text" id="custom_next_arrow" name="custom_next_arrow" size="5" placeholder="&#9654;" value="<?php echo isset( $settings['custom_next_arrow'] ) ? esc_attr( $settings['custom_next_arrow'] ) : '&#9654;'; ?>" <?php disabled( $settings['is_custom_arrows'] !== '1' ); ?> /> <i>(replaces the default &#9654; arrow)</i></label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Next Arrow Text', 'wp-next-post-navi' ); ?></legend>
+							<label for="custom_next_arrow"><?php $this->text_field( $settings, 'custom_next_arrow', 5, '▶', $custom_arrows ); ?> <i><?php esc_html_e( '(replaces the default ▶ arrow)', 'wp-next-post-navi' ); ?></i></label>
 						</fieldset>
 					</td>
 				</tr>
-				
-				
-				
-					<tr valign="top">
-					<th scope="row" style="width: 100px;">Show Next Post Coming Soon?</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Show Next Post Coming Soon?', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Coming Soon</legend>
-							<label for="comingsoon"><input type="checkbox" id="comingsoon" name="comingsoon" value="yes" <?php checked( ( $settings['comingsoon'] ?? 'yes' ) !== 'no' ); ?> /> (show a message when there is no next post yet)</label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Show Next Post Coming Soon?', 'wp-next-post-navi' ); ?></legend>
+							<label for="comingsoon"><?php $this->checkbox( $settings, 'comingsoon', 'yes' ); ?> <?php esc_html_e( '(show a message when there is no next post yet)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
-				
-				
-								<tr valign="top">
-					<th scope="row" style="width: 100px;">Coming Soon Text<br/><br/>Coming Soon Text Color</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Coming Soon Text', 'wp-next-post-navi' ); ?><br/><br/><?php esc_html_e( 'Coming Soon Text Color', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<label for="custom_next_sub"><input type="text" id="custom_next_sub" name="custom_next_sub" size="30" placeholder="Next Post Coming Soon..." value="<?php echo ! empty( $settings['custom_next_sub'] ) ? esc_attr( stripslashes( $settings['custom_next_sub'] ) ) : ''; ?>" <?php disabled( ( $settings['comingsoon'] ?? 'yes' ) === 'no' ); ?> /><br/><input type="text" id="custom_next_sub_text_color" name="custom_next_sub_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_next_sub_text_color'] ) ? esc_attr( stripslashes( $settings['custom_next_sub_text_color'] ) ) : ''; ?>" <?php disabled( ( $settings['comingsoon'] ?? 'yes' ) === 'no' ); ?> /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
-						
-							<label for="custom_next_sub_color" style="float:right"><strong>Coming Soon Button Color:</strong> <input type="text" id="custom_next_sub_color" name="custom_next_sub_color" size="8" placeholder="#008CBA"  value="<?php echo ! empty( $settings['custom_next_sub_color'] ) ? esc_attr( stripslashes( $settings['custom_next_sub_color'] ) ) : ''; ?>" <?php disabled( ( $settings['comingsoon'] ?? 'yes' ) === 'no' ); ?> /><br/><strong>Default Color:</strong> #008CBA<br/><i>Leave color blank for default button color</i></label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Coming Soon Text', 'wp-next-post-navi' ); ?></legend>
+							<label for="custom_next_sub"><?php $this->text_field( $settings, 'custom_next_sub', 30, __( 'Next Post Coming Soon...', 'wp-next-post-navi' ), $coming_soon ); ?></label><br/>
+							<?php $this->text_field( $settings, 'custom_next_sub_text_color', 30, 'black', $coming_soon, __( 'Coming Soon Text Color', 'wp-next-post-navi' ) ); ?><br/>
+							<i><?php esc_html_e( 'Leave color blank for default black text', 'wp-next-post-navi' ); ?><br/><?php esc_html_e( 'and white when hovered', 'wp-next-post-navi' ); ?></i>
+							<label for="custom_next_sub_color" class="button-color"><strong><?php esc_html_e( 'Coming Soon Button Color:', 'wp-next-post-navi' ); ?></strong> <?php $this->text_field( $settings, 'custom_next_sub_color', 8, '#008CBA', $coming_soon ); ?><br/><strong><?php esc_html_e( 'Default Color:', 'wp-next-post-navi' ); ?></strong> #008CBA<br/><i><?php esc_html_e( 'Leave color blank for default button color', 'wp-next-post-navi' ); ?></i></label>
 						</fieldset>
 					</td>
 				</tr>
-				
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Use Images</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Use Images', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Use Images</legend>
-							<label for="navi_img"><input type="checkbox" id="navi_img" name="navi_img" value="1" <?php echo ( isset( $settings['navi_img'] ) && $settings['navi_img'] == "1" ) ? 'checked="checked"' : '' ; ?>  />(uncheck to disable images)</label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Use Images', 'wp-next-post-navi' ); ?></legend>
+							<label for="navi_img"><?php $this->checkbox( $settings, 'navi_img', '1' ); ?> <?php esc_html_e( '(uncheck to disable images)', 'wp-next-post-navi' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Previous Post Image</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Previous Post Image', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Previous Post Image</legend>
-							<label for="pre_img_link"><input type="text" id="pre_img_link" name="pre_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?>" size="70" value="<?php echo ! empty( $settings['pre_img_link'] ) ? esc_url( stripslashes( $settings['pre_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
-							<br /><span style="color: #999;">i.e. <?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?></span>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Previous Post Image', 'wp-next-post-navi' ); ?></legend>
+							<label for="pre_img_link"><?php $this->text_field( $settings, 'pre_img_link', 70, plugins_url( 'img/prev.png', __FILE__ ), $use_images ); ?></label>
+							<br /><span class="example"><?php esc_html_e( 'i.e.', 'wp-next-post-navi' ); ?> <?php echo esc_url( plugins_url( 'img/prev.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Next Post Image</th>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Next Post Image', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="hidden">Next Post Image</legend>
-							<label for="next_img_link"><input type="text" id="next_img_link" name="next_img_link" placeholder="<?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?>" size="70" value="<?php echo ! empty( $settings['next_img_link'] ) ? esc_url( stripslashes( $settings['next_img_link'] ) ) : ''; ?>" <?php disabled( ( $settings['navi_img'] ?? '0' ) !== '1' ); ?> /></label>
-							<br /><span style="color: #999;">i.e. <?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?></span>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Next Post Image', 'wp-next-post-navi' ); ?></legend>
+							<label for="next_img_link"><?php $this->text_field( $settings, 'next_img_link', 70, plugins_url( 'img/next.png', __FILE__ ), $use_images ); ?></label>
+							<br /><span class="example"><?php esc_html_e( 'i.e.', 'wp-next-post-navi' ); ?> <?php echo esc_url( plugins_url( 'img/next.png', __FILE__ ) ); ?></span>
 						</fieldset>
 					</td>
 				</tr>
-			</tbody>
-		</table>
-	</div><!-- End Block -->
-
-	
-	
-	<div class="submit" style="float: left; display: block; width: 100%;"><input type="submit" name="Submit" value=" Save Settings " style="min-width: 100px;min-height: 30px;font-size: 14px;" /></div>
-		</form>
-	<div class="submit" style="float: left; display: block; width: 100%;">
-		
-		
-	</div>
+			</table>
+		</div>
+		<?php submit_button( __( 'Save Settings', 'wp-next-post-navi' ) ); ?>
+	</form>
 </div>
-</div>
-
