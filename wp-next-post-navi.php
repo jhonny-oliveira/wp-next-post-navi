@@ -3,6 +3,8 @@
  * Plugin Name: WP Next Post Navigation
  * Description: This plugin adds a stylish next post button and previous post button on each post. Change the look of the buttons in the settings to your liking.
  * Version: 1.8.5
+ * Requires at least: 5.2
+ * Requires PHP: 7.0
  * Author: Kharim Tomlinson
  * Author URI: https://www.webmaster-success.com/author/kharim/
  * Plugin URI: https://www.webmaster-success.com/
@@ -11,14 +13,9 @@
  * Text Domain: wp-next-post-navi
  */
 
-/*Check Version*/
-global $wp_version;
-$exit_msg="WP Requires Latest version, Your version is old";
-if(version_compare($wp_version, "3.0", "<"))
-{
-	exit($exit_msg);
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
-
 
 if(!class_exists('WPNextPostNavi')):
 	class WPNextPostNavi{
@@ -422,19 +419,14 @@ if(!class_exists('WPNextPostNavi')):
 			}
 		}
 	}
-else:
-	exit('WPNextPostNavi Already Exists');
-endif;
 
-$WPNextPostNavi = new WPNextPostNavi();
-if(isset($WPNextPostNavi)){
-	add_filter('wp_head', array(&$WPNextPostNavi, 'wp_next_post_navi_HeadAction'));
-	add_filter('the_content', array(&$WPNextPostNavi, 'WP_Pre_Next_Navigation'));
-	add_filter('plugin_action_links_' . plugin_basename(__FILE__), array(&$WPNextPostNavi, 'nc_settings_link'));
-	add_action('admin_menu', array(&$WPNextPostNavi, 'wp_admin_menu'));
-	add_action('admin_init', array(&$WPNextPostNavi, 'register_settings'));
-	add_action('admin_enqueue_scripts', array(&$WPNextPostNavi, 'admin_assets'));
-	add_action('wp_enqueue_scripts', array(&$WPNextPostNavi, 'wp_next_post_navi_stylesheet'));
-	add_shortcode('WPNextPrevious', array(&$WPNextPostNavi, 'WP_Custom_Next_Post_Navi'));
-}
-?>
+	$WPNextPostNavi = new WPNextPostNavi();
+	add_action( 'wp_head', array( $WPNextPostNavi, 'wp_next_post_navi_HeadAction' ) );
+	add_filter( 'the_content', array( $WPNextPostNavi, 'WP_Pre_Next_Navigation' ) );
+	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $WPNextPostNavi, 'nc_settings_link' ) );
+	add_action( 'admin_menu', array( $WPNextPostNavi, 'wp_admin_menu' ) );
+	add_action( 'admin_init', array( $WPNextPostNavi, 'register_settings' ) );
+	add_action( 'admin_enqueue_scripts', array( $WPNextPostNavi, 'admin_assets' ) );
+	add_action( 'wp_enqueue_scripts', array( $WPNextPostNavi, 'wp_next_post_navi_stylesheet' ) );
+	add_shortcode( 'WPNextPrevious', array( $WPNextPostNavi, 'WP_Custom_Next_Post_Navi' ) );
+endif;
