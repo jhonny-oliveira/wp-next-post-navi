@@ -82,6 +82,7 @@ jQuery(function($){
 		$(checkbox).on('change', toggle);
 		toggle();
 	}
+	bindFields('#is_button', '#corner, #shadow');
 	bindFields('#is_custom_arrows', '#custom_pre_arrow, #custom_next_arrow');
 	bindFields('#navi_img', '#pre_img_link, #next_img_link');
 	bindFields('#comingsoon', '#custom_next_sub, #custom_next_sub_color, #custom_next_sub_text_color');
@@ -160,22 +161,36 @@ jQuery(function($){
 					</td>
 				</tr>
 				<tr valign="top">
-					<th scope="row" style="width: 100px;">Use Fancy Buttons<br/><br/>Button Corners</th>
+					<th scope="row" style="width: 100px;">Use Fancy Buttons</th>
 					<td>
 						<fieldset>
 							<legend class="hidden">Button</legend>
 							<label for="is_button"><input type="checkbox" id="is_button" name="is_button" value="1" <?php echo ( isset( $settings['is_button'] ) && $settings['is_button'] == "1" ) ? 'checked="checked"' : '' ; ?>  />(uncheck to show text links)</label>
 						</fieldset>
-												<fieldset>
+					</td>
+				</tr>
+				<tr valign="top">
+					<th scope="row" style="width: 100px;">Button Corners</th>
+					<td>
+						<fieldset>
 							<legend class="hidden">Corners</legend>
 							<label for="corner">
-								<select name="corner" id="corner">
+								<select name="corner" id="corner" <?php disabled( ( $settings['is_button'] ?? '0' ) !== '1' ); ?>>
 									<option value="0" <?php echo ( isset( $settings['corner'] ) && $settings['corner'] == "0" ) ? 'selected="selected"' : '' ; ?>>Square</option>
 									<option value="10" <?php echo ( isset( $settings['corner'] ) && $settings['corner'] == "10" ) ? 'selected="selected"' : '' ; ?>>Slightly Rounded</option>
 									<option value="20" <?php echo ( isset( $settings['corner'] ) && $settings['corner'] == "20" ) ? 'selected="selected"' : '' ; ?>>More Rounded</option>
 									<option value="50" <?php echo ( isset( $settings['corner'] ) && $settings['corner'] == "50" ) ? 'selected="selected"' : '' ; ?>>Fully Rounded</option>
 								</select>
 							</label>
+						</fieldset>
+					</td>
+				</tr>
+				<tr valign="top">
+					<th scope="row" style="width: 100px;">Enable Button Shadow?</th>
+					<td>
+						<fieldset>
+							<legend class="hidden">Shadow</legend>
+							<label for="shadow"><input type="checkbox" id="shadow" name="shadow" value="yes" <?php checked( ( $settings['shadow'] ?? 'yes' ) !== 'no' ); ?> <?php disabled( ( $settings['is_button'] ?? '0' ) !== '1' ); ?> /> (show a shadow when the mouse hovers over a button)</label>
 						</fieldset>
 					</td>
 				</tr>
@@ -243,15 +258,6 @@ jQuery(function($){
 					</td>
 				</tr>
 				
-				<tr valign="top">
-					<th scope="row" style="width: 100px;">Enable Button Shadow?</th>
-					<td>
-						<fieldset>
-							<legend class="hidden">Shadow</legend>
-							<label for="shadow"><input type="checkbox" id="shadow" name="shadow" value="yes" <?php checked( ( $settings['shadow'] ?? 'yes' ) !== 'no' ); ?> /> (show a shadow when the mouse hovers over a button)</label>
-						</fieldset>
-					</td>
-				</tr>
 				
 				
 					<tr valign="top">

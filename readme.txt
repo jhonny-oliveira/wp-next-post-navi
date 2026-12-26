@@ -82,7 +82,7 @@ Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To sho
 *Settings link added to the Plugins page
 *Labels on the settings page are clickable
 *"Show Next Post Coming Soon?" and "Enable Button Shadow?" are now checkboxes
-*Arrow text, image and coming soon fields are disabled while their option is off
+*Button, arrow text, image and coming soon fields are disabled while their option is off
 *Backslashes in custom CSS are kept
 
 1.8.4
