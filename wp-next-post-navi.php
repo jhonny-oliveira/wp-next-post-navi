@@ -126,7 +126,6 @@ if(!class_exists('WPNextPostNavi')):
 			$this->config["is_active"] = $options['is_active'] ?? '1';
 			$this->config["position"] = $options['position'] ?? 'bottom';
 			$this->config["comingsoon"] = $options['comingsoon'] ?? 'yes';
-			$this->config["related"] = $options['related'] ?? 'yes';
 		}
 		/**
 		 * Post types that can show the navigation. Pages and attachments are not supported.
@@ -211,33 +210,6 @@ if(!class_exists('WPNextPostNavi')):
 		}
 		
 		
-		function WP_Pre_Next_Navigation_Related($content)
-		{
-			global $post;
-			$this->load_settings();
-			if($this->config["is_active"] == "1"){
-				if(is_single()){
-					switch($this->config["related"]){
-							case "no":
-									return ''.$content;
-								break;
-							case "yes":
-								return $content.'
-								
-								
-								
-								    ';
-								break;
-							default:
-								return $content;
-								break;
-					}
-				}
-			}
-			return $content;
-		}
-
-		
 		function WP_Custom_Next_Post_Navi()
 		{
 			if(is_single())
@@ -320,8 +292,6 @@ if(!class_exists('WPNextPostNavi')):
 					$settings['corner'] = (string) absint( $_POST['corner'] ?? $settings['corner'] ?? 0 );
 					$settings['shadow'] = isset( $_POST['shadow'] ) ? "yes" : "no";
 				}
-				$related                    = sanitize_key( $_POST['related'] ?? 'yes' );
-				$settings['related']        = in_array( $related, array( 'yes', 'no' ), true ) ? $related : 'yes';
 				$style                      = isset( $_POST['style_css'] ) ? wp_strip_all_tags( wp_unslash( $_POST['style_css'] ) ) : '';
 				$settings['style']          = str_replace( array( '<', '>' ), '', $style );
 				$settings['is_button']      = isset($_POST['is_button'])        ? "1" : "0" ;
@@ -404,7 +374,6 @@ function nc_settings_link( $links ) {
 				'is_custom'         => $options["is_custom"]        ?? 'yes',
 				'corner'            => $options["corner"]           ?? '0',
 				'shadow'            => $options["shadow"]           ?? 'yes',
-				'related'           => $options["related"]          ?? 'yes',
 				'nav_within_cat'    => $options["nav_within_cat"]   ?? '0',
 				'style'             => $options["style"]            ?? 'text-decoration: none;font:bold 16px sans-serif, arial;color: #666;',
 				'style_unslashed'   => $options["style_unslashed"],
@@ -464,7 +433,6 @@ if(isset($WPNextPostNavi)){
 	register_activation_hook(__FILE__, array(&$WPNextPostNavi, 'WP_Next_Post_Navi_install'));
 	add_filter('wp_head', array(&$WPNextPostNavi, 'wp_next_post_navi_HeadAction'));
 	add_filter('the_content', array(&$WPNextPostNavi, 'WP_Pre_Next_Navigation'));
-	add_filter('the_content', array(&$WPNextPostNavi, 'WP_Pre_Next_Navigation_Related'));
 	add_filter('plugin_action_links_' . plugin_basename(__FILE__), array(&$WPNextPostNavi, 'nc_settings_link'));
 	add_action('admin_menu', array(&$WPNextPostNavi, 'wp_admin_menu'));
 	add_action('wp_enqueue_scripts', array(&$WPNextPostNavi, 'wp_next_post_navi_stylesheet'));
