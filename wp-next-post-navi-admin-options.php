@@ -150,7 +150,7 @@ input[type="submit"]{
 					<td>
 						<fieldset>
 							<legend class="hidden">CSS Code</legend>
-							<label for="style_css"><textarea id="style_css" name="style_css" placeholder="text-decoration: none;" style="width: 560px;height: 140px;"><?php echo ! empty( $settings['style'] ) ? esc_textarea( stripslashes( $settings['style'] ) ) : ''; ?></textarea></label>
+							<label for="style_css"><textarea id="style_css" name="style_css" placeholder="text-decoration: none;" style="width: 560px;height: 140px;"><?php echo ! empty( $settings['style'] ) ? esc_textarea( $settings['style'] ) : ''; ?></textarea></label>
 						</fieldset>
 					</td>
 				</tr>

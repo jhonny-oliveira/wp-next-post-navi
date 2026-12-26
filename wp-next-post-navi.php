@@ -352,6 +352,13 @@ if(!class_exists('WPNextPostNavi')):
 			if ( ! is_array( $options ) ) {
 				$options = array();
 			}
+			// Before 1.8.5 the CSS could be stored with extra slashes. Remove them once.
+			if ( empty( $options['style_unslashed'] ) ) {
+				if ( isset( $options['style'] ) ) {
+					$options['style'] = stripslashes( $options['style'] );
+				}
+				$options['style_unslashed'] = '1';
+			}
 			return $options;
 		}
 		
@@ -390,6 +397,7 @@ function nc_settings_link( $links ) {
 				'related'           => $options["related"]          ?? 'yes',
 				'nav_within_cat'    => $options["nav_within_cat"]   ?? '0',
 				'style'             => $options["style"]            ?? 'text-decoration: none;font:bold 16px sans-serif, arial;color: #666;',
+				'style_unslashed'   => $options["style_unslashed"],
 				'is_button'         => $options["is_button"]        ?? '1',
 				'custom_pre'        => $options["custom_pre"]       ?? 'Previous Post',
 				'custom_next'       => $options["custom_next"]      ?? 'Next Post',
@@ -424,7 +432,7 @@ function nc_settings_link( $links ) {
 		function wp_next_post_navi_HeadAction()
 		{
 			$settings = $this->get_wp_next_post_navi_options();
-			$style = ! empty( $settings['style'] ) ? stripslashes( $settings['style'] ) : '';
+			$style = $settings['style'] ?? '';
 			$style = wp_strip_all_tags( $style );
 			$style = str_replace( array( '<', '>' ), '', $style );
 			if ( ! empty( $style ) ) {
