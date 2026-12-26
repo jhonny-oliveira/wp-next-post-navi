@@ -2,7 +2,7 @@
 
 Contributors: kharim
 Tags: next post, previous post, next post link, previous post link, post navigation, wp post navigation, next and previous post
-Version: 1.8.4
+Version: 1.8.5
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=VQHJQFUSBKVJ4&item_name=WP+Next+Post+Navi+WordPress+Plugin&currency_code=USD&source=url
 Requires at least: 3.0
 Tested up to: 7.1.3
@@ -66,6 +66,21 @@ Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To sho
 
 
 == Changelog ==
+
+1.8.5
+*Changed: navigation now shows on posts only by default. Enable other post types under "Show On" in the settings
+*Changed: button styles no longer affect other buttons on your site
+*Changed: buttons with a blank color now use the documented default color
+*Feature added to change the arrow text of text links
+*Removed third-party script and images from the settings page
+*Navigation no longer appears in excerpts, attachments or secondary loops
+*Default images are used when no custom image is set, and images have alt text
+*Untitled posts are linked instead of showing "Coming Soon"
+*[WPNextPrevious] shortcode now works in templates
+*rgb() and hsl() text colors fixed
+*Settings link added to the Plugins page
+*Labels on the settings page are clickable
+*Backslashes in custom CSS are kept
 
 1.8.4
 *Fix Stored XSS vulnerability (CVE-2024-34793)

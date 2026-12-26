@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Next Post Navigation
  * Description: This plugin adds a stylish next post button and previous post button on each post. Change the look of the buttons in the settings to your liking. <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=VQHJQFUSBKVJ4&item_name=WP+Next+Post+Navi+WordPress+Plugin&currency_code=USD&source=url" target="_blank">Make a donation here</a>.
- * Version: 1.8.4
+ * Version: 1.8.5
  * Author: Kharim Tomlinson
  * Author URI: https://www.webmaster-success.com/author/kharim/
  * Plugin URI: https://www.webmaster-success.com/
@@ -22,7 +22,7 @@ if(version_compare($wp_version, "3.0", "<"))
 
 if(!class_exists('WPNextPostNavi')):
 	class WPNextPostNavi{
-		const VERSION = '1.8.4';
+		const VERSION = '1.8.5';
 
 		private $config = array('hasImage'=>'','prePost'=>'','nextPost'=>'','is_reversed'=>false,'is_active'=>false);
 		function load_settings()

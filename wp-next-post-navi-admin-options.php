@@ -325,7 +325,7 @@ input[type="submit"]{
 						This Plugin is Developed By <a href="https://www.webmaster-success.com" target="_blank" class="company">WebMaster-Success.com</a>.<br /><br />
 						<strong>Review:</strong> <a href="https://wordpress.org/support/plugin/wp-next-post-navi/reviews/#new-post" target="_blank">Please leave a review of the plugin here</a>.<br /><br />
 						<strong>Need Help?:</strong> <a href="https://wordpress.org/support/plugin/wp-next-post-navi/" target="_blank">Use the support forum here</a>.<br /><br />
-						<strong>Plugin Version: </strong>1.8.4<br /><br />
+						<strong>Plugin Version: </strong><?php echo esc_html( WPNextPostNavi::VERSION ); ?><br /><br />
 						<strong>Author: </strong> <a href="https://www.webmaster-success.com/author/kharim/" target="_blank">Kharim Tomlinson</a>
 						<br />
 						
