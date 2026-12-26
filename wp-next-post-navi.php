@@ -24,109 +24,135 @@ if(!class_exists('WPNextPostNavi')):
 	class WPNextPostNavi{
 		const VERSION = '1.8.5';
 
-		private $config = array('hasImage'=>'','prePost'=>'','nextPost'=>'','is_reversed'=>false,'is_active'=>false);
-		function load_settings()
+		/**
+		 * Default settings, used for anything that has not been saved.
+		 */
+		function get_defaults()
 		{
-			$options = $this->get_wp_next_post_navi_options();
-			$navi = ( isset( $options['nav_within_cat'] ) && $options['nav_within_cat'] == "1" ) ? true : false;
-			$next_post = get_next_post( $navi );
-			$pre_post = get_previous_post( $navi );
-			$pre_has_post = ! empty( $pre_post ) && is_object( $pre_post ) && ! empty( $pre_post->ID );
-			$next_has_post = ! empty( $next_post ) && is_object( $next_post ) && ! empty( $next_post->ID );
+			return array(
+				'is_active'                  => '1',
+				'post_types'                 => array( 'post' ),
+				'position'                   => 'bottom',
+				'nav_within_cat'             => '0',
+				'is_reversed'                => '0',
+				'style'                      => 'text-decoration: none;font:bold 16px sans-serif, arial;color: #666;',
+				'style_unslashed'            => '1',
+				'is_button'                  => '1',
+				'corner'                     => '0',
+				'shadow'                     => 'yes',
+				'is_custom'                  => 'yes',
+				'custom_pre'                 => 'Previous Post',
+				'custom_pre_color'           => '#4CAF50',
+				'custom_pre_text_color'      => '',
+				'custom_next'                => 'Next Post',
+				'custom_next_color'          => '#008CBA',
+				'custom_next_text_color'     => '',
+				'is_custom_arrows'           => '0',
+				'custom_pre_arrow'           => '◀',
+				'custom_next_arrow'          => '▶',
+				'comingsoon'                 => 'yes',
+				'custom_next_sub'            => 'Next Post Coming Soon...',
+				'custom_next_sub_color'      => '#008CBA',
+				'custom_next_sub_text_color' => '',
+				'navi_img'                   => '0',
+				'pre_img_link'               => '',
+				'next_img_link'              => '',
+			);
+		}
 
-			// Untitled posts still need link text.
-			$pre_title  = $pre_has_post && '' !== trim( $pre_post->post_title ) ? $pre_post->post_title : 'Previous Post';
-			$next_title = $next_has_post && '' !== trim( $next_post->post_title ) ? $next_post->post_title : 'Next Post';
+		/**
+		 * The navigation for the current post.
+		 */
+		function get_navigation_html()
+		{
+			$options  = $this->get_wp_next_post_navi_options();
+			$same_cat = '1' == $options['nav_within_cat'];
+			$previous = get_previous_post( $same_cat );
+			$next     = get_next_post( $same_cat );
 
-			$pre_navigation = '';
-			$next_navigation = '';
+			$left  = $previous ? $this->get_link_html( 'pre', $previous, $options ) : '';
+			$right = '';
+			if ( $next ) {
+				$right = $this->get_link_html( 'next', $next, $options );
+			} elseif ( 'no' !== $options['comingsoon'] ) {
+				$right = $this->get_coming_soon_html( $options );
+			}
+			if ( '1' == $options['is_reversed'] ) {
+				list( $left, $right ) = array( $right, $left );
+			}
 
-			if ( ! isset( $options['navi_img'] ) || $options['navi_img'] != "1" )
-			{
-				$btn_class_pre  = ( ! isset( $options['shadow'] ) || $options['shadow'] != "no" ) ? 'button1' : 'button1x';
-				$btn_class_next = ( ! isset( $options['shadow'] ) || $options['shadow'] != "no" ) ? 'button2' : 'button2x';
-				$corner         = isset( $options['corner'] ) ? absint( $options['corner'] ) : 0;
-				$is_button      = isset( $options['is_button'] ) && $options['is_button'] == "1";
-				$is_custom      = isset( $options['is_custom'] ) && $options['is_custom'] == "yes";
-				$is_custom_arrows = $options['is_custom_arrows'] == "1";
-				$comingsoon     = ! isset( $options['comingsoon'] ) || $options['comingsoon'] != "no";
+			$suffix = '1' == $options['navi_img'] ? '-1' : '';
+			return '<div class="wp-next-post-navi">'
+				. '<div class="wp-next-post-navi-pre' . $suffix . '">' . $left . '</div>'
+				. '<div class="wp-next-post-navi-next' . $suffix . '">' . $right . '</div>'
+				. '</div>';
+		}
 
-				$custom_pre_color           = isset( $options['custom_pre_color'] ) ? esc_attr( $options['custom_pre_color'] ) : '';
-				$custom_pre_text_color      = isset( $options['custom_pre_text_color'] ) ? esc_attr( $options['custom_pre_text_color'] ) : '';
-				$custom_next_color          = isset( $options['custom_next_color'] ) ? esc_attr( $options['custom_next_color'] ) : '';
-				$custom_next_text_color     = isset( $options['custom_next_text_color'] ) ? esc_attr( $options['custom_next_text_color'] ) : '';
-				$custom_next_sub_color      = isset( $options['custom_next_sub_color'] ) ? esc_attr( $options['custom_next_sub_color'] ) : '';
-				$custom_next_sub_text_color = isset( $options['custom_next_sub_text_color'] ) ? esc_attr( $options['custom_next_sub_text_color'] ) : '';
-				$custom_next_sub            = isset( $options['custom_next_sub'] ) ? esc_html( $options['custom_next_sub'] ) : '';
-				$pre_arrow                  = $is_custom_arrows && isset( $options['custom_pre_arrow'] ) ? esc_html( $options['custom_pre_arrow'] ) : '&#9664;';
-				$next_arrow                 = $is_custom_arrows && isset( $options['custom_next_arrow'] ) ? esc_html( $options['custom_next_arrow'] ) : '&#9654;';
-				if ( '' !== $pre_arrow ) {
-					$pre_arrow .= ' ';
-				}
-				if ( '' !== $next_arrow ) {
-					$next_arrow = ' ' . $next_arrow;
-				}
+		/**
+		 * A link to the previous ('pre') or next ('next') post.
+		 */
+		function get_link_html( $direction, $post, $options )
+		{
+			$is_previous = 'pre' === $direction;
+			$title       = $post->post_title;
+			if ( '' === trim( $title ) ) {
+				// Untitled posts still need link text.
+				$title = $is_previous ? 'Previous Post' : 'Next Post';
+			}
 
-				if ( ! $is_custom ) {
-					if ( ! $is_button ) {
-						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '">' . $pre_arrow . esc_html( $pre_title ) . '</a>' : '';
-						if ( $next_has_post ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '">' . esc_html( $next_title ) . $next_arrow . '</a>';
-						} elseif ( $comingsoon ) {
-							$next_navigation = $custom_next_sub . $next_arrow;
-						}
-					} else {
-						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '"><button style="' . $this->button_style( $custom_pre_color, $custom_pre_text_color, $corner ) . '" class="button ' . $btn_class_pre . '">' . esc_html( $pre_title ) . '</button></a>' : '';
-						if ( $next_has_post ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '"><button style="' . $this->button_style( $custom_next_color, $custom_next_text_color, $corner ) . '" class="button ' . $btn_class_next . '">' . esc_html( $next_title ) . '</button></a>';
-						} elseif ( $comingsoon ) {
-							$next_navigation = '<button style="font-size: 20px; ' . $this->button_style( $custom_next_sub_color, $custom_next_sub_text_color, $corner ) . '" class="button ' . $btn_class_next . '">' . $custom_next_sub . '</button>';
-						}
-					}
-				} else {
-					$custom_pre  = isset( $options['custom_pre'] ) ? esc_html( $options['custom_pre'] ) : '';
-					$custom_next = isset( $options['custom_next'] ) ? esc_html( $options['custom_next'] ) : '';
-
-					if ( ! $is_button ) {
-						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '">' . $pre_arrow . $custom_pre . '</a>' : '';
-						if ( $next_has_post ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '">' . $custom_next . $next_arrow . '</a>';
-						} elseif ( $comingsoon ) {
-							$next_navigation = $custom_next_sub . $next_arrow;
-						}
-					} else {
-						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '"><button style="' . $this->button_style( $custom_pre_color, $custom_pre_text_color, $corner ) . '" class="button ' . $btn_class_pre . '">' . $custom_pre . '</button></a>' : '';
-						if ( $next_has_post ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '"><button style="' . $this->button_style( $custom_next_color, $custom_next_text_color, $corner ) . '" class="button ' . $btn_class_next . '">' . $custom_next . '</button></a>';
-						} elseif ( $comingsoon ) {
-							$next_navigation = '<button style="font-size: 20px; ' . $this->button_style( $custom_next_sub_color, $custom_next_sub_text_color, $corner ) . '" class="button ' . $btn_class_next . '">' . $custom_next_sub . '</button>';
-						}
-					}
-				}
+			if ( '1' == $options['navi_img'] ) {
+				$image   = $options[ $direction . '_img_link' ] ?: plugins_url( $is_previous ? 'img/prev.png' : 'img/next.png', __FILE__ );
+				$alt     = ( $is_previous ? 'Previous post: ' : 'Next post: ' ) . $title;
+				$content = '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $alt ) . '" />';
 			} else {
-				$pre_img  = esc_url( ! empty( $options['pre_img_link'] ) ? $options['pre_img_link'] : plugins_url( 'img/prev.png', __FILE__ ) );
-				$next_img = esc_url( ! empty( $options['next_img_link'] ) ? $options['next_img_link'] : plugins_url( 'img/next.png', __FILE__ ) );
-
-				$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '"><img src="' . $pre_img . '" alt="' . esc_attr( 'Previous post: ' . $pre_title ) . '" /></a>' : '';
-				if ( $next_has_post ) {
-					$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '"><img src="' . $next_img . '" alt="' . esc_attr( 'Next post: ' . $next_title ) . '" /></a>';
+				$text = esc_html( 'yes' === $options['is_custom'] ? $options[ 'custom_' . $direction ] : $title );
+				if ( '1' == $options['is_button'] ) {
+					$content = '<button ' . $this->button_attributes( $direction, $direction, $options ) . '>' . $text . '</button>';
 				} else {
-					if ( isset( $options['comingsoon'] ) && $options['comingsoon'] != "no" ) {
-						$next_navigation = '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" alt="' . esc_attr( ! empty( $options['custom_next_sub'] ) ? $options['custom_next_sub'] : 'Next Post Coming Soon...' ) . '" />';
-					}
+					$content = $this->add_arrow( $direction, $text, $options );
 				}
 			}
-			$img = ( isset( $options['navi_img'] ) && $options['navi_img'] == "1" ) ? "-1" : '';
-			$this->config["is_reversed"] = $options['is_reversed'] ?? '0';
-			$this->config["hasImage"] = $img;
-			$nex = ( $this->config["is_reversed"] == "1" ) ? $pre_navigation : $next_navigation;
-			$pre = ( $this->config["is_reversed"] == "1" ) ? $next_navigation : $pre_navigation;
-			$this->config["prePost"] = $pre;
-			$this->config["nextPost"] = $nex;
-			$this->config["is_active"] = $options['is_active'] ?? '1';
-			$this->config["position"] = $options['position'] ?? 'bottom';
-			$this->config["comingsoon"] = $options['comingsoon'] ?? 'yes';
+			return '<a href="' . esc_url( get_permalink( $post->ID ) ) . '" title="' . esc_attr( $title ) . '">' . $content . '</a>';
 		}
+
+		/**
+		 * The message shown when there is no next post yet.
+		 */
+		function get_coming_soon_html( $options )
+		{
+			$text = $options['custom_next_sub'];
+			if ( '1' == $options['navi_img'] ) {
+				return '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" alt="' . esc_attr( $text ?: 'Next Post Coming Soon...' ) . '" />';
+			}
+			if ( '1' == $options['is_button'] ) {
+				return '<button ' . $this->button_attributes( 'next', 'next_sub', $options, 'font-size: 20px; ' ) . '>' . esc_html( $text ) . '</button>';
+			}
+			return $this->add_arrow( 'next', esc_html( $text ), $options );
+		}
+
+		/**
+		 * Add the arrow of a text link to its escaped text.
+		 */
+		function add_arrow( $direction, $text, $options )
+		{
+			$source = '1' == $options['is_custom_arrows'] ? $options : $this->get_defaults();
+			$arrow  = esc_html( $source[ 'custom_' . $direction . '_arrow' ] );
+			if ( '' === $arrow ) {
+				return $text;
+			}
+			return 'pre' === $direction ? $arrow . ' ' . $text : $text . ' ' . $arrow;
+		}
+
+		/**
+		 * Style and class attributes of a fancy button.
+		 */
+		function button_attributes( $direction, $color_key, $options, $extra_style = '' )
+		{
+			$style = $extra_style . $this->button_style( $options[ 'custom_' . $color_key . '_color' ], $options[ 'custom_' . $color_key . '_text_color' ], $options['corner'] );
+			$class = 'button button' . ( 'pre' === $direction ? '1' : '2' ) . ( 'no' === $options['shadow'] ? 'x' : '' );
+			return 'style="' . $style . '" class="' . $class . '"';
+		}
+
 		/**
 		 * Post types that can show the navigation. Pages and attachments are not supported.
 		 */
@@ -150,8 +176,7 @@ if(!class_exists('WPNextPostNavi')):
 				return false;
 			}
 			$options    = $this->get_wp_next_post_navi_options();
-			$post_types = $options['post_types'] ?? array( 'post' );
-			return in_array( get_post_type(), (array) $post_types, true );
+			return in_array( get_post_type(), (array) $options['post_types'], true );
 		}
 
 		function WP_Pre_Next_Navigation($content)
@@ -159,72 +184,19 @@ if(!class_exists('WPNextPostNavi')):
 			if ( ! $this->is_main_post_content() ) {
 				return $content;
 			}
-			$this->load_settings();
-			if($this->config["is_active"] == "1"){
-				if(is_single()){
-					switch($this->config["position"]){
-							case "both":
-								return '<div class="wp-next-post-navi">
-									   <div class="wp-next-post-navi-pre'.$this->config["hasImage"].'">
-									   '.$this->config["prePost"].'
-									   </div>
-									   <div class="wp-next-post-navi-next'.$this->config["hasImage"].'">
-									   '.$this->config["nextPost"].'
-									   </div>
-									</div>'.$content.'<div class="wp-next-post-navi">
-									   <div class="wp-next-post-navi-pre'.$this->config["hasImage"].'">
-									   '.$this->config["prePost"].'
-									   </div>
-									   <div class="wp-next-post-navi-next'.$this->config["hasImage"].'">
-									   '.$this->config["nextPost"].'
-									   </div>
-									</div>';
-								break;
-							case "top":
-									return '<div class="wp-next-post-navi">
-									   <div class="wp-next-post-navi-pre'.$this->config["hasImage"].'">
-									   '.$this->config["prePost"].'
-									   </div>
-									   <div class="wp-next-post-navi-next'.$this->config["hasImage"].'">
-									   '.$this->config["nextPost"].'
-									   </div>
-									</div>'.$content;
-								break;
-							case "bottom":
-								return $content.'<div class="wp-next-post-navi">
-									   <div class="wp-next-post-navi-pre'.$this->config["hasImage"].'">
-									   '.$this->config["prePost"].'
-									   </div>
-									   <div class="wp-next-post-navi-next'.$this->config["hasImage"].'">
-									   '.$this->config["nextPost"].'
-									   </div>
-									</div>';
-								break;
-							default:
-								return $content;
-								break;
-					}
-				}
+			$options = $this->get_wp_next_post_navi_options();
+			if ( '1' != $options['is_active'] ) {
+				return $content;
 			}
-			return $content;
+			$navigation = $this->get_navigation_html();
+			$before     = in_array( $options['position'], array( 'top', 'both' ), true ) ? $navigation : '';
+			$after      = in_array( $options['position'], array( 'bottom', 'both' ), true ) ? $navigation : '';
+			return $before . $content . $after;
 		}
-		
-		
+
 		function WP_Custom_Next_Post_Navi()
 		{
-			if(is_single())
-			{
-				$this->load_settings();
-				return '<div class="wp-next-post-navi">
-						   <div class="wp-next-post-navi-pre'.$this->config["hasImage"].'" >
-						   '.$this->config["prePost"].'
-						   </div>
-						   <div class="wp-next-post-navi-next'.$this->config["hasImage"].'">
-						   '.$this->config["nextPost"].'
-						   </div>
-						</div>';
-			}
-			return '';
+			return is_single() ? $this->get_navigation_html() : '';
 		}
 
 		/**
@@ -339,7 +311,7 @@ if(!class_exists('WPNextPostNavi')):
 			if ( ! isset( $options['is_custom_arrows'] ) ) {
 				$options['is_custom_arrows'] = isset( $options['custom_pre_arrow'] ) || isset( $options['custom_next_arrow'] ) ? '1' : '0';
 			}
-			return $options;
+			return array_merge( $this->get_defaults(), $options );
 		}
 		
 
@@ -362,41 +334,6 @@ function nc_settings_link( $links ) {
 }//end nc_settings_link()
 
 
-		function WP_Next_Post_Navi_install()
-		{
-			$options = $this->get_wp_next_post_navi_options();
-			$options = array(
-				'is_active'         => $options["is_active"]        ?? '1',
-				'is_reversed'       => $options["is_reversed"]      ?? '0',
-				'post_types'        => $options["post_types"]       ?? array( 'post' ),
-				'position'          => $options["position"]         ?? 'bottom',
-				'comingsoon'        => $options["comingsoon"]       ?? 'yes',
-				'is_custom'         => $options["is_custom"]        ?? 'yes',
-				'corner'            => $options["corner"]           ?? '0',
-				'shadow'            => $options["shadow"]           ?? 'yes',
-				'nav_within_cat'    => $options["nav_within_cat"]   ?? '0',
-				'style'             => $options["style"]            ?? 'text-decoration: none;font:bold 16px sans-serif, arial;color: #666;',
-				'style_unslashed'   => $options["style_unslashed"],
-				'is_button'         => $options["is_button"]        ?? '1',
-				'custom_pre'        => $options["custom_pre"]       ?? 'Previous Post',
-				'custom_next'       => $options["custom_next"]      ?? 'Next Post',
-				'is_custom_arrows'  => $options["is_custom_arrows"],
-				'custom_pre_arrow'  => $options["custom_pre_arrow"] ?? '&#9664;',
-				'custom_next_arrow' => $options["custom_next_arrow"]?? '&#9654;',
-				'custom_next_sub'   => $options["custom_next_sub"]  ?? 'Next Post Coming Soon...',
-				'custom_pre_color'  => $options["custom_pre_color"] ??  '#4CAF50',
-				'custom_next_color' => $options["custom_next_color"]??  '#008CBA',
-				'custom_next_sub_color'         => $options["custom_next_sub_color"]        ??  '#008CBA',
-				'custom_pre_text_color'         => $options["custom_pre_text_color"]        ??  '',
-				'custom_next_text_color'        => $options["custom_next_text_color"]       ??  '',
-				'custom_next_sub_text_color'    => $options["custom_next_sub_text_color"]   ??  '',
-				'navi_img'          => $options["navi_img"]         ??  '0',
-				'pre_img_link'      => $options["pre_img_link"]     ??  '',
-				'next_img_link'     => $options["next_img_link"]    ??  '',
-				
-			);
-			update_option("wp_next_post_navi_options", serialize($options));
-		}
 		function wp_admin_menu()
 		{
 			add_options_page('WP Next Post Navigation', 'WP Next Post Navigation', 'manage_options', basename(__FILE__), array(&$this, 'handle_wp_next_post_navi_options'));
@@ -412,7 +349,7 @@ function nc_settings_link( $links ) {
 		function wp_next_post_navi_HeadAction()
 		{
 			$settings = $this->get_wp_next_post_navi_options();
-			$style = $settings['style'] ?? '';
+			$style = $settings['style'];
 			$style = wp_strip_all_tags( $style );
 			$style = str_replace( array( '<', '>' ), '', $style );
 			if ( ! empty( $style ) ) {
@@ -430,7 +367,6 @@ endif;
 
 $WPNextPostNavi = new WPNextPostNavi();
 if(isset($WPNextPostNavi)){
-	register_activation_hook(__FILE__, array(&$WPNextPostNavi, 'WP_Next_Post_Navi_install'));
 	add_filter('wp_head', array(&$WPNextPostNavi, 'wp_next_post_navi_HeadAction'));
 	add_filter('the_content', array(&$WPNextPostNavi, 'WP_Pre_Next_Navigation'));
 	add_filter('plugin_action_links_' . plugin_basename(__FILE__), array(&$WPNextPostNavi, 'nc_settings_link'));
