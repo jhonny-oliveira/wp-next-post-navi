@@ -340,50 +340,7 @@ input[type="submit"]{
 			</tbody>
 		</table>
 	</div>
-	
-	<br/>
-	
-		<div class="wp-social-box" style="width: 565px;">
-	<h3>Donate To This Plugin</h3>
-		<table class="form-table">
-			<tbody>
-				<tr valign="top">
-					<td>
-		<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
-<input type="hidden" name="cmd" value="_donations" />
-<input type="hidden" name="business" value="VQHJQFUSBKVJ4" />
-<input type="hidden" name="item_name" value="WP Next Post Navigation Plugin" />
-<input type="hidden" name="currency_code" value="USD" />
-<input type="submit" class="button" value="Donate with PayPal" />
-</form>
 
-					</td>
-				</tr>
-				
-			</tbody>
-		</table>
-	</div>
-	
-	<br/>
-	
-		<div class="wp-social-box" style="width: 565px;">
-	<h3>A Forum For Bloggers</h3>
-		<a href="https://blogchat.net/" target="_blank"><table class="form-table">
-			<tbody>
-				<tr valign="top">
-					<td>
-						<strong><font size="4">Join BlogChat.net - A Forum Made Specially For Bloggers</font></strong>
-					</td>
-				</tr>
-				
-			</tbody>
-		</table></a>
-		
-		<strong>Question:</strong> Why join?<br /><br />
-		<strong>Answer:</strong> You can chat with other bloggers about blogging stuff and how to make money blogging.
-		
-	</div>
-	
 	<!-- End Information -->
 </div>
 </div>
