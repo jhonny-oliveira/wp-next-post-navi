@@ -2,10 +2,10 @@
 
 Contributors: kharim
 Tags: next post, previous post, next post link, previous post link, post navigation
-Version: 1.8.5
+Version: 1.9.0
 Requires at least: 5.2
 Tested up to: 7.1
-Stable tag: 1.8.5
+Stable tag: 1.9.0
 Requires PHP: 7.0
 License: https://www.gnu.org/licenses/gpl.html
 
@@ -66,6 +66,18 @@ Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To sho
 
 
 == Changelog ==
+
+= 1.9.0 =
+* Changed: fancy buttons are now styled links instead of buttons inside links. Check custom CSS that targets them
+* Changed: deleting the plugin now also deletes its settings
+* Changed: WordPress 5.2 and PHP 7.0 are now required
+* Better support for screen readers and keyboards
+* The settings page now uses the WordPress Settings API
+* All text can now be translated
+* "Navigate Within Category" no longer hides the navigation on post types without categories
+* Nothing is printed when there is no post to link to and no message to show
+* The plugin no longer stops the whole site when it cannot load
+* Removed unused code
 
 = 1.8.5 =
 * Changed: navigation now shows on posts only by default. Enable other post types under "Show On" in the settings
