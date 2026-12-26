@@ -34,6 +34,10 @@ if(!class_exists('WPNextPostNavi')):
 			$pre_has_post = ! empty( $pre_post ) && is_object( $pre_post ) && ! empty( $pre_post->ID );
 			$next_has_post = ! empty( $next_post ) && is_object( $next_post ) && ! empty( $next_post->ID );
 
+			// Untitled posts still need link text.
+			$pre_title  = $pre_has_post && '' !== trim( $pre_post->post_title ) ? $pre_post->post_title : 'Previous Post';
+			$next_title = $next_has_post && '' !== trim( $next_post->post_title ) ? $next_post->post_title : 'Next Post';
+
 			$pre_navigation = '';
 			$next_navigation = '';
 
@@ -64,16 +68,16 @@ if(!class_exists('WPNextPostNavi')):
 
 				if ( ! $is_custom ) {
 					if ( ! $is_button ) {
-						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '">' . $pre_arrow . esc_html( $pre_post->post_title ) . '</a>' : '';
-						if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '">' . esc_html( $next_post->post_title ) . $next_arrow . '</a>';
+						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '">' . $pre_arrow . esc_html( $pre_title ) . '</a>' : '';
+						if ( $next_has_post ) {
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '">' . esc_html( $next_title ) . $next_arrow . '</a>';
 						} elseif ( $comingsoon ) {
 							$next_navigation = $custom_next_sub . $next_arrow;
 						}
 					} else {
-						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '"><button style="background-color: ' . $custom_pre_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_pre_color . ';" class="button ' . $btn_class_pre . '"><font color="' . $custom_pre_text_color . '">' . esc_html( $pre_post->post_title ) . '</font></button></a>' : '';
-						if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '"><button style="background-color: ' . $custom_next_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_text_color . '">' . esc_html( $next_post->post_title ) . '</font></button></a>';
+						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '"><button style="background-color: ' . $custom_pre_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_pre_color . ';" class="button ' . $btn_class_pre . '"><font color="' . $custom_pre_text_color . '">' . esc_html( $pre_title ) . '</font></button></a>' : '';
+						if ( $next_has_post ) {
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '"><button style="background-color: ' . $custom_next_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_text_color . '">' . esc_html( $next_title ) . '</font></button></a>';
 						} elseif ( $comingsoon ) {
 							$next_navigation = '<button style="background-color: ' . $custom_next_sub_color . '; font-size: 20px; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_sub_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_sub_text_color . '">' . $custom_next_sub . '</font></button>';
 						}
@@ -83,16 +87,16 @@ if(!class_exists('WPNextPostNavi')):
 					$custom_next = isset( $options['custom_next'] ) ? esc_html( $options['custom_next'] ) : '';
 
 					if ( ! $is_button ) {
-						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '">' . $pre_arrow . $custom_pre . '</a>' : '';
-						if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '">' . $custom_next . $next_arrow . '</a>';
+						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '">' . $pre_arrow . $custom_pre . '</a>' : '';
+						if ( $next_has_post ) {
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '">' . $custom_next . $next_arrow . '</a>';
 						} elseif ( $comingsoon ) {
 							$next_navigation = $custom_next_sub . $next_arrow;
 						}
 					} else {
-						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '"><button style="background-color: ' . $custom_pre_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_pre_color . ';" class="button ' . $btn_class_pre . '"><font color="' . $custom_pre_text_color . '">' . $custom_pre . '</font></button></a>' : '';
-						if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
-							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '"><button style="background-color: ' . $custom_next_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_text_color . '">' . $custom_next . '</font></button></a>';
+						$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '"><button style="background-color: ' . $custom_pre_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_pre_color . ';" class="button ' . $btn_class_pre . '"><font color="' . $custom_pre_text_color . '">' . $custom_pre . '</font></button></a>' : '';
+						if ( $next_has_post ) {
+							$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '"><button style="background-color: ' . $custom_next_color . '; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_text_color . '">' . $custom_next . '</font></button></a>';
 						} elseif ( $comingsoon ) {
 							$next_navigation = '<button style="background-color: ' . $custom_next_sub_color . '; font-size: 20px; border-radius:' . $corner . 'px; border: 2px solid ' . $custom_next_sub_color . ';" class="button ' . $btn_class_next . '"><font color="' . $custom_next_sub_text_color . '">' . $custom_next_sub . '</font></button>';
 						}
@@ -102,9 +106,9 @@ if(!class_exists('WPNextPostNavi')):
 				$pre_img  = esc_url( ! empty( $options['pre_img_link'] ) ? $options['pre_img_link'] : plugins_url( 'img/prev.png', __FILE__ ) );
 				$next_img = esc_url( ! empty( $options['next_img_link'] ) ? $options['next_img_link'] : plugins_url( 'img/next.png', __FILE__ ) );
 
-				$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_post->post_title ) . '"><img src="' . $pre_img . '" alt="' . esc_attr( 'Previous post: ' . $pre_post->post_title ) . '" /></a>' : '';
-				if ( $next_has_post && strlen( $next_post->post_title ) > 0 ) {
-					$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_post->post_title ) . '"><img src="' . $next_img . '" alt="' . esc_attr( 'Next post: ' . $next_post->post_title ) . '" /></a>';
+				$pre_navigation = $pre_has_post ? '<a href="' . esc_url( get_permalink( $pre_post->ID ) ) . '" title="' . esc_attr( $pre_title ) . '"><img src="' . $pre_img . '" alt="' . esc_attr( 'Previous post: ' . $pre_title ) . '" /></a>' : '';
+				if ( $next_has_post ) {
+					$next_navigation = '<a href="' . esc_url( get_permalink( $next_post->ID ) ) . '" title="' . esc_attr( $next_title ) . '"><img src="' . $next_img . '" alt="' . esc_attr( 'Next post: ' . $next_title ) . '" /></a>';
 				} else {
 					if ( isset( $options['comingsoon'] ) && $options['comingsoon'] != "no" ) {
 						$next_navigation = '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" alt="' . esc_attr( ! empty( $options['custom_next_sub'] ) ? $options['custom_next_sub'] : 'Next Post Coming Soon...' ) . '" />';
