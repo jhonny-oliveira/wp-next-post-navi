@@ -83,6 +83,7 @@ jQuery(function($){
 		toggle();
 	}
 	bindFields('#is_button', '#corner, #shadow');
+	bindFields('#is_custom', '#custom_pre, #custom_pre_text_color, #custom_pre_color, #custom_next, #custom_next_text_color, #custom_next_color');
 	bindFields('#is_custom_arrows', '#custom_pre_arrow, #custom_next_arrow');
 	bindFields('#navi_img', '#pre_img_link, #next_img_link');
 	bindFields('#comingsoon', '#custom_next_sub, #custom_next_sub_color, #custom_next_sub_text_color');
@@ -200,12 +201,7 @@ jQuery(function($){
 					<td>
 						<fieldset>
 							<legend class="hidden">Custom Text</legend>
-							<label for="is_custom">
-								<select name="is_custom" id="is_custom">
-									<option value="yes" <?php echo ( isset( $settings['is_custom'] ) && $settings['is_custom'] == "yes" ) ? 'selected="selected"' : '' ; ?>>Yes</option>
-									<option value="no" <?php echo ( isset( $settings['is_custom'] ) && $settings['is_custom'] == "no" ) ? 'selected="selected"' : '' ; ?>>No</option>
-								</select>
-							(select 'No' to show post title)</label>
+							<label for="is_custom"><input type="checkbox" id="is_custom" name="is_custom" value="yes" <?php checked( ( $settings['is_custom'] ?? 'no' ) === 'yes' ); ?> /> (uncheck to show the post title)</label>
 						</fieldset>
 					</td>
 				</tr>
@@ -215,8 +211,8 @@ jQuery(function($){
 					<th scope="row" style="width: 100px;">Previous Post Text<br/><br/>Previous Post Text Color</th>
 					<td>
 						<fieldset>
-							<label for="custom_pre"><input type="text" id="custom_pre" name="custom_pre" size="30" placeholder="Previous Post" value="<?php echo ! empty( $settings['custom_pre'] ) ? esc_attr( stripslashes( $settings['custom_pre'] ) ) : ''; ?>"  /><br/><input type="text" name="custom_pre_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_pre_text_color'] ) ? esc_attr( stripslashes( $settings['custom_pre_text_color'] ) ) : ''; ?>"  /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
-							<label for="custom_pre_color" style="float:right"><strong>Previous Button Color:</strong> <input type="text" id="custom_pre_color" name="custom_pre_color" size="8"  placeholder="#4CAF50" value="<?php echo ! empty( $settings['custom_pre_color'] ) ? esc_attr( stripslashes( $settings['custom_pre_color'] ) ) : ''; ?>"  /><br/><strong>Default Color:</strong> #4CAF50<br/><i>Leave color blank for default button color</i></label>
+							<label for="custom_pre"><input type="text" id="custom_pre" name="custom_pre" size="30" placeholder="Previous Post" value="<?php echo ! empty( $settings['custom_pre'] ) ? esc_attr( stripslashes( $settings['custom_pre'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><input type="text" id="custom_pre_text_color" name="custom_pre_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_pre_text_color'] ) ? esc_attr( stripslashes( $settings['custom_pre_text_color'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
+							<label for="custom_pre_color" style="float:right"><strong>Previous Button Color:</strong> <input type="text" id="custom_pre_color" name="custom_pre_color" size="8"  placeholder="#4CAF50" value="<?php echo ! empty( $settings['custom_pre_color'] ) ? esc_attr( stripslashes( $settings['custom_pre_color'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><strong>Default Color:</strong> #4CAF50<br/><i>Leave color blank for default button color</i></label>
 						</fieldset>
 					</td>
 				</tr>
@@ -224,9 +220,9 @@ jQuery(function($){
 					<th scope="row" style="width: 100px;">Next Post Text<br/><br/>Next Post Text Color</th>
 					<td>
 						<fieldset>
-							<label for="custom_next"><input type="text" id="custom_next" name="custom_next" size="30" placeholder="Next Post" value="<?php echo ! empty( $settings['custom_next'] ) ? esc_attr( stripslashes( $settings['custom_next'] ) ) : ''; ?>"  /><br/><input type="text" name="custom_next_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_next_text_color'] ) ? esc_attr( stripslashes( $settings['custom_next_text_color'] ) ) : ''; ?>"  /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
+							<label for="custom_next"><input type="text" id="custom_next" name="custom_next" size="30" placeholder="Next Post" value="<?php echo ! empty( $settings['custom_next'] ) ? esc_attr( stripslashes( $settings['custom_next'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><input type="text" id="custom_next_text_color" name="custom_next_text_color" size="30" placeholder="black" value="<?php echo ! empty( $settings['custom_next_text_color'] ) ? esc_attr( stripslashes( $settings['custom_next_text_color'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><i>Leave color blank for default black text <br/>and white when hovered</i></label>
 						
-							<label for="custom_next_color" style="float:right"><strong>Next Button Color:</strong> <input type="text" id="custom_next_color" name="custom_next_color" size="8" placeholder="#008CBA"  value="<?php echo ! empty( $settings['custom_next_color'] ) ? esc_attr( stripslashes( $settings['custom_next_color'] ) ) : ''; ?>"  /><br/><strong>Default Color:</strong> #008CBA<br/><i>Leave color blank for default button color</i></label>
+							<label for="custom_next_color" style="float:right"><strong>Next Button Color:</strong> <input type="text" id="custom_next_color" name="custom_next_color" size="8" placeholder="#008CBA"  value="<?php echo ! empty( $settings['custom_next_color'] ) ? esc_attr( stripslashes( $settings['custom_next_color'] ) ) : ''; ?>" <?php disabled( ( $settings['is_custom'] ?? 'no' ) !== 'yes' ); ?> /><br/><strong>Default Color:</strong> #008CBA<br/><i>Leave color blank for default button color</i></label>
 						</fieldset>
 					</td>
 				</tr>
