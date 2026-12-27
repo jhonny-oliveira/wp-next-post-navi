@@ -51,7 +51,7 @@
 	cursor: pointer;
 	transition-duration: 0.4s;
 }
-.wp-next-post-navi .button:not([href]) {
+.wp-next-post-navi a:not([href]) {
 	cursor: default;
 }
 .wp-next-post-navi .button:hover {
