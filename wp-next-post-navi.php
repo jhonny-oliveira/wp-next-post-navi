@@ -19,8 +19,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if(!class_exists('WPNextPostNavi')):
 	class WPNextPostNavi{
-		const VERSION = '1.9.0';
-
 		private $settings_page = '';
 
 		/**
@@ -430,20 +428,28 @@ if(!class_exists('WPNextPostNavi')):
 			);
 		}
 
+		/**
+		 * Version for a CSS or JavaScript file, so browsers reload it when it changes.
+		 */
+		function asset_version( $file )
+		{
+			return (string) filemtime( __DIR__ . '/' . $file );
+		}
+
 		function admin_assets( $page )
 		{
 			if ( $page !== $this->settings_page ) {
 				return;
 			}
-			wp_enqueue_style( 'wp-next-post-navi-admin', plugins_url( 'admin.css', __FILE__ ), array(), self::VERSION );
-			wp_enqueue_script( 'wp-next-post-navi-admin', plugins_url( 'admin.js', __FILE__ ), array( 'jquery' ), self::VERSION, true );
+			wp_enqueue_style( 'wp-next-post-navi-admin', plugins_url( 'admin.css', __FILE__ ), array(), $this->asset_version( 'admin.css' ) );
+			wp_enqueue_script( 'wp-next-post-navi-admin', plugins_url( 'admin.js', __FILE__ ), array( 'jquery' ), $this->asset_version( 'admin.js' ), true );
 		}
 
 		function wp_next_post_navi_stylesheet() {
 			if ( ! is_single() ) {
 				return;
 			}
-			wp_register_style( 'wp-next-post-navi-style', plugins_url('style.css', __FILE__), array(), self::VERSION );
+			wp_register_style( 'wp-next-post-navi-style', plugins_url('style.css', __FILE__), array(), $this->asset_version( 'style.css' ) );
 			wp_enqueue_style( 'wp-next-post-navi-style' );
 		}
 		function wp_next_post_navi_HeadAction()
