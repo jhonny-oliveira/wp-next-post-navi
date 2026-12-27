@@ -34,6 +34,7 @@ if(!class_exists('WPNextPostNavi')):
 				'position'                   => 'bottom',
 				'nav_within_cat'             => '0',
 				'is_reversed'                => '0',
+				'padding'                    => '1',
 				'style'                      => 'text-decoration: none;font:bold 16px sans-serif, arial;color: #666;',
 				'style_unslashed'            => '1',
 				'is_button'                  => '1',
@@ -85,8 +86,9 @@ if(!class_exists('WPNextPostNavi')):
 				return '';
 			}
 
+			$class  = 'wp-next-post-navi' . ( '1' == $options['padding'] ? '' : ' wp-next-post-navi-no-padding' );
 			$suffix = '1' == $options['navi_img'] ? '-1' : '';
-			return '<nav class="wp-next-post-navi" aria-label="' . esc_attr__( 'Post navigation', 'wp-next-post-navi' ) . '">'
+			return '<nav class="' . $class . '" aria-label="' . esc_attr__( 'Post navigation', 'wp-next-post-navi' ) . '">'
 				. '<div class="wp-next-post-navi-pre' . $suffix . '">' . $left . '</div>'
 				. '<div class="wp-next-post-navi-next' . $suffix . '">' . $right . '</div>'
 				. '</nav>';
@@ -271,7 +273,7 @@ if(!class_exists('WPNextPostNavi')):
 				$input['navi_img']  = 'images' === $display ? '1' : '0';
 			}
 
-			foreach ( array( 'is_active', 'nav_within_cat', 'is_reversed', 'is_button', 'navi_img' ) as $field ) {
+			foreach ( array( 'is_active', 'nav_within_cat', 'is_reversed', 'padding', 'is_button', 'navi_img' ) as $field ) {
 				$settings[ $field ] = '1' == ( $input[ $field ] ?? '0' ) ? '1' : '0';
 			}
 			$settings['comingsoon'] = 'yes' === ( $input['comingsoon'] ?? 'no' ) ? 'yes' : 'no';

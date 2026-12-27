@@ -2,6 +2,9 @@
 	clear: both;
 	margin: 0 0 20px;
 }
+.wp-next-post-navi-no-padding {
+	margin-bottom: 0;
+}
 .wp-next-post-navi::after {
 	content: "";
 	display: block;

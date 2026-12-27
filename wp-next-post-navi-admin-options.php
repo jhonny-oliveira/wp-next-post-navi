@@ -77,6 +77,15 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 					</td>
 				</tr>
 				<tr>
+					<th scope="row"><?php esc_html_e( 'Enable Padding', 'wp-next-post-navi' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Enable Padding', 'wp-next-post-navi' ); ?></legend>
+							<label for="padding"><?php $this->checkbox( $settings, 'padding', '1' ); ?> <?php esc_html_e( '(add 20px of space below the navigation)', 'wp-next-post-navi' ); ?></label>
+						</fieldset>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php esc_html_e( 'CSS Code for Links', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
