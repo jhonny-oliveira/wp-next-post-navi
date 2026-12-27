@@ -57,6 +57,7 @@ if(!class_exists('WPNextPostNavi')):
 				'navi_img'                   => '0',
 				'pre_img_link'               => '',
 				'next_img_link'              => '',
+				'soon_img_link'              => '',
 			);
 		}
 
@@ -131,7 +132,8 @@ if(!class_exists('WPNextPostNavi')):
 		{
 			$text = $options['custom_next_sub'];
 			if ( '1' == $options['navi_img'] ) {
-				return '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" alt="' . esc_attr( $text ?: __( 'Next Post Coming Soon...', 'wp-next-post-navi' ) ) . '" />';
+				$image = $options['soon_img_link'] ?: plugins_url( 'img/soon.png', __FILE__ );
+				return '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $text ?: __( 'Next Post Coming Soon...', 'wp-next-post-navi' ) ) . '" />';
 			}
 			// A link without an address cannot be clicked, but gets the same styles as the other links.
 			if ( '1' == $options['is_button'] ) {
@@ -314,7 +316,7 @@ if(!class_exists('WPNextPostNavi')):
 					$settings[ $field ] = $this->sanitize_color( $fields[ $field ] );
 				}
 			}
-			foreach ( array( 'pre_img_link', 'next_img_link' ) as $field ) {
+			foreach ( array( 'pre_img_link', 'next_img_link', 'soon_img_link' ) as $field ) {
 				if ( isset( $fields[ $field ] ) ) {
 					$settings[ $field ] = esc_url_raw( $fields[ $field ] );
 				}

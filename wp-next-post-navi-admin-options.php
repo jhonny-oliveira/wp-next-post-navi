@@ -193,6 +193,16 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 						</fieldset>
 					</td>
 				</tr>
+				<tr class="sub-setting">
+					<th scope="row"><?php esc_html_e( 'Coming Soon Image', 'wp-next-post-navi' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Coming Soon Image', 'wp-next-post-navi' ); ?></legend>
+							<label for="soon_img_link"><?php $this->text_field( $settings, 'soon_img_link', 70, plugins_url( 'img/soon.png', __FILE__ ), $use_images && $coming_soon ); ?></label>
+							<br /><span class="example"><?php esc_html_e( 'i.e.', 'wp-next-post-navi' ); ?> <?php echo esc_url( plugins_url( 'img/soon.png', __FILE__ ) ); ?></span>
+						</fieldset>
+					</td>
+				</tr>
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Use Custom Text', 'wp-next-post-navi' ); ?></th>
 					<td>
