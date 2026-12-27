@@ -134,7 +134,8 @@ if(!class_exists('WPNextPostNavi')):
 				return '<img src="' . esc_url( plugins_url( 'img/soon.png', __FILE__ ) ) . '" alt="' . esc_attr( $text ?: __( 'Next Post Coming Soon...', 'wp-next-post-navi' ) ) . '" />';
 			}
 			if ( '1' == $options['is_button'] ) {
-				return '<span ' . $this->button_attributes( 'next', 'next_sub', $options ) . '>' . esc_html( $text ) . '</span>';
+				// A link without an address cannot be clicked, but gets the same styles as the other buttons.
+				return '<a ' . $this->button_attributes( 'next', 'next_sub', $options ) . '>' . esc_html( $text ) . '</a>';
 			}
 			return $this->add_arrow( 'next', esc_html( $text ), $options );
 		}

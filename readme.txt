@@ -74,6 +74,7 @@ Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To sho
 * Better support for screen readers and keyboards
 * New "Enable Padding" setting to turn the 20px of space below the navigation on or off
 * Previous and next images now show side by side
+* The "Next Post Coming Soon" button is now the same size as the other buttons
 * The settings page now uses the WordPress Settings API
 * Choose between fancy buttons, text links and images with radio buttons, grouped with their own settings
 * All text can now be translated
