@@ -90,7 +90,8 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 					<td>
 						<fieldset>
 							<legend class="screen-reader-text"><?php esc_html_e( 'CSS Code for Links', 'wp-next-post-navi' ); ?></legend>
-							<label for="style_css"><textarea id="style_css" name="<?php echo esc_attr( $this->field_name( 'style' ) ); ?>" placeholder="text-decoration: none;"><?php echo esc_textarea( $settings['style'] ); ?></textarea></label>
+							<label for="style_css"><textarea id="style_css" aria-describedby="style_css_hint" name="<?php echo esc_attr( $this->field_name( 'style' ) ); ?>" placeholder="text-decoration: none;"><?php echo esc_textarea( $settings['style'] ); ?></textarea></label>
+							<br /><i id="style_css_hint"><?php esc_html_e( 'Applies fully to text links. Fancy buttons mainly use the font and text size. Images are mostly unaffected.', 'wp-next-post-navi' ); ?></i>
 						</fieldset>
 					</td>
 				</tr>
