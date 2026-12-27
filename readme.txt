@@ -61,8 +61,10 @@ Even though this plugin gives you the option to show the navigation links/button
 Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To show only the shortcode, uncheck "Enable Plugin" in the settings.
 
 == Screenshots ==
-1. Admin Panel Setting
-2. WP Post Navigation
+1. Fancy buttons, text links and images
+2. Settings page
+3. Navigation below a post
+4. Navigation on a phone
 
 
 == Changelog ==
