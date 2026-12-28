@@ -31,6 +31,7 @@ if(!class_exists('WPNextPostNavi')):
 				'post_types'                 => array( 'post' ),
 				'position'                   => 'bottom',
 				'nav_within_cat'             => '0',
+				'excluded_cats'              => array(),
 				'is_reversed'                => '0',
 				'padding'                    => '1',
 				'style'                      => 'text-decoration: none;font:bold 16px sans-serif, arial;color: #666;',
@@ -67,14 +68,15 @@ if(!class_exists('WPNextPostNavi')):
 			$options  = $this->get_wp_next_post_navi_options();
 			// Post types without categories navigate through all their posts.
 			$same_cat = '1' == $options['nav_within_cat'] && is_object_in_taxonomy( get_post_type(), 'category' );
-			$previous = get_previous_post( $same_cat );
-			$next     = get_next_post( $same_cat );
+			$excluded = (array) $options['excluded_cats'];
+			$previous = get_previous_post( $same_cat, $excluded );
+			$next     = get_next_post( $same_cat, $excluded );
 
 			$left  = $previous ? $this->get_link_html( 'pre', $previous, $options ) : '';
 			$right = '';
 			if ( $next ) {
 				$right = $this->get_link_html( 'next', $next, $options );
-			} elseif ( 'no' !== $options['comingsoon'] ) {
+			} elseif ( 'no' !== $options['comingsoon'] && ! ( $same_cat && $this->has_only_excluded_categories( $excluded ) ) ) {
 				$right = $this->get_coming_soon_html( $options );
 			}
 			if ( '1' == $options['is_reversed'] ) {
@@ -91,6 +93,15 @@ if(!class_exists('WPNextPostNavi')):
 				. '<div class="wp-next-post-navi-pre' . $suffix . '">' . $left . '</div>'
 				. '<div class="wp-next-post-navi-next' . $suffix . '">' . $right . '</div>'
 				. '</nav>';
+		}
+
+		/**
+		 * Whether all the categories of the current post are excluded, so no next post can ever come within them.
+		 */
+		function has_only_excluded_categories( $excluded )
+		{
+			$categories = wp_list_pluck( get_the_category(), 'term_id' );
+			return $categories && ! array_diff( $categories, $excluded );
 		}
 
 		/**
@@ -173,6 +184,23 @@ if(!class_exists('WPNextPostNavi')):
 			$post_types = get_post_types( array( 'public' => true ), 'objects' );
 			unset( $post_types['page'], $post_types['attachment'] );
 			return $post_types;
+		}
+
+		/**
+		 * Names of all categories by ID. Subcategories include their parents, like "Parent / Child".
+		 */
+		function get_category_names()
+		{
+			$names = array();
+			foreach ( get_categories( array( 'hide_empty' => false ) ) as $category ) {
+				$parents = '';
+				foreach ( array_reverse( get_ancestors( $category->term_id, 'category', 'taxonomy' ) ) as $parent_id ) {
+					$parents .= get_cat_name( $parent_id ) . ' / ';
+				}
+				$names[ $category->term_id ] = $parents . $category->name;
+			}
+			natcasesort( $names );
+			return $names;
 		}
 
 		/**
@@ -281,6 +309,8 @@ if(!class_exists('WPNextPostNavi')):
 
 			$post_types             = array_filter( (array) ( $input['post_types'] ?? array() ), 'is_string' );
 			$settings['post_types'] = array_values( array_intersect( $post_types, array_keys( $this->get_available_post_types() ) ) );
+			$excluded_cats          = array_map( 'absint', array_filter( (array) ( $input['excluded_cats'] ?? array() ), 'is_scalar' ) );
+			$settings['excluded_cats'] = array_values( array_intersect( array_keys( $this->get_category_names() ), $excluded_cats ) );
 			$position               = $input['position'] ?? '';
 			$settings['position']   = in_array( $position, array( 'bottom', 'top', 'both' ), true ) ? $position : 'bottom';
 

@@ -39,6 +39,11 @@
 	min-width: 70px;
 	padding: 3px 24px 3px 8px;
 }
+.wp-next-post-navi-settings .category-list {
+	max-height: 200px;
+	margin-bottom: 8px;
+	overflow-y: auto;
+}
 .wp-next-post-navi-settings textarea {
 	width: 560px;
 	max-width: 100%;

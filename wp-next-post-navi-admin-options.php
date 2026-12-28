@@ -68,6 +68,20 @@ $custom_text   = ! $use_images && 'yes' === $settings['is_custom'];
 					</td>
 				</tr>
 				<tr>
+					<th scope="row"><?php esc_html_e( 'Exclude Categories', 'wp-next-post-navi' ); ?></th>
+					<td>
+						<fieldset aria-describedby="excluded_cats_hint">
+							<legend class="screen-reader-text"><?php esc_html_e( 'Exclude Categories', 'wp-next-post-navi' ); ?></legend>
+							<div class="category-list">
+								<?php foreach ( $this->get_category_names() as $category_id => $category_name ) : ?>
+								<label for="excluded_cat_<?php echo esc_attr( $category_id ); ?>"><input type="checkbox" id="excluded_cat_<?php echo esc_attr( $category_id ); ?>" name="<?php echo esc_attr( $this->field_name( 'excluded_cats' ) ); ?>[]" value="<?php echo esc_attr( $category_id ); ?>" <?php checked( in_array( $category_id, (array) $settings['excluded_cats'], true ) ); ?> /> <?php echo esc_html( $category_name ); ?></label><br />
+								<?php endforeach; ?>
+							</div>
+							<i id="excluded_cats_hint"><?php esc_html_e( 'Never link to posts in the checked categories. Subcategories have to be checked separately.', 'wp-next-post-navi' ); ?></i>
+						</fieldset>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php esc_html_e( 'Reverse Navigation', 'wp-next-post-navi' ); ?></th>
 					<td>
 						<fieldset>
