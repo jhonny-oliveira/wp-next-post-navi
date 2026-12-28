@@ -2,10 +2,10 @@
 
 Contributors: kharim
 Tags: next post, previous post, next post link, previous post link, post navigation
-Version: 1.9.0
+Version: 1.9.1
 Requires at least: 5.2
 Tested up to: 7.1
-Stable tag: 1.9.0
+Stable tag: 1.9.1
 Requires PHP: 7.0
 License: https://www.gnu.org/licenses/gpl.html
 
@@ -68,6 +68,9 @@ Yes. Use the [WPNextPrevious] shortcode in a single post or its template. To sho
 
 
 == Changelog ==
+
+= 1.9.1 =
+* New "Exclude Categories" setting to skip posts in the selected categories
 
 = 1.9.0 =
 * Changed: fancy buttons are now styled links instead of buttons inside links. Check custom CSS that targets them

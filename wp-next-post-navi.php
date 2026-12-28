@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Next Post Navigation
  * Description: This plugin adds a stylish next post button and previous post button on each post. Change the look of the buttons in the settings to your liking.
- * Version: 1.9.0
+ * Version: 1.9.1
  * Requires at least: 5.2
  * Requires PHP: 7.0
  * Author: Kharim Tomlinson
